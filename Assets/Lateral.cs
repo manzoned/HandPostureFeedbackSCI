@@ -1,0 +1,148 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Lateral : MonoBehaviour
+{
+    public int GraspState;
+    public LargeDiameter LargeDiameter;
+    public TipPinch TipPinch;
+    public Lateral lateral;
+    public RegLateral RegLateral;
+    public TherapistJoints TherapistJoints;
+    public MainCamera MainCamera;
+    public PalmPos PalmPos;
+    private Vector3 localPos;
+    private Quaternion localRot;
+    public HandTracking1 HandTracking;
+    public float TargetDiff;
+    public float calibrateRatio;
+    public Vector3 calibrateRatioVector;
+    public int calibrateState;
+    public int postureState;
+    public int waitKey;
+    public int targetParented;
+    public int Resized;
+    public LateralWristPos LateralWristPos;
+    public LateralIndexKnucklePos LateralIndexKnucklePos;
+    public TrialNumberController TrialNumberController;
+    public BlockingPlaneLateral BlockingPlaneLateral;
+
+    public void Appear()
+    {
+        if(HandTracking.initialCal == 1)
+        {
+            if (LargeDiameter.GraspState == 0 && TipPinch.GraspState == 0 && TherapistJoints.GraspState == 0)
+            {
+                if(GraspState == 0)
+                {
+                    TrialNumberController.trialCounter++;
+                    TrialNumberController.lateralCounter++;
+                }
+                gameObject.SetActive(true);
+                lateral.transform.parent = MainCamera.transform;
+                GraspState = 1;
+                RegLateral.GraspState = 1;
+                BlockingPlaneLateral.BlockGuidance();
+            }
+        }
+
+
+    }
+    public void Disappear()
+    { 
+        gameObject.SetActive(false);
+        GraspState = 0;
+        PalmPos.StartAlign = 0;
+    }
+
+    public void Resize()
+    {
+        TargetDiff = Mathf.Sqrt(Mathf.Pow(LateralIndexKnucklePos.tempPosition.x - LateralWristPos.tempPosition.x, 2)
+                + Mathf.Pow(LateralIndexKnucklePos.tempPosition.y - LateralWristPos.tempPosition.y, 2)
+                + Mathf.Pow(LateralIndexKnucklePos.tempPosition.z - LateralWristPos.tempPosition.z, 2));
+        calibrateRatio = HandTracking.calibrateDiff / TargetDiff;
+        calibrateRatioVector = new Vector3(calibrateRatio, calibrateRatio, calibrateRatio);
+        calibrateState = 1;
+        Resized = 1;
+    }
+
+    public void HandSwitch()
+    {
+        if (Resized == 1)
+        {
+            if (HandTracking.HandUsed == 1)
+            {
+                transform.localScale = new Vector3(calibrateRatioVector.x, calibrateRatioVector.y, calibrateRatioVector.z);
+                localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, -11.73f, localRot.eulerAngles.z);
+                localPos = new Vector3(0.05f, 0.04f, 0.3f);
+
+            }
+            if (HandTracking.HandUsed == 2)
+            {
+                transform.localScale = new Vector3(calibrateRatioVector.x * -1, calibrateRatioVector.y, calibrateRatioVector.z);
+                localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, 9.4f, localRot.eulerAngles.z);
+                localPos = new Vector3(0.25f, 0.04f, 0.3f);
+
+            }
+
+            transform.SetLocalPositionAndRotation(localPos, localRot);
+        }
+
+    }
+    // Start is called before the first frame update
+    void Start()
+    {
+        if (HandTracking.HandUsed == 1)
+        {
+            localPos = new Vector3(-0.15f, 0.05f, 0.4f);
+            localRot = new Quaternion(0f, 0f, 0f, 0);
+            localRot.eulerAngles = new Vector3(-0.95f, 11.73f, 0.084f);
+        }
+        if (HandTracking.HandUsed == 2)
+        {
+            localPos = new Vector3(0.25f, 0.04f, 0.3f);
+            localRot = new Quaternion(0f, 0f, 0f, 0);
+            localRot.eulerAngles = new Vector3(-0.95f, 11.73f, 0.084f);
+        }
+
+        
+        calibrateState = 0;
+        postureState = 0;
+        targetParented = 0;
+        Resized = 0;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (GraspState == 1 && waitKey < 2)
+        {
+            
+
+            if(waitKey == 1 && targetParented == 0)
+            {
+                //lateral.transform.parent = MainCamera.transform;
+                transform.SetLocalPositionAndRotation(localPos, localRot);
+                targetParented++;
+            }
+            
+
+            if (postureState == 1 && calibrateState == 0)
+            {
+                Resize();
+                transform.localScale = calibrateRatioVector;
+                if(HandTracking.HandUsed == 2)
+                {
+                    transform.localScale = new Vector3(calibrateRatioVector.x * -1, calibrateRatioVector.y, calibrateRatioVector.z);
+                }
+            }
+            //postureState = 1;
+            //waitKey = 1;
+            postureState++;
+            waitKey++;
+
+        }
+
+    }
+}
