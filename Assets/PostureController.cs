@@ -57,26 +57,33 @@ public class PostureController : MonoBehaviour
         {
             performanceOutput.text = "Performance:";
 
-            if(errorScoreScript.setWristAngle == 0)
+            if (forearmPos.forearmTracking == 1)
+            {
+                if (errorScoreScript.setWristAngle == 0)
+                {
+                    wristAngleOutput.text = "";
+                }
+
+                else if (errorScoreScript.setWristAngle > 0)
+                {
+                    // write tenodesis detected if it was, code in threshold trigger
+                    if (errorScoreScript.TenodesisDetected == 1)
+                    {
+                        wristAngleOutput.text = "Wrist Angle: " + errorScoreScript.setWristAngle + "\n"
+                                                + "Tenodesis Detected!";
+                        wristAngleOutput.color = Color.red;
+                    }
+
+                    else if (errorScoreScript.TenodesisDetected == 0)
+                    {
+                        wristAngleOutput.text = "Wrist Angle: " + errorScoreScript.setWristAngle;
+                        wristAngleOutput.color = Color.white;
+                    }
+                }
+            }
+            else if (forearmPos.forearmTracking == 0)
             {
                 wristAngleOutput.text = "";
-            }
-
-            else if (errorScoreScript.setWristAngle > 0)
-            {
-                // write tenodesis detected if it was, code in threshold trigger
-                if (errorScoreScript.TenodesisDetected == 1)
-                {
-                    wristAngleOutput.text = "Wrist Angle: " + errorScoreScript.setWristAngle + "\n"
-                                            + "Tenodesis Detected!";
-                    wristAngleOutput.color = Color.red;
-                }
-
-                else if (errorScoreScript.TenodesisDetected == 0)
-                {
-                    wristAngleOutput.text = "Wrist Angle: " + errorScoreScript.setWristAngle;
-                    wristAngleOutput.color = Color.white;
-                }
             }
 
         }
@@ -84,35 +91,43 @@ public class PostureController : MonoBehaviour
         {
             performanceOutput.text = "";
 
-            if (Lateral.GraspState == 1 || LargeDiameter.GraspState == 1 || TipPinch.GraspState == 1 || TherapistJoints.GraspState == 1)
+            if(forearmPos.forearmTracking == 1)
             {
-                if (errorScoreScript.positionset == 0)
+                if (Lateral.GraspState == 1 || LargeDiameter.GraspState == 1 || TipPinch.GraspState == 1 || TherapistJoints.GraspState == 1)
                 {
-                    // start looking for forearm tracking
-                    if(forearmPos.trackTest == 1)
+                    if (errorScoreScript.positionset == 0)
                     {
-                        wristAngleOutput.text = "Forearm detected!";
-                        wristAngleOutput.color = Color.green;
+                        // start looking for forearm tracking
+                        if (forearmPos.trackTest == 1)
+                        {
+                            wristAngleOutput.text = "Forearm detected!";
+                            wristAngleOutput.color = Color.green;
+                        }
+
+                        else if (forearmPos.trackTest == 0)
+                        {
+                            wristAngleOutput.text = "Forearm not detected!";
+                            wristAngleOutput.color = Color.red;
+                        }
                     }
 
-                    else if(forearmPos.trackTest == 0)
+                    else if (errorScoreScript.positionset == 1)
                     {
-                        wristAngleOutput.text = "Forearm not detected!";
-                        wristAngleOutput.color = Color.red;
+                        wristAngleOutput.text = "";
                     }
+
+
                 }
-
-                else if (errorScoreScript.positionset == 1)
+                else if (Lateral.GraspState == 0 && LargeDiameter.GraspState == 0 && TipPinch.GraspState == 0 && TherapistJoints.GraspState == 0)
                 {
                     wristAngleOutput.text = "";
                 }
-
-
             }
-            else if (Lateral.GraspState == 0 && LargeDiameter.GraspState == 0 && TipPinch.GraspState == 0 && TherapistJoints.GraspState == 0)
+            else if (forearmPos.forearmTracking == 0)
             {
                 wristAngleOutput.text = "";
             }
+
         }
 
 

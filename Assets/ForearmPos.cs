@@ -23,6 +23,7 @@ public class ForearmPos : MonoBehaviour
     public PlaneSphere PlaneSphere;
     public int trackingTimerON;
     public int trackingTimerOFF;
+    public int forearmTracking = 0; // 1 is on, 0 is off 
     //public float crossedAngle;
     //public int tenodesisDetected;
 
@@ -34,6 +35,14 @@ public class ForearmPos : MonoBehaviour
     public ErrorScoreScript_v2 errorScoreScirpt;
     //public MainCamera MainCamera;
 
+    public void ForearmTrackingON()
+    {
+        forearmTracking = 1;
+    }
+    public void ForearmTrackingOFF()
+    {
+        forearmTracking = 0;
+    }
     public void WristAngle()
     {
         trackTest = 1;
@@ -50,13 +59,20 @@ public class ForearmPos : MonoBehaviour
 
     public void VuforiaOn()
     {
-        VuforiaBehaviour.Instance.enabled = true;
+
+            VuforiaBehaviour.Instance.enabled = true;
+
+
+        
     }
     public void VuforiaOff()
     {
-        VuforiaBehaviour.Instance.enabled = false;  
-        PlaneSphere.gameObject.SetActive(false);
-        trackTest = 0;
+
+            VuforiaBehaviour.Instance.enabled = false;  
+            PlaneSphere.gameObject.SetActive(false);
+            trackTest = 0;
+        
+
         //gameObject.transform.position = new Vector3(-10f, -10f, -10f);
     }
 
@@ -86,73 +102,82 @@ public class ForearmPos : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Lateral.GraspState == 1 || LargeDiameter.GraspState == 1 || TipPinch.GraspState == 1 || TherapistJoints.GraspState == 1)
+
+        if (forearmTracking == 1)
         {
-
-            if (errorScoreScirpt.positionset == 0)
+            if (Lateral.GraspState == 1 || LargeDiameter.GraspState == 1 || TipPinch.GraspState == 1 || TherapistJoints.GraspState == 1)
             {
-                //VuforiaBehaviour.Instance.enabled = true;
-                // put a time delay here so that can draw target posture before the forearm tracking starts...
-                if (trackingTimerON < 11)
+
+                if (errorScoreScirpt.positionset == 0)
                 {
-                    TrackingTimerON();
-                    if (trackingTimerON == 10)
+                    //VuforiaBehaviour.Instance.enabled = true;
+                    // put a time delay here so that can draw target posture before the forearm tracking starts...
+                    if (trackingTimerON < 11)
                     {
-                        VuforiaOn();
+                        TrackingTimerON();
+                        if (trackingTimerON == 10)
+                        {
+                            VuforiaOn();
+                        }
+
                     }
-                    
+
+                    forearmPos = cylinderTarget.transform.position;
+
+                    // need code in here that calculates wrist angle on every frame if it is in a detected state - at least initially in order to debug
+
+                    if (trackTest == 1)
+                    {
+                        // calculate wrist angle plane here using forearm, hypothetical wrist (planesphere), middle knuckle
+                        wristAnglePlane = functions.CalculateAngle(forearmPos.x, forearmPos.y, forearmPos.z,
+                                                    PlaneSphere.transform.position.x, PlaneSphere.transform.position.y, PlaneSphere.transform.position.z,
+                                                    HandTracking1.middleKnucklePos.x, HandTracking1.middleKnucklePos.y, HandTracking1.middleKnucklePos.z);
+
+                        if (PlaneCreator.crossed == 0)
+                        {
+                            wristAngleAdjusted = 355 - wristAnglePlane;
+                        }
+                        else
+                        {
+                            wristAngleAdjusted = wristAnglePlane;
+                        }
+
+                    }
                 }
 
-                forearmPos = cylinderTarget.transform.position;            
-                
-                // need code in here that calculates wrist angle on every frame if it is in a detected state - at least initially in order to debug
-
-                if (trackTest == 1)
+                if (errorScoreScirpt.positionset == 1)
                 {
-                    // calculate wrist angle plane here using forearm, hypothetical wrist (planesphere), middle knuckle
-                    wristAnglePlane = functions.CalculateAngle(forearmPos.x, forearmPos.y, forearmPos.z,
-                                                PlaneSphere.transform.position.x, PlaneSphere.transform.position.y, PlaneSphere.transform.position.z,
-                                                HandTracking1.middleKnucklePos.x, HandTracking1.middleKnucklePos.y, HandTracking1.middleKnucklePos.z);
+                    //VuforiaBehaviour.Instance.enabled = false;
+                    cylinderTarget.transform.position = new Vector3(10f, 10f, 10f);
+                    // put a time delay here so that tracking turns off after the posture is set/ not at the same time
+                    if (trackingTimerOFF < 11)
+                    {
+                        TrackingTimerOFF();
+                        if (trackingTimerOFF == 10)
+                        {
+                            VuforiaOff();
+                        }
+                    }
 
-                    if (PlaneCreator.crossed == 0)
-                    {
-                        wristAngleAdjusted = 355 - wristAnglePlane;
-                    }
-                    else
-                    {
-                        wristAngleAdjusted = wristAnglePlane;
-                    }
-        
+
                 }
+
+
+
+
             }
 
-            if (errorScoreScirpt.positionset == 1)
+            if (Lateral.GraspState == 0 && LargeDiameter.GraspState == 0 && TipPinch.GraspState == 0 && TherapistJoints.GraspState == 0)
             {
-                //VuforiaBehaviour.Instance.enabled = false;
-                cylinderTarget.transform.position = new Vector3(10f, 10f, 10f);
-                // put a time delay here so that tracking turns off after the posture is set/ not at the same time
-                if (trackingTimerOFF < 11)
-                {
-                    TrackingTimerOFF();
-                    if (trackingTimerOFF == 10)
-                    {
-                        VuforiaOff();
-                    }
-                }
-                
-                
+
+                VuforiaBehaviour.Instance.enabled = false;
             }
-            
-
-
-
         }
-
-        if (Lateral.GraspState == 0 && LargeDiameter.GraspState == 0 && TipPinch.GraspState == 0 && TherapistJoints.GraspState == 0)
+        else
         {
-            
             VuforiaBehaviour.Instance.enabled = false;
         }
+
             
     }
 }

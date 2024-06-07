@@ -49895,6 +49895,38 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+  - keyword: Forearm Tracking On
+    response:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1171709043}
+          m_TargetAssemblyTypeName: ForearmPos, Assembly-CSharp
+          m_MethodName: ForearmTrackingON
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - keyword: Forearm Tracking Off
+    response:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1171709043}
+          m_TargetAssemblyTypeName: ForearmPos, Assembly-CSharp
+          m_MethodName: ForearmTrackingOFF
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
   persistentKeywords: 0
   speechConfirmationTooltipPrefab: {fileID: 8046114618238072051, guid: ad33988bbf9d95e46bcd8f52df46f68c, type: 3}
 --- !u!114 &1089748546
@@ -49965,7 +49997,7 @@ MonoBehaviour:
   TherapistGrasp: {fileID: 1400672454}
   RegTherapistGrasp: {fileID: 964682604}
   TherapistRig: {fileID: 1469655681}
-  ActualRig: {fileID: 0}
+  ActualRig: {fileID: 1584706383}
   trialCounter: 0
   tipPinchCounter: 0
   lateralCounter: 0
@@ -53255,6 +53287,7 @@ MonoBehaviour:
   PlaneSphere: {fileID: 1889302158}
   trackingTimerON: 0
   trackingTimerOFF: 0
+  forearmTracking: 0
   VuforiaBehaviour: {fileID: 963194234}
   Lateral: {fileID: 1854149556}
   LargeDiameter: {fileID: 1035381917}
