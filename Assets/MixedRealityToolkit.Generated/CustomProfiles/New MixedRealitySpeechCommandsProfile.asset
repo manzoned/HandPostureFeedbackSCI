@@ -39,7 +39,7 @@ MonoBehaviour:
       axisConstraint: 0
   - localizationKey: 
     keyword: Reset
-    keyCode: 278
+    keyCode: 9
     action:
       id: 0
       description: None
@@ -116,7 +116,7 @@ MonoBehaviour:
       axisConstraint: 0
   - localizationKey: 
     keyword: Home
-    keyCode: 278
+    keyCode: 9
     action:
       id: 0
       description: None
@@ -186,28 +186,28 @@ MonoBehaviour:
       axisConstraint: 0
   - localizationKey: 
     keyword: Instructions Part 1
-    keyCode: 262
+    keyCode: 54
     action:
       id: 0
       description: None
       axisConstraint: 0
   - localizationKey: 
     keyword: Instructions Part 2
-    keyCode: 263
+    keyCode: 55
     action:
       id: 0
       description: None
       axisConstraint: 0
   - localizationKey: 
     keyword: Instructions Part 3
-    keyCode: 264
+    keyCode: 56
     action:
       id: 0
       description: None
       axisConstraint: 0
   - localizationKey: 
     keyword: Instructions Part 4
-    keyCode: 265
+    keyCode: 57
     action:
       id: 0
       description: None
@@ -256,7 +256,7 @@ MonoBehaviour:
       axisConstraint: 0
   - localizationKey: 
     keyword: Add to poses
-    keyCode: 271
+    keyCode: 13
     action:
       id: 0
       description: None
@@ -277,7 +277,7 @@ MonoBehaviour:
       axisConstraint: 0
   - localizationKey: 
     keyword: Reset Therapist
-    keyCode: 260
+    keyCode: 52
     action:
       id: 0
       description: None
@@ -291,14 +291,14 @@ MonoBehaviour:
       axisConstraint: 0
   - localizationKey: 
     keyword: Left Hand
-    keyCode: 280
+    keyCode: 276
     action:
       id: 0
       description: None
       axisConstraint: 0
   - localizationKey: 
     keyword: Right Hand
-    keyCode: 281
+    keyCode: 275
     action:
       id: 0
       description: None
