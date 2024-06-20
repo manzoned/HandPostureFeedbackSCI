@@ -17,6 +17,8 @@ public class ErrorScoreScript_v2 : MonoBehaviour
     // text inputs
     //public TextMeshProUGUI distance_output;
     public TextMeshProUGUI angle_output;
+    public TextMeshProUGUI feedback_test;
+    public FeedbackTest FeedbackTest;
     
 
     // reference actual saved positions
@@ -779,6 +781,9 @@ public class ErrorScoreScript_v2 : MonoBehaviour
         DiffSum = 0; // reset value 
         JointCount = 0; // reset value
 
+        // create new overall score based on the MeanAngleDiff 
+        // this should be out of 100 and displayed in a more intuitive and user friendly way
+
         if (positionset == 1)
         {
             //Debug.Log("here");
@@ -897,7 +902,13 @@ public class ErrorScoreScript_v2 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
+        if(Input.GetKeyDown(KeyCode.Alpha0))
+        {
+            FeedbackTest.gameObject.SetActive(true);
+            feedback_test.text = "Feedback Test";
+        }
+
         /////////////////////////////////////////////////////////////////////////////
         // if or case statements to make whatever the target posture the target variable
         // but also can only have one target at once... or else will screw up
