@@ -21,15 +21,19 @@ public class RegTipPinch : MonoBehaviour
     public RegTipPinchPalmPos RegTipPinchPalmPos;
     public int regParented;
     public HandTracking1 HandTracking;
+    public RegTipPinchHolder RegTipPinchHolder;
+    public Vector3 localPosHome;
+    public Quaternion localRotHome;
 
 
     public void Align()
     {
         if (RegLargeDiameter.GraspState == 0 && RegLateral.GraspState == 0 && RegTherapistJoints.GraspState == 0)
         {
-            gameObject.SetActive(true);
+            RegTipPinchHolder.gameObject.SetActive(true);
+            //gameObject.SetActive(true);
             GraspState = 1;
-            PalmPos.AlignPositions();
+            PalmPos.AlignPositions(); 
 
             
             
@@ -44,9 +48,16 @@ public class RegTipPinch : MonoBehaviour
     }
     public void Disappear()
     {
-        gameObject.SetActive(false);
+        localPosHome = new Vector3(0f, 0f, 0f);
+        localRotHome = new Quaternion(0f, 0f, 0f, 0);
+        localRotHome.eulerAngles = new Vector3(0f, 0f, 0f);
+
+        regTipPinch.transform.parent = RegTipPinchHolder.transform;
+        transform.SetLocalPositionAndRotation(localPosHome, localRotHome);
+        RegTipPinchHolder.gameObject.SetActive(false);
         GraspState = 0;
         PalmPos.StartAlign = 0;
+
     }
 
     public void HandSwitch()
@@ -70,6 +81,13 @@ public class RegTipPinch : MonoBehaviour
             transform.SetLocalPositionAndRotation(localPos, localRot);
         }
 
+    }
+
+    public void ParentAlign()
+    {
+        regTipPinch.transform.parent = MainCamera.transform;
+        transform.SetLocalPositionAndRotation(localPos, localRot);
+        transform.localScale = TipPinch.calibrateRatioVector;
     }
 
     // Start is called before the first frame update
@@ -96,7 +114,8 @@ public class RegTipPinch : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (GraspState == 1 && regParented == 0)
+        // all of this is uncommented for testing
+/*        if (GraspState == 1 && regParented == 0)
         {
             regTipPinch.transform.parent = MainCamera.transform;
             transform.SetLocalPositionAndRotation(localPos, localRot);
@@ -110,7 +129,7 @@ public class RegTipPinch : MonoBehaviour
             //test = 1;
             regParented = 1;
 
-        }
+        }*/
 
     }
 }

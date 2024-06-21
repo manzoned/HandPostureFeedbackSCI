@@ -14,16 +14,20 @@ public class RegLateral : MonoBehaviour
     public RegTherapistJoints RegTherapistJoints;
     public MainCamera MainCamera;
     public PalmPos PalmPos;
-    private Vector3 localPos;
-    private Quaternion localRot;
+    public Vector3 localPos;
+    public Quaternion localRot;
     public int regParented;
     public HandTracking1 HandTracking;
+    public RegLateralHolder RegLateralHolder;
+    public Vector3 localPosHome;
+    public Quaternion localRotHome;
 
     public void Align()
     {
         if (RegLargeDiameter.GraspState == 0 && RegTipPinch.GraspState == 0 && RegTherapistJoints.GraspState == 0)
         {
-            gameObject.SetActive(true);
+            RegLateralHolder.gameObject.SetActive(true);
+            //gameObject.SetActive(true);
             GraspState = 1;
             PalmPos.AlignPositions();
         }
@@ -31,7 +35,13 @@ public class RegLateral : MonoBehaviour
     }
     public void Disappear()
     {
-        gameObject.SetActive(false);
+        localPosHome = new Vector3(0f, 0f, 0f);
+        localRotHome = new Quaternion(0f, 0f, 0f, 0);
+        localRotHome.eulerAngles = new Vector3(0f, 0f, 0f);
+
+        regLateral.transform.parent = RegLateralHolder.transform;
+        transform.SetLocalPositionAndRotation(localPosHome, localRotHome);
+        RegLateralHolder.gameObject.SetActive(false);
         GraspState = 0;
         PalmPos.StartAlign = 0;
     }
@@ -60,6 +70,13 @@ public class RegLateral : MonoBehaviour
 
     }
 
+    public void ParentAlign()
+    {
+        regLateral.transform.parent = MainCamera.transform;
+        transform.SetLocalPositionAndRotation(localPos, localRot);
+        transform.localScale = Lateral.calibrateRatioVector;
+    }
+
     // Start is called before the first frame update
     void Start()
     {
@@ -83,7 +100,7 @@ public class RegLateral : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (GraspState == 1 && regParented == 0)
+/*        if (GraspState == 1 && regParented == 0)
         {
             regLateral.transform.parent = MainCamera.transform;
             transform.SetLocalPositionAndRotation(localPos, localRot);
@@ -94,7 +111,7 @@ public class RegLateral : MonoBehaviour
                 transform.localScale = new Vector3(Lateral.calibrateRatioVector.x * -1, Lateral.calibrateRatioVector.y, Lateral.calibrateRatioVector.z);
             }
             regParented = 1;
-        }
+        }*/
 
     }
 }

@@ -40,7 +40,7 @@ public class PalmPos : MonoBehaviour
     public int lineActive;
     public int FinishAlign;
     public int lineCodeTimer;
-    public int StartAlignThreshold = 2;
+    public int StartAlignThreshold;
 
     public void Disappear()
     {
@@ -56,8 +56,8 @@ public class PalmPos : MonoBehaviour
     public void AlignPositions()
     {
         StartAlign++;
-        if(NewPositions.newParented == 1)
-        {
+        //if(NewPositions.newParented == 1)
+        //{
             if (RegTipPinch.GraspState == 1)
             {
                 RegPos = RegTipPinchPalmPos.tempPosition;
@@ -81,7 +81,7 @@ public class PalmPos : MonoBehaviour
 
             transform.position = RegPos;
             transform.rotation = RegRot;
-        }
+        //}
 
         //new 
         //StartAlign = 0;
@@ -102,14 +102,14 @@ public class PalmPos : MonoBehaviour
         lineActive = 1;
         lineCodeTimer = 0;
 
-
+        
 
     }
 
     // Start is called before the first frame update
     void Start()
     {
-        
+        StartAlignThreshold = 10;
     }
 
     // Update is called once per frame
@@ -130,6 +130,26 @@ public class PalmPos : MonoBehaviour
                 AlignPositions();
 
 
+
+            }
+            if (StartAlign == StartAlignThreshold)
+            {
+
+                NewPositions.ParentAlign(); 
+                if(RegTipPinch.GraspState == 1)
+                {
+                    RegTipPinch.ParentAlign();
+                }
+                if(RegLateral.GraspState == 1)
+                {
+                    RegLateral.ParentAlign();
+                }
+                if(RegLargeDiameter.GraspState == 1)
+                {
+                    RegLargeDiameter.ParentAlign();
+                }
+
+                
             }
             
         }
