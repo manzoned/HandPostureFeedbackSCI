@@ -12,6 +12,7 @@ public class TipPinch : MonoBehaviour
     public Lateral Lateral;
     public TipPinch tipPinch;
     public RegTipPinch RegTipPinch;
+    public RegTipPinchHolder RegTipPinchHolder;
     public TherapistJoints TherapistJoints;
     public MainCamera MainCamera;
     public PalmPos PalmPos;
@@ -33,6 +34,8 @@ public class TipPinch : MonoBehaviour
     public BlockingPlaneTipPinch BlockingPlaneTipPinch;
     public TipPinchPalmPos TipPinchPalmPos;
     //public LineCodeTarget LineCodeTarget;
+    public int Redraw;
+    public FeedbackTest FeedbackTest;
    
     public void Appear()
     {
@@ -41,6 +44,7 @@ public class TipPinch : MonoBehaviour
 
             if (LargeDiameter.GraspState == 0 && Lateral.GraspState == 0 && TherapistJoints.GraspState == 0)
             {
+
                 if(GraspState == 0)
                 {
                     TrialNumberController.trialCounter++;
@@ -51,6 +55,7 @@ public class TipPinch : MonoBehaviour
                 GraspState = 1;
                 RegTipPinch.GraspState = 1;
                 BlockingPlaneTipPinch.BlockGuidance();
+                FeedbackTest.GuidanceInstructions();
                 
 
             }
@@ -73,7 +78,7 @@ public class TipPinch : MonoBehaviour
                         + Mathf.Pow(TipPinchIndexKnucklePos.tempPosition.z - TipPinchWristPos.tempPosition.z, 2));
         calibrateRatio = HandTracking.calibrateDiff / TargetDiff;
         calibrateRatioVector = new Vector3 (calibrateRatio, calibrateRatio, calibrateRatio);
-        calibrateState = 1;
+        calibrateState = 1; // calibrateState == 1
         Resized = 1;
 
         //Debug.Log(TargetDiff);
@@ -97,6 +102,7 @@ public class TipPinch : MonoBehaviour
             }
 
             transform.SetLocalPositionAndRotation(localPos, localRot);
+            Redraw = 0;
         }
 
     }
@@ -130,19 +136,23 @@ public class TipPinch : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(GraspState == 1 && waitKey < 2)
+        if(GraspState == 1 && waitKey < 2) // waitKey < 2
         {
             if (waitKey == 1 && targetParented == 0)
             {
-            //tipPinch.transform.parent = MainCamera.transform;
 
                 transform.SetLocalPositionAndRotation(localPos, localRot);
 
 
-                //targetParented = 1;
                 targetParented++;
             }
 
+
+            waitKey++;
+            
+        }
+        if (Redraw < 5)
+        {
             if (postureState == 1 && calibrateState == 0)
             {
                 Resize();
@@ -150,24 +160,26 @@ public class TipPinch : MonoBehaviour
                 if (HandTracking.HandUsed == 2)
                 {
                     transform.localScale = new Vector3(calibrateRatioVector.x * -1, calibrateRatioVector.y, calibrateRatioVector.z);
-/*                    tempRot.eulerAngles = new Vector3(-45.68f, -85f, -11.62f);
-                    TipPinchPalmPos.transform.localRotation = tempRot;
-                    LineCodeTarget.Redraw();*/
+                    RegTipPinchHolder.gameObject.SetActive(true);
                 }
-/*                if (HandTracking.HandUsed == 1)
-                {
-                    transform.localScale = new Vector3(calibrateRatioVector.x, calibrateRatioVector.y, calibrateRatioVector.z);
-                }*/
-
-                
             }
-            //postureState = 1;
-            //waitKey = 1;
-            postureState++;
-            waitKey++;
-            
+
+            if (HandTracking.HandUsed == 2)
+            {
+                if(Redraw > 2)
+                {
+                    RegTipPinch.transform.localScale = new Vector3(calibrateRatioVector.x * -1, calibrateRatioVector.y, calibrateRatioVector.z);
+                }
+            }
+            if (Redraw == 4)
+            {
+                RegTipPinchHolder.gameObject.SetActive(false);
+            }
+
         }
-        
+        Redraw++;
+
+        postureState++;
 
     }
 }

@@ -30,7 +30,9 @@ public class LargeDiameter : MonoBehaviour
     public LargeDiameterIndexKnucklePos LargeDiameterIndexKnucklePos;
     public TrialNumberController TrialNumberController;
     public BlockingPlaneLargeDiameter BlockingPlaneLargeDiameter;
-
+    public int Redraw;
+    public RegLargeDiameterHolder RegLargeDiameterHolder;
+    public FeedbackTest FeedbackTest;
 
     public void Appear()
     {
@@ -48,6 +50,7 @@ public class LargeDiameter : MonoBehaviour
                 GraspState = 1;
                 RegLargeDiameter.GraspState = 1;
                 BlockingPlaneLargeDiameter.BlockGuidance();
+                FeedbackTest.GuidanceInstructions();
             }
         }
 
@@ -119,30 +122,50 @@ public class LargeDiameter : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (GraspState == 1 && waitKey < 2)
+        if (GraspState == 1 && waitKey < 2) // waitKey < 2
         {
-            if(waitKey == 1 && targetParented == 0)
+            if (waitKey == 1 && targetParented == 0)
             {
-            //largeDiameter.transform.parent = MainCamera.transform;
+
                 transform.SetLocalPositionAndRotation(localPos, localRot);
+
+
                 targetParented++;
             }
 
-            if(postureState == 1 && calibrateState == 0)
+
+            waitKey++;
+
+        }
+        if (Redraw < 5)
+        {
+            if (postureState == 1 && calibrateState == 0)
             {
                 Resize();
                 transform.localScale = calibrateRatioVector;
-                if(HandTracking.HandUsed == 2)
+                if (HandTracking.HandUsed == 2)
                 {
                     transform.localScale = new Vector3(calibrateRatioVector.x * -1, calibrateRatioVector.y, calibrateRatioVector.z);
+                    RegLargeDiameterHolder.gameObject.SetActive(true);
                 }
             }
 
-            //postureState = 1;
-            //waitKey = 1;
-            postureState++;
-            waitKey++;
+            if (HandTracking.HandUsed == 2)
+            {
+                if (Redraw > 2)
+                {
+                    RegLargeDiameter.transform.localScale = new Vector3(calibrateRatioVector.x * -1, calibrateRatioVector.y, calibrateRatioVector.z);
+                }
+            }
+            if (Redraw == 4)
+            {
+                RegLargeDiameterHolder.gameObject.SetActive(false);
+            }
+
         }
+        Redraw++;
+
+        postureState++;
 
     }
 }

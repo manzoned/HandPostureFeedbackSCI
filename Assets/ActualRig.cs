@@ -5,6 +5,7 @@ using UnityEngine;
 public class ActualRig : MonoBehaviour
 {
     public HandTracking1 HandTracking;
+    public MainCamera MainCamera;
     //public TherapistJoints TherapistJoints;
     public PalmPos PalmPos;
     public ActualMeshController ActualMeshController;
@@ -122,6 +123,7 @@ public class ActualRig : MonoBehaviour
 
     public void Disappear()
     {
+        gameObject.transform.parent = MainCamera.transform;
         gameObject.SetActive(false);
         GraspState = 0;
         ActualMeshController.ActualMeshSet = 0;

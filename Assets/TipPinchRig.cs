@@ -8,6 +8,7 @@ public class TipPinchRig : MonoBehaviour
 {
 
     public HandTracking1 HandTracking;
+    public MainCamera MainCamera;
     public TipPinch TipPinch;
     public int GraspState;
     public Quaternion localRot;
@@ -60,6 +61,7 @@ public class TipPinchRig : MonoBehaviour
     }
     public void Disappear()
     {
+        gameObject.transform.parent = MainCamera.transform;
         gameObject.SetActive(false);
         GraspState = 0;
 

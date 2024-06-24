@@ -373,6 +373,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 227112093}
   destination: {fileID: 1109246531}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &5079774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -879,6 +880,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 387821140}
   destination: {fileID: 1108108639}
+  TipPinch: {fileID: 0}
 --- !u!114 &22791813
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1703,6 +1705,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1783483422}
   destination: {fileID: 241426427}
+  TipPinch: {fileID: 0}
 --- !u!114 &31850285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1977,6 +1980,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1746928485}
   destination: {fileID: 1383779594}
+  TipPinch: {fileID: 0}
 --- !u!1 &34460835
 GameObject:
   m_ObjectHideFlags: 0
@@ -3088,6 +3092,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 715729725}
   destination: {fileID: 229631161}
+  TipPinch: {fileID: 0}
 --- !u!1 &51229857
 GameObject:
   m_ObjectHideFlags: 0
@@ -3281,6 +3286,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 314970670}
   destination: {fileID: 1962106599}
+  TipPinch: {fileID: 0}
 --- !u!114 &54667745
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3842,6 +3848,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1506235355}
   destination: {fileID: 908722347}
+  TipPinch: {fileID: 0}
 --- !u!1 &74928067
 GameObject:
   m_ObjectHideFlags: 0
@@ -4559,6 +4566,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 41087726}
   destination: {fileID: 1912980455}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &87002457 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100014, guid: b64663fc62df24747a19b63a434e3490, type: 3}
@@ -5102,6 +5110,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1501747393}
   destination: {fileID: 1696280141}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &105962386
 GameObject:
   m_ObjectHideFlags: 0
@@ -5515,6 +5524,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 757651562}
   destination: {fileID: 1657501528}
+  TipPinch: {fileID: 0}
 --- !u!1 &123414599
 GameObject:
   m_ObjectHideFlags: 0
@@ -5758,6 +5768,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 688130997}
   destination: {fileID: 802915684}
+  TipPinch: {fileID: 0}
 --- !u!114 &132544983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6172,6 +6183,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 68330805}
   destination: {fileID: 1305570103}
+  TipPinch: {fileID: 0}
 --- !u!114 &136533337
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6474,6 +6486,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1714376104}
   destination: {fileID: 2146190295}
+  TipPinch: {fileID: 0}
 --- !u!114 &137923174
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6914,6 +6927,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1416201500}
   destination: {fileID: 1555245155}
+  TipPinch: {fileID: 0}
 --- !u!1 &158340479
 GameObject:
   m_ObjectHideFlags: 0
@@ -6963,6 +6977,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1108108639}
   destination: {fileID: 2091764273}
+  TipPinch: {fileID: 0}
 --- !u!114 &158340482
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7253,6 +7268,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 979947837}
   destination: {fileID: 1374204153}
+  TipPinch: {fileID: 0}
 --- !u!1 &160573646
 GameObject:
   m_ObjectHideFlags: 0
@@ -7814,6 +7830,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 802763077}
   destination: {fileID: 88228892}
+  TipPinch: {fileID: 0}
 --- !u!114 &176443543
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8136,6 +8153,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 509043027}
   destination: {fileID: 770229984}
+  TipPinch: {fileID: 0}
 --- !u!120 &183815040
 LineRenderer:
   serializedVersion: 2
@@ -8621,6 +8639,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1891289457}
   destination: {fileID: 1501747393}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &200466015
 GameObject:
   m_ObjectHideFlags: 0
@@ -8669,6 +8688,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1587492206}
   destination: {fileID: 1849530591}
+  TipPinch: {fileID: 0}
 --- !u!114 &200466018
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9298,6 +9318,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 2097929752}
   destination: {fileID: 688860229}
+  TipPinch: {fileID: 0}
 --- !u!1 &218206074
 GameObject:
   m_ObjectHideFlags: 0
@@ -9449,6 +9470,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 2041338615}
   destination: {fileID: 2127506973}
+  TipPinch: {fileID: 0}
 --- !u!1 &221648853
 GameObject:
   m_ObjectHideFlags: 0
@@ -9773,6 +9795,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1248197023}
   destination: {fileID: 837452602}
+  TipPinch: {fileID: 0}
 --- !u!114 &225416096
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10167,6 +10190,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 688860229}
   destination: {fileID: 1733868191}
+  TipPinch: {fileID: 0}
 --- !u!1 &229631160
 GameObject:
   m_ObjectHideFlags: 0
@@ -10456,6 +10480,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 34875813}
   destination: {fileID: 387821140}
+  TipPinch: {fileID: 0}
 --- !u!114 &236848246
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11187,6 +11212,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1279688057}
   destination: {fileID: 1439916025}
+  TipPinch: {fileID: 0}
 --- !u!1 &260321706
 GameObject:
   m_ObjectHideFlags: 0
@@ -11427,6 +11453,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 68330805}
   destination: {fileID: 276471709}
+  TipPinch: {fileID: 0}
 --- !u!114 &268689825
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11717,6 +11744,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 411652926}
   destination: {fileID: 1247731569}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &275040539
 GameObject:
   m_ObjectHideFlags: 0
@@ -12176,6 +12204,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 2143527700}
   destination: {fileID: 721770033}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &277577910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12685,6 +12714,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1740371070}
   destination: {fileID: 653596424}
+  TipPinch: {fileID: 0}
 --- !u!1 &289325962
 GameObject:
   m_ObjectHideFlags: 0
@@ -12853,6 +12883,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 206427210}
   destination: {fileID: 234403601}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &289730977
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13024,6 +13055,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1340043771}
   destination: {fileID: 710271588}
+  TipPinch: {fileID: 0}
 --- !u!114 &290728221
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13316,6 +13348,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1962106599}
   destination: {fileID: 1467906620}
+  TipPinch: {fileID: 0}
 --- !u!114 &296760124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13660,6 +13693,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 21569287}
   destination: {fileID: 492556627}
+  TipPinch: {fileID: 0}
 --- !u!120 &309871080
 LineRenderer:
   serializedVersion: 2
@@ -13848,6 +13882,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1273524499}
   destination: {fileID: 830291545}
+  TipPinch: {fileID: 0}
 --- !u!114 &309935966
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14549,6 +14584,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1904640983}
   destination: {fileID: 1783483422}
+  TipPinch: {fileID: 0}
 --- !u!114 &325897748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14938,6 +14974,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 751348920}
   destination: {fileID: 41087726}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &335839942
 GameObject:
   m_ObjectHideFlags: 0
@@ -15209,6 +15246,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1408265839}
   destination: {fileID: 295260401}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &336855539
 GameObject:
   m_ObjectHideFlags: 0
@@ -15360,6 +15398,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1258489730}
   destination: {fileID: 1053524848}
+  TipPinch: {fileID: 0}
 --- !u!1 &346982870
 GameObject:
   m_ObjectHideFlags: 0
@@ -15626,6 +15665,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1258489730}
   destination: {fileID: 757651562}
+  TipPinch: {fileID: 0}
 --- !u!1 &352815029
 GameObject:
   m_ObjectHideFlags: 0
@@ -15808,7 +15848,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 355353064}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.02}
+  m_LocalPosition: {x: 0, y: 0, z: -0.001}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15816,8 +15856,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -0.0275}
-  m_SizeDelta: {x: 0.13, y: 0.05}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0.05, y: 0.05}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &355353066
 MonoBehaviour:
@@ -15866,8 +15906,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.007
-  m_fontSizeBase: 0.007
+  m_fontSize: 0.006
+  m_fontSizeBase: 0.006
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -15902,7 +15942,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: -0.004642129, y: -0.004701853, z: -0.004706934, w: -0.004971601}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -15965,6 +16005,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1083722488}
   destination: {fileID: 2010451578}
+  TipPinch: {fileID: 0}
 --- !u!120 &357675492
 LineRenderer:
   serializedVersion: 2
@@ -17948,6 +17989,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1988784392}
   destination: {fileID: 196591158}
+  TipPinch: {fileID: 0}
 --- !u!114 &401184916
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18222,6 +18264,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1121344313}
   destination: {fileID: 1445813878}
+  TipPinch: {fileID: 0}
 --- !u!1 &403585882
 GameObject:
   m_ObjectHideFlags: 0
@@ -18392,6 +18435,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 88228892}
   destination: {fileID: 2087663469}
+  TipPinch: {fileID: 0}
 --- !u!114 &404391571
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18833,6 +18877,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 367514798}
   destination: {fileID: 278071123}
+  TipPinch: {fileID: 0}
 --- !u!114 &409527349
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19227,6 +19272,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1414274049}
   destination: {fileID: 1714709891}
+  TipPinch: {fileID: 0}
 --- !u!1 &417603589
 GameObject:
   m_ObjectHideFlags: 0
@@ -19275,6 +19321,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 985953224}
   destination: {fileID: 599087940}
+  TipPinch: {fileID: 0}
 --- !u!114 &417603592
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19581,6 +19628,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 276471709}
   destination: {fileID: 34875813}
+  TipPinch: {fileID: 0}
 --- !u!114 &433181753
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20113,6 +20161,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1859355891}
   destination: {fileID: 2142032927}
+  TipPinch: {fileID: 0}
 --- !u!1 &450548467
 GameObject:
   m_ObjectHideFlags: 0
@@ -20403,6 +20452,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1746460578}
   destination: {fileID: 1853109737}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &457244373
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20809,6 +20859,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1506933289}
   destination: {fileID: 599938908}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &467604216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21129,6 +21180,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1511053149}
   destination: {fileID: 832905610}
+  TipPinch: {fileID: 0}
 --- !u!120 &469414475
 LineRenderer:
   serializedVersion: 2
@@ -21600,6 +21652,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1042046888}
   destination: {fileID: 1966708821}
+  TipPinch: {fileID: 0}
 --- !u!114 &487020975
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22452,6 +22505,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1319317995}
   destination: {fileID: 466008671}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &509043026
 GameObject:
   m_ObjectHideFlags: 0
@@ -23266,6 +23320,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 853340286}
   destination: {fileID: 2084530740}
+  TipPinch: {fileID: 0}
 --- !u!114 &511625674
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24556,6 +24611,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1708975648}
   destination: {fileID: 864705277}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &548910574
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25881,6 +25937,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1055618911}
   destination: {fileID: 1309993536}
+  TipPinch: {fileID: 0}
 --- !u!1 &607946157
 GameObject:
   m_ObjectHideFlags: 0
@@ -26032,6 +26089,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1258489730}
   destination: {fileID: 1048465918}
+  TipPinch: {fileID: 0}
 --- !u!1 &612718148
 GameObject:
   m_ObjectHideFlags: 0
@@ -26593,6 +26651,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1912980455}
   destination: {fileID: 1319317995}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &639103151
 GameObject:
   m_ObjectHideFlags: 0
@@ -26642,6 +26701,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 311488910}
   destination: {fileID: 62578636}
+  TipPinch: {fileID: 0}
 --- !u!114 &639103154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26830,6 +26890,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 832905610}
   destination: {fileID: 1534219760}
+  TipPinch: {fileID: 0}
 --- !u!120 &643281984
 LineRenderer:
   serializedVersion: 2
@@ -27120,6 +27181,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1258489730}
   destination: {fileID: 726590251}
+  TipPinch: {fileID: 0}
 --- !u!1 &649293726
 GameObject:
   m_ObjectHideFlags: 0
@@ -27513,6 +27575,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 2083053250}
   destination: {fileID: 696850811}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &659034504
 GameObject:
   m_ObjectHideFlags: 0
@@ -28151,6 +28214,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1296023327}
   destination: {fileID: 237846217}
+  TipPinch: {fileID: 0}
 --- !u!120 &683695645
 LineRenderer:
   serializedVersion: 2
@@ -28452,7 +28516,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 20, y: 20}
+  m_SizeDelta: {x: -0.07, y: 0.07}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &687516515
 MonoBehaviour:
@@ -28830,6 +28894,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 68330805}
   destination: {fileID: 311488910}
+  TipPinch: {fileID: 0}
 --- !u!114 &689433317
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29409,6 +29474,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 21569287}
   destination: {fileID: 442008702}
+  TipPinch: {fileID: 0}
 --- !u!120 &697129350
 LineRenderer:
   serializedVersion: 2
@@ -29717,6 +29783,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 323354533}
   destination: {fileID: 613760769}
+  TipPinch: {fileID: 0}
 --- !u!114 &700534660
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29982,6 +30049,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1170716186}
   destination: {fileID: 1612193089}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &706002995
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30912,11 +30980,19 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1951308823}
     m_Modifications:
     - target: {fileID: -1954203695318403912, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1954203695318403912, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: additionalOffset.x
+      value: 0.13
+      objectReference: {fileID: 0}
+    - target: {fileID: -1954203695318403912, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: additionalOffset.y
+      value: -0.12
       objectReference: {fileID: 0}
     - target: {fileID: 482541237737822506, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
       propertyPath: m_textAlignment
@@ -30940,7 +31016,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1281587130050934810, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
       propertyPath: targetViewPercentV
-      value: 0.4
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 1324094653149575863, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
       propertyPath: m_Mesh
@@ -30953,6 +31029,14 @@ PrefabInstance:
     - target: {fileID: 2870233259143716707, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
       propertyPath: m_Mesh
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3217069080027750468, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: maxViewVerticalDegrees
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3217069080027750468, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: maxViewHorizontalDegrees
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3677022320170089600, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
       propertyPath: m_Mesh
@@ -30992,11 +31076,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3968914217840867596, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.16
+      value: 0.06
       objectReference: {fileID: 0}
     - target: {fileID: 3968914217840867596, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.0525
+      value: 0.03
       objectReference: {fileID: 0}
     - target: {fileID: 3968914217840867596, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
       propertyPath: m_LocalScale.z
@@ -31004,11 +31088,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3968914217840867596, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.004
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3968914217840867596, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.03
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3968914217840867596, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
       propertyPath: m_ConstrainProportionsScale
@@ -31280,6 +31364,7 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 5971028463900056479, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
     - {fileID: 3524051035191535750, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+    - {fileID: 6361160698668393191, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 8451469530216736245, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
       insertIndex: -1
@@ -31311,6 +31396,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c275bc33ed9885e4e9e1960ab5950e1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  TipPinch: {fileID: 1288980494}
+  Lateral: {fileID: 1854149556}
+  LargeDiameter: {fileID: 1035381917}
+  TherapistGrasp: {fileID: 1400672454}
+  guidanceOutput: {fileID: 355353066}
 --- !u!1 &726590250
 GameObject:
   m_ObjectHideFlags: 0
@@ -31674,6 +31764,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1845102390}
   destination: {fileID: 1582443275}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &739633355
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31846,6 +31937,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1305570103}
   destination: {fileID: 314970670}
+  TipPinch: {fileID: 0}
 --- !u!114 &749231453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32391,6 +32483,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1247731569}
   destination: {fileID: 1891289457}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &756700453
 GameObject:
   m_ObjectHideFlags: 0
@@ -32439,6 +32532,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1042046888}
   destination: {fileID: 942413489}
+  TipPinch: {fileID: 0}
 --- !u!114 &756700456
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32833,6 +32927,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1052804119}
   destination: {fileID: 1279688057}
+  TipPinch: {fileID: 0}
 --- !u!1 &764648666
 GameObject:
   m_ObjectHideFlags: 0
@@ -32984,6 +33079,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1285124029}
   destination: {fileID: 1506235355}
+  TipPinch: {fileID: 0}
 --- !u!1 &770229983
 GameObject:
   m_ObjectHideFlags: 0
@@ -33643,6 +33739,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 229631161}
   destination: {fileID: 1416201500}
+  TipPinch: {fileID: 0}
 --- !u!1 &781554545
 GameObject:
   m_ObjectHideFlags: 0
@@ -33786,6 +33883,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HandTracking: {fileID: 239697152}
+  MainCamera: {fileID: 963194232}
   TipPinch: {fileID: 1288980494}
   GraspState: 0
   localRot: {x: 0, y: 0, z: 0, w: 0}
@@ -33944,6 +34042,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1408265839}
   destination: {fileID: 1962979556}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &788231316
 GameObject:
   m_ObjectHideFlags: 0
@@ -33992,6 +34091,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1506933289}
   destination: {fileID: 1799875234}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &788231319
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34283,6 +34383,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1582505312}
   destination: {fileID: 1547560154}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &796626394
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36004,6 +36105,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 721770033}
   destination: {fileID: 1845102390}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &817833465
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36807,6 +36909,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 62578636}
   destination: {fileID: 375721813}
+  TipPinch: {fileID: 0}
 --- !u!114 &837874374
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36995,6 +37098,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 21569287}
   destination: {fileID: 313463371}
+  TipPinch: {fileID: 0}
 --- !u!120 &838131982
 LineRenderer:
   serializedVersion: 2
@@ -37369,6 +37473,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1746020547}
   destination: {fileID: 1273524499}
+  TipPinch: {fileID: 0}
 --- !u!114 &838984468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37676,6 +37781,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1917674663}
   destination: {fileID: 1904640983}
+  TipPinch: {fileID: 0}
 --- !u!114 &846126714
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37967,6 +38073,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1854612267}
   destination: {fileID: 1714322611}
+  TipPinch: {fileID: 0}
 --- !u!1 &852034363
 GameObject:
   m_ObjectHideFlags: 0
@@ -39300,6 +39407,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 68330805}
   destination: {fileID: 1946658848}
+  TipPinch: {fileID: 0}
 --- !u!114 &877949330
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39866,6 +39974,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1089443592}
   destination: {fileID: 1109570119}
+  TipPinch: {fileID: 0}
 --- !u!120 &892616841
 LineRenderer:
   serializedVersion: 2
@@ -40180,6 +40289,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 295260401}
   destination: {fileID: 1526800535}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &904589164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40771,6 +40881,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 791961023}
   destination: {fileID: 1989354263}
+  TipPinch: {fileID: 0}
 --- !u!114 &915823994
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41045,6 +41156,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1408265839}
   destination: {fileID: 751348920}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &918645309
 GameObject:
   m_ObjectHideFlags: 0
@@ -41094,6 +41206,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 21569287}
   destination: {fileID: 776817086}
+  TipPinch: {fileID: 0}
 --- !u!120 &918645312
 LineRenderer:
   serializedVersion: 2
@@ -41416,6 +41529,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 21569287}
   destination: {fileID: 1511053149}
+  TipPinch: {fileID: 0}
 --- !u!120 &930688364
 LineRenderer:
   serializedVersion: 2
@@ -41798,6 +41912,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 241426427}
   destination: {fileID: 981940722}
+  TipPinch: {fileID: 0}
 --- !u!114 &943195171
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42660,6 +42775,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 2069602143}
   destination: {fileID: 715729725}
+  TipPinch: {fileID: 0}
 --- !u!1 &970013033
 GameObject:
   m_ObjectHideFlags: 0
@@ -42837,6 +42953,7 @@ MonoBehaviour:
   RegTipPinch: {fileID: 383153560}
   RegLateral: {fileID: 1053245966}
   RegLargeDiameter: {fileID: 524906499}
+  FeedbackScreen: {fileID: 1121831230}
 --- !u!1 &977060701
 GameObject:
   m_ObjectHideFlags: 0
@@ -42885,6 +43002,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1023476800}
   destination: {fileID: 1158546938}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &977060704
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43417,6 +43535,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 68330805}
   destination: {fileID: 1661385730}
+  TipPinch: {fileID: 0}
 --- !u!114 &986826856
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43724,6 +43843,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1042046888}
   destination: {fileID: 791961023}
+  TipPinch: {fileID: 0}
 --- !u!114 &997591453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43895,6 +44015,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1042046888}
   destination: {fileID: 1587492206}
+  TipPinch: {fileID: 0}
 --- !u!114 &1002342687
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44169,6 +44290,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1408265839}
   destination: {fileID: 1060313006}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &1016023032
 GameObject:
   m_ObjectHideFlags: 0
@@ -44914,6 +45036,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1048465918}
   destination: {fileID: 979947837}
+  TipPinch: {fileID: 0}
 --- !u!1 &1033487188
 GameObject:
   m_ObjectHideFlags: 0
@@ -45065,6 +45188,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 726590251}
   destination: {fileID: 1859355891}
+  TipPinch: {fileID: 0}
 --- !u!1 &1035381915
 GameObject:
   m_ObjectHideFlags: 0
@@ -45132,6 +45256,9 @@ MonoBehaviour:
   LargeDiameterIndexKnucklePos: {fileID: 1714322615}
   TrialNumberController: {fileID: 1089748547}
   BlockingPlaneLargeDiameter: {fileID: 1100697166}
+  Redraw: 0
+  RegLargeDiameterHolder: {fileID: 719751502}
+  FeedbackTest: {fileID: 724552729}
 --- !u!1 &1039146651
 GameObject:
   m_ObjectHideFlags: 0
@@ -45213,6 +45340,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 803030961}
   destination: {fileID: 1912102559}
+  TipPinch: {fileID: 0}
 --- !u!120 &1039689604
 LineRenderer:
   serializedVersion: 2
@@ -45877,6 +46005,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 442008702}
   destination: {fileID: 1296023327}
+  TipPinch: {fileID: 0}
 --- !u!120 &1042947763
 LineRenderer:
   serializedVersion: 2
@@ -46064,6 +46193,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1248197023}
   destination: {fileID: 1714376104}
+  TipPinch: {fileID: 0}
 --- !u!114 &1044962122
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47176,6 +47306,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1419986416}
   destination: {fileID: 1083722488}
+  TipPinch: {fileID: 0}
 --- !u!120 &1061883362
 LineRenderer:
   serializedVersion: 2
@@ -48857,6 +48988,30 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 1
           m_CallState: 2
+        - m_Target: {fileID: 724552729}
+          m_TargetAssemblyTypeName: FeedbackTest, Assembly-CSharp
+          m_MethodName: GuidanceInstructionsOff
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 1121831230}
+          m_TargetAssemblyTypeName: FeedbackScreen, Assembly-CSharp
+          m_MethodName: ResetScreen
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
   - keyword: Pencil
     response:
       m_PersistentCalls:
@@ -49524,6 +49679,30 @@ MonoBehaviour:
         - m_Target: {fileID: 1302232545}
           m_TargetAssemblyTypeName: HandUse, Assembly-CSharp
           m_MethodName: InstructionsOff
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 724552729}
+          m_TargetAssemblyTypeName: FeedbackTest, Assembly-CSharp
+          m_MethodName: GuidanceInstructionsOff
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 1121831230}
+          m_TargetAssemblyTypeName: FeedbackScreen, Assembly-CSharp
+          m_MethodName: ResetScreen
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -52657,6 +52836,463 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1526800535}
   destination: {fileID: 2083053250}
+  TipPinch: {fileID: 1288980494}
+--- !u!1001 &1121831222
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -1954203695318403912, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1954203695318403912, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: additionalOffset.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1954203695318403912, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: additionalOffset.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1954203695318403912, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: additionalOffset.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 482541237737822506, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_textAlignment
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 482541237737822506, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 482541237737822506, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 482541237737822506, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 482541237737822548, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1281587130050934810, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: targetViewPercentV
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1324094653149575863, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1636924909616545563, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2870233259143716707, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3217069080027750468, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: maxViewVerticalDegrees
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3217069080027750468, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: maxViewHorizontalDegrees
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3677022320170089600, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3677022320170089726, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_textAlignment
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 3677022320170089726, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 3677022320170089726, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 3677022320170089726, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3741233179106323151, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_textAlignment
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 3741233179106323151, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 3741233179106323151, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 3741233179106323151, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3968914217840867596, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.34
+      objectReference: {fileID: 0}
+    - target: {fileID: 3968914217840867596, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3968914217840867596, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 3968914217840867596, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3968914217840867596, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3968914217840867596, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3968914217840867596, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3982157333055104288, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.009
+      objectReference: {fileID: 0}
+    - target: {fileID: 3982157333055104288, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.0275
+      objectReference: {fileID: 0}
+    - target: {fileID: 4026208216943969014, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.1182
+      objectReference: {fileID: 0}
+    - target: {fileID: 4026208216943969014, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.0608
+      objectReference: {fileID: 0}
+    - target: {fileID: 5071660326773158394, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5506555777999257172, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_textAlignment
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 5506555777999257172, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 5506555777999257172, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 5506555777999257172, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514614719784626203, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514614719784626277, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_textAlignment
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514614719784626277, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514614719784626277, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514614719784626277, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5931198887527984356, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_text
+      value: 'To toggle dictionary
+
+        - "dictionary on"
+
+        - "dictionary
+        off"
+
+
+
+        To toggle visual background
+
+        - "background on"
+
+        -
+        "background off"
+
+
+
+        Initial calibration
+
+        - "calibrate"
+
+        -
+        "calibration"
+
+
+
+        Objects with target poses
+
+        - "pen"
+
+        -
+        "pencil"
+
+        - "card"
+
+        - "credit card"
+
+        - "paper"
+
+        -
+        "can"
+
+        - "bottle"
+
+        - "block"
+
+
+
+'
+      objectReference: {fileID: 0}
+    - target: {fileID: 5931198887527984356, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_fontSize
+      value: 0.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 5931198887527984356, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_margin.w
+      value: -0.20860475
+      objectReference: {fileID: 0}
+    - target: {fileID: 5931198887527984356, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_margin.z
+      value: -0.07723607
+      objectReference: {fileID: 0}
+    - target: {fileID: 5931198887527984356, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 0.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 5931198887527984356, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_textAlignment
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 5931198887527984356, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 6361160698668393191, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6722064896235382973, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_text
+      value: 'Error: you must set a therapist pose using "therapist set" before you
+        can say "custom pose". Please say "reset" or "home" to continue.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 6722064896235382973, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_fontSize
+      value: 0.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 6722064896235382973, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_margin.w
+      value: -0.0453327
+      objectReference: {fileID: 0}
+    - target: {fileID: 6722064896235382973, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_margin.x
+      value: -0.07320947
+      objectReference: {fileID: 0}
+    - target: {fileID: 6722064896235382973, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_margin.y
+      value: -0.03990389
+      objectReference: {fileID: 0}
+    - target: {fileID: 6722064896235382973, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_margin.z
+      value: -0.044984713
+      objectReference: {fileID: 0}
+    - target: {fileID: 6722064896235382973, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6722064896235382973, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 0.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 6722064896235382973, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_textAlignment
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 6722064896235382973, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 6722064896235382973, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 6722064896235382973, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7076764493720706127, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: titleText
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7076764493720706127, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: descriptionText
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7140992068560805253, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: c171fa727ea5d7c4991c0c542ec00079, type: 2}
+    - target: {fileID: 7917488250107063852, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8451469530216736245, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8451469530216736245, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8451469530216736245, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 8451469530216736245, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8451469530216736245, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8451469530216736245, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8451469530216736245, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8451469530216736245, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8451469530216736245, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8451469530216736245, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8451469530216736246, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_Name
+      value: FeedbackScreen
+      objectReference: {fileID: 0}
+    - target: {fileID: 8451469530216736246, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8781469162883619712, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_textAlignment
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 8781469162883619712, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 8781469162883619712, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 8781469162883619712, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: 5971028463900056479, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+    - {fileID: 3524051035191535750, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+    - {fileID: 6361160698668393191, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8451469530216736246, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1121831230}
+  m_SourcePrefab: {fileID: 100100000, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+--- !u!1 &1121831223 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8451469530216736246, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
+  m_PrefabInstance: {fileID: 1121831222}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1121831230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1121831223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c133d5b7944829248ac60d4a2ab459f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  feedbackScreen: {fileID: 1121831230}
+  MainCamera: {fileID: 963194232}
+  FeedbackTest: {fileID: 724552729}
+  HandTracking: {fileID: 239697152}
+  RegTipPinch: {fileID: 383153560}
+  RegTipPinchHolder: {fileID: 1480415357}
+  TipPinch: {fileID: 1288980494}
+  RegLateral: {fileID: 1053245966}
+  RegLateralHolder: {fileID: 527632541}
+  Lateral: {fileID: 1854149556}
+  RegLargeDiameter: {fileID: 524906499}
+  RegLargeDiameterHolder: {fileID: 719751502}
+  LargeDiameter: {fileID: 1035381917}
+  NewPositions: {fileID: 970257679}
+  NewPositionsHolder: {fileID: 842184}
+  ActualRig: {fileID: 1584706383}
+  TipPinchRig: {fileID: 783360864}
+  LateralRig: {fileID: 1738816645}
+  LargeDiameterRig: {fileID: 600573731}
+  localPosActualRig: {x: 0, y: 0, z: 0}
+  localPosTargetRig: {x: 0, y: 0, z: 0}
+  localPosActualSkeleton: {x: 0, y: 0, z: 0}
+  localPosTargetSkeleton: {x: 0, y: 0, z: 0}
+  localScaleRig: {x: 0, y: 0, z: 0}
+  localRotActualRig: {x: 0, y: 0, z: 0, w: 0}
+  localRotTargetRig: {x: 0, y: 0, z: 0, w: 0}
+  localRotActualSkeleton: {x: 0, y: 0, z: 0, w: 0}
+  localRotTargetSkeleton: {x: 0, y: 0, z: 0, w: 0}
+  ScreenIsOn: 0
+  screenTime: 0
 --- !u!1 &1132398704
 GameObject:
   m_ObjectHideFlags: 0
@@ -52738,6 +53374,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 313463371}
   destination: {fileID: 803030961}
+  TipPinch: {fileID: 0}
 --- !u!120 &1133778741
 LineRenderer:
   serializedVersion: 2
@@ -53649,6 +54286,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 481831998}
   destination: {fileID: 1315584638}
+  TipPinch: {fileID: 0}
 --- !u!120 &1168777398
 LineRenderer:
   serializedVersion: 2
@@ -54355,6 +54993,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1657501528}
   destination: {fileID: 1052804119}
+  TipPinch: {fileID: 0}
 --- !u!1 &1191692101
 GameObject:
   m_ObjectHideFlags: 0
@@ -54621,6 +55260,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 2009458567}
   destination: {fileID: 1872557620}
+  TipPinch: {fileID: 0}
 --- !u!1 &1208888252
 GameObject:
   m_ObjectHideFlags: 0
@@ -54714,6 +55354,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1286425211}
   destination: {fileID: 1068380274}
+  TipPinch: {fileID: 0}
 --- !u!114 &1209315047
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55193,6 +55834,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1821573944}
   destination: {fileID: 712556401}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &1212665733
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55866,6 +56508,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1248197023}
   destination: {fileID: 1917674663}
+  TipPinch: {fileID: 0}
 --- !u!114 &1242551585
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56140,6 +56783,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1714709891}
   destination: {fileID: 2041338615}
+  TipPinch: {fileID: 0}
 --- !u!1 &1243226787
 GameObject:
   m_ObjectHideFlags: 0
@@ -56291,6 +56935,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 2067564407}
   destination: {fileID: 1285124029}
+  TipPinch: {fileID: 0}
 --- !u!1 &1247731568
 GameObject:
   m_ObjectHideFlags: 0
@@ -57224,6 +57869,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 237846217}
   destination: {fileID: 1089443592}
+  TipPinch: {fileID: 0}
 --- !u!120 &1259269585
 LineRenderer:
   serializedVersion: 2
@@ -58014,6 +58660,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1165865457}
   destination: {fileID: 1286425211}
+  TipPinch: {fileID: 0}
 --- !u!114 &1280992123
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58548,6 +59195,7 @@ MonoBehaviour:
   Lateral: {fileID: 1854149556}
   tipPinch: {fileID: 1288980494}
   RegTipPinch: {fileID: 383153560}
+  RegTipPinchHolder: {fileID: 1480415357}
   TherapistJoints: {fileID: 1836901793}
   MainCamera: {fileID: 963194232}
   PalmPos: {fileID: 1097389332}
@@ -58568,6 +59216,8 @@ MonoBehaviour:
   TrialNumberController: {fileID: 1089748547}
   BlockingPlaneTipPinch: {fileID: 363599829}
   TipPinchPalmPos: {fileID: 1137483281}
+  Redraw: 0
+  FeedbackTest: {fileID: 724552729}
 --- !u!1 &1296023326
 GameObject:
   m_ObjectHideFlags: 0
@@ -59471,6 +60121,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1506933289}
   destination: {fileID: 546350470}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &1310050666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -59885,6 +60536,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 375721813}
   destination: {fileID: 1355272854}
+  TipPinch: {fileID: 0}
 --- !u!114 &1328765645
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60628,6 +61280,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 196591158}
   destination: {fileID: 383303116}
+  TipPinch: {fileID: 0}
 --- !u!114 &1356062468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60799,6 +61452,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 2084530740}
   destination: {fileID: 1165865457}
+  TipPinch: {fileID: 0}
 --- !u!114 &1372015757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61091,6 +61745,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 492556627}
   destination: {fileID: 1419986416}
+  TipPinch: {fileID: 0}
 --- !u!120 &1375357723
 LineRenderer:
   serializedVersion: 2
@@ -61852,6 +62507,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1467906620}
   destination: {fileID: 1963674062}
+  TipPinch: {fileID: 0}
 --- !u!114 &1397280862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62142,6 +62798,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1531041469}
   destination: {fileID: 839219552}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &1400137563
 GameObject:
   m_ObjectHideFlags: 0
@@ -62478,6 +63135,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 87902179}
   destination: {fileID: 2009458567}
+  TipPinch: {fileID: 0}
 --- !u!1 &1408265838
 GameObject:
   m_ObjectHideFlags: 0
@@ -62917,6 +63575,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 599087940}
   destination: {fileID: 1726545020}
+  TipPinch: {fileID: 0}
 --- !u!114 &1413727103
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63673,6 +64332,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1258489730}
   destination: {fileID: 778559801}
+  TipPinch: {fileID: 0}
 --- !u!1 &1426964513
 GameObject:
   m_ObjectHideFlags: 0
@@ -63721,6 +64381,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 709476468}
   destination: {fileID: 1340043771}
+  TipPinch: {fileID: 0}
 --- !u!114 &1426964516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64129,6 +64790,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1551127266}
   destination: {fileID: 206119457}
+  TipPinch: {fileID: 0}
 --- !u!1 &1436367549
 GameObject:
   m_ObjectHideFlags: 0
@@ -64177,6 +64839,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1506933289}
   destination: {fileID: 1708975648}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &1436367552
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64876,6 +65539,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 2069602143}
   destination: {fileID: 970013034}
+  TipPinch: {fileID: 0}
 --- !u!114 &1459472182
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65051,6 +65715,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 696850811}
   destination: {fileID: 819937728}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &1464541714
 GameObject:
   m_ObjectHideFlags: 0
@@ -65459,6 +66124,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1209330730}
   destination: {fileID: 1740371070}
+  TipPinch: {fileID: 0}
 --- !u!4 &1469655679 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400002, guid: b64663fc62df24747a19b63a434e3490, type: 3}
@@ -65888,6 +66554,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 2137546942}
   destination: {fileID: 481831998}
+  TipPinch: {fileID: 0}
 --- !u!120 &1484562105
 LineRenderer:
   serializedVersion: 2
@@ -66732,6 +67399,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 864705277}
   destination: {fileID: 1170716186}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &1509090707
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67128,6 +67796,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 626207034}
   destination: {fileID: 1844906213}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &1514946536
 GameObject:
   m_ObjectHideFlags: 0
@@ -67625,6 +68294,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 751881252}
   destination: {fileID: 1746020547}
+  TipPinch: {fileID: 0}
 --- !u!114 &1537896757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67812,6 +68482,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 2146190295}
   destination: {fileID: 1988784392}
+  TipPinch: {fileID: 0}
 --- !u!114 &1541227065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68830,6 +69501,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1445813878}
   destination: {fileID: 1055618911}
+  TipPinch: {fileID: 0}
 --- !u!1 &1558073707
 GameObject:
   m_ObjectHideFlags: 0
@@ -68981,6 +69653,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1844906213}
   destination: {fileID: 51229858}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &1563879958
 GameObject:
   m_ObjectHideFlags: 0
@@ -69801,6 +70474,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1109246531}
   destination: {fileID: 1821573944}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &1574627700
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70536,6 +71210,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HandTracking: {fileID: 239697152}
+  MainCamera: {fileID: 963194232}
   PalmPos: {fileID: 1097389332}
   ActualMeshController: {fileID: 1514946538}
   GraspState: 0
@@ -71020,6 +71695,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 440649381}
   destination: {fileID: 512768082}
+  TipPinch: {fileID: 0}
 --- !u!114 &1593725143
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71294,6 +71970,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1408265839}
   destination: {fileID: 411652926}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &1611314563 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100024, guid: b64663fc62df24747a19b63a434e3490, type: 3}
@@ -71480,6 +72157,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1470121133}
   destination: {fileID: 985953224}
+  TipPinch: {fileID: 0}
 --- !u!114 &1611551424
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71874,6 +72552,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 222927069}
   destination: {fileID: 1209330730}
+  TipPinch: {fileID: 0}
 --- !u!1 &1619617770
 GameObject:
   m_ObjectHideFlags: 0
@@ -72025,6 +72704,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 2142032927}
   destination: {fileID: 1551127266}
+  TipPinch: {fileID: 0}
 --- !u!1 &1629374651
 GameObject:
   m_ObjectHideFlags: 0
@@ -72073,6 +72753,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1069847185}
   destination: {fileID: 709476468}
+  TipPinch: {fileID: 0}
 --- !u!114 &1629374654
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73034,6 +73715,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1716990961}
   destination: {fileID: 802763077}
+  TipPinch: {fileID: 0}
 --- !u!114 &1688768022
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73355,6 +74037,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 710271588}
   destination: {fileID: 774334438}
+  TipPinch: {fileID: 0}
 --- !u!114 &1690140637
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73526,6 +74209,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 993515742}
   destination: {fileID: 1021203336}
+  TipPinch: {fileID: 0}
 --- !u!114 &1695734121
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73974,6 +74658,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1726545020}
   destination: {fileID: 1656879387}
+  TipPinch: {fileID: 0}
 --- !u!114 &1707008274
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -74145,6 +74830,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1420179771}
   destination: {fileID: 440649381}
+  TipPinch: {fileID: 0}
 --- !u!114 &1707712485
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -74965,6 +75651,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1534219760}
   destination: {fileID: 509043027}
+  TipPinch: {fileID: 0}
 --- !u!120 &1720132190
 LineRenderer:
   serializedVersion: 2
@@ -76833,6 +77520,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1099943679}
   destination: {fileID: 649293727}
+  TipPinch: {fileID: 0}
 --- !u!120 &1748194346
 LineRenderer:
   serializedVersion: 2
@@ -77531,6 +78219,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 2069602143}
   destination: {fileID: 1854612267}
+  TipPinch: {fileID: 0}
 --- !u!1 &1768063324
 GameObject:
   m_ObjectHideFlags: 0
@@ -78150,6 +78839,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1962979556}
   destination: {fileID: 626207034}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &1783182675
 GameObject:
   m_ObjectHideFlags: 0
@@ -78898,6 +79588,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 776817086}
   destination: {fileID: 914132883}
+  TipPinch: {fileID: 0}
 --- !u!120 &1799715503
 LineRenderer:
   serializedVersion: 2
@@ -79656,6 +80347,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 802915684}
   destination: {fileID: 2076586874}
+  TipPinch: {fileID: 0}
 --- !u!114 &1823394778
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -80395,6 +81087,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1060313006}
   destination: {fileID: 1531041469}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &1845102389
 GameObject:
   m_ObjectHideFlags: 0
@@ -80666,6 +81359,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 661979847}
   destination: {fileID: 2075391142}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &1849530590
 GameObject:
   m_ObjectHideFlags: 0
@@ -81057,6 +81751,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 970013034}
   destination: {fileID: 222927069}
+  TipPinch: {fileID: 0}
 --- !u!1 &1854149554
 GameObject:
   m_ObjectHideFlags: 0
@@ -81124,6 +81819,9 @@ MonoBehaviour:
   LateralIndexKnucklePos: {fileID: 1859355895}
   TrialNumberController: {fileID: 1089748547}
   BlockingPlaneLateral: {fileID: 685694165}
+  Redraw: 0
+  RegLateralHolder: {fileID: 527632541}
+  FeedbackTest: {fileID: 724552729}
 --- !u!1 &1854612266
 GameObject:
   m_ObjectHideFlags: 0
@@ -81292,6 +81990,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1248197023}
   destination: {fileID: 1069847185}
+  TipPinch: {fileID: 0}
 --- !u!114 &1859303664
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81583,6 +82282,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 599938908}
   destination: {fileID: 227112093}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &1864449696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81755,6 +82455,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1946658848}
   destination: {fileID: 751881252}
+  TipPinch: {fileID: 0}
 --- !u!114 &1871448261
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82062,6 +82763,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1966708821}
   destination: {fileID: 688130997}
+  TipPinch: {fileID: 0}
 --- !u!114 &1874765857
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82728,6 +83430,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1021203336}
   destination: {fileID: 335839943}
+  TipPinch: {fileID: 0}
 --- !u!114 &1885868698
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83037,6 +83740,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 814140827}
   destination: {fileID: 2143527700}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &1890925879
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83551,6 +84255,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1053524848}
   destination: {fileID: 1121344313}
+  TipPinch: {fileID: 0}
 --- !u!1 &1912102558
 GameObject:
   m_ObjectHideFlags: 0
@@ -83841,6 +84546,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 942413489}
   destination: {fileID: 814562917}
+  TipPinch: {fileID: 0}
 --- !u!114 &1913419301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -84464,6 +85170,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1799875234}
   destination: {fileID: 1582505312}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &1921083317
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -84635,6 +85342,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1248197023}
   destination: {fileID: 1470121133}
+  TipPinch: {fileID: 0}
 --- !u!114 &1923772717
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -85070,6 +85778,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1400137564}
   destination: {fileID: 1414274049}
+  TipPinch: {fileID: 0}
 --- !u!1 &1929985744
 GameObject:
   m_ObjectHideFlags: 0
@@ -85342,6 +86051,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 2069602143}
   destination: {fileID: 1400137564}
+  TipPinch: {fileID: 0}
 --- !u!1 &1936734050
 GameObject:
   m_ObjectHideFlags: 0
@@ -85390,6 +86100,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1042046888}
   destination: {fileID: 853340286}
+  TipPinch: {fileID: 0}
 --- !u!114 &1936734053
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -85718,6 +86429,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1912102559}
   destination: {fileID: 1099943679}
+  TipPinch: {fileID: 0}
 --- !u!120 &1943991107
 LineRenderer:
   serializedVersion: 2
@@ -85905,6 +86617,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1506933289}
   destination: {fileID: 814140827}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &1944442949
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86355,6 +87068,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1849530591}
   destination: {fileID: 993515742}
+  TipPinch: {fileID: 0}
 --- !u!114 &1950228099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86517,6 +87231,7 @@ Transform:
   - {fileID: 23327095}
   - {fileID: 1735287061}
   - {fileID: 43782788}
+  - {fileID: 724552728}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1951544160
@@ -86567,6 +87282,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1989354263}
   destination: {fileID: 323354533}
+  TipPinch: {fileID: 0}
 --- !u!114 &1951544163
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86739,6 +87455,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 914132883}
   destination: {fileID: 2137546942}
+  TipPinch: {fileID: 0}
 --- !u!120 &1961041826
 LineRenderer:
   serializedVersion: 2
@@ -87544,6 +88261,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 494270444}
   destination: {fileID: 2067564407}
+  TipPinch: {fileID: 0}
 --- !u!1 &1979990013
 GameObject:
   m_ObjectHideFlags: 0
@@ -87668,6 +88386,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1661385730}
   destination: {fileID: 1716990961}
+  TipPinch: {fileID: 0}
 --- !u!114 &1983118904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87855,6 +88574,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1547560154}
   destination: {fileID: 1023476800}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &1987986100
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88026,6 +88746,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 837452602}
   destination: {fileID: 1420179771}
+  TipPinch: {fileID: 0}
 --- !u!114 &1988188275
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88847,6 +89568,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 613760769}
   destination: {fileID: 1265708780}
+  TipPinch: {fileID: 0}
 --- !u!114 &2001609473
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -89911,6 +90633,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 546350470}
   destination: {fileID: 1746460578}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &2020282360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -90106,6 +90829,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 814562917}
   destination: {fileID: 396248488}
+  TipPinch: {fileID: 0}
 --- !u!114 &2034076233
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -90380,6 +91104,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1714322611}
   destination: {fileID: 87902179}
+  TipPinch: {fileID: 0}
 --- !u!1 &2041338614
 GameObject:
   m_ObjectHideFlags: 0
@@ -90651,6 +91376,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 2069602143}
   destination: {fileID: 494270444}
+  TipPinch: {fileID: 0}
 --- !u!1 &2050014455
 GameObject:
   m_ObjectHideFlags: 0
@@ -91313,6 +92039,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 839219552}
   destination: {fileID: 661979847}
+  TipPinch: {fileID: 1288980494}
 --- !u!1 &2069602142
 GameObject:
   m_ObjectHideFlags: 0
@@ -92773,6 +93500,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1853109737}
   destination: {fileID: 206427210}
+  TipPinch: {fileID: 1288980494}
 --- !u!114 &2104746554
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92944,6 +93672,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 396248488}
   destination: {fileID: 367514798}
+  TipPinch: {fileID: 0}
 --- !u!114 &2110004591
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93371,6 +94100,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 1374204153}
   destination: {fileID: 1746928485}
+  TipPinch: {fileID: 0}
 --- !u!1 &2124306551
 GameObject:
   m_ObjectHideFlags: 0
@@ -94438,6 +95168,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   origin: {fileID: 778559801}
   destination: {fileID: 2097929752}
+  TipPinch: {fileID: 0}
 --- !u!1 &2143527699
 GameObject:
   m_ObjectHideFlags: 0
@@ -94806,7 +95537,7 @@ SceneRoots:
   - {fileID: 1208888254}
   - {fileID: 1132398705}
   - {fileID: 1951308823}
-  - {fileID: 724552726}
+  - {fileID: 1121831222}
   - {fileID: 1913610907}
   - {fileID: 239697149}
   - {fileID: 1544650973}

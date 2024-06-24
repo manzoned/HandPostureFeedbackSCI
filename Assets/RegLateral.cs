@@ -27,7 +27,6 @@ public class RegLateral : MonoBehaviour
         if (RegLargeDiameter.GraspState == 0 && RegTipPinch.GraspState == 0 && RegTherapistJoints.GraspState == 0)
         {
             RegLateralHolder.gameObject.SetActive(true);
-            //gameObject.SetActive(true);
             GraspState = 1;
             PalmPos.AlignPositions();
         }
@@ -74,7 +73,6 @@ public class RegLateral : MonoBehaviour
     {
         regLateral.transform.parent = MainCamera.transform;
         transform.SetLocalPositionAndRotation(localPos, localRot);
-        transform.localScale = Lateral.calibrateRatioVector;
     }
 
     // Start is called before the first frame update

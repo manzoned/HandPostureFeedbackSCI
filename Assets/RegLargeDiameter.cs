@@ -30,7 +30,6 @@ public class RegLargeDiameter : MonoBehaviour
         if (RegTipPinch.GraspState == 0 && RegLateral.GraspState == 0 && RegTherapistJoints.GraspState == 0)
         {
             RegLargeDiameterHolder.gameObject.SetActive(true);
-            //gameObject.SetActive(true);
             GraspState = 1;
             PalmPos.AlignPositions();
         }
@@ -79,7 +78,6 @@ public class RegLargeDiameter : MonoBehaviour
     {
         regLargeDiameter.transform.parent = MainCamera.transform;
         transform.SetLocalPositionAndRotation(localPos, localRot);
-        transform.localScale = largeDiameter.calibrateRatioVector;
     }
 
     // Start is called before the first frame update

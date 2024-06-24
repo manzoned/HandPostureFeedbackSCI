@@ -17,6 +17,7 @@ public class NewPositions : MonoBehaviour
     public RegTipPinch RegTipPinch;
     public RegLateral RegLateral;
     public RegLargeDiameter RegLargeDiameter;
+    public FeedbackScreen FeedbackScreen;
 /*    public void Disappear()
     {
         gameObject.SetActive(false);
@@ -50,7 +51,8 @@ public class NewPositions : MonoBehaviour
             localRot = new Quaternion(0f, 0f, 0f, 0);
             localRot.eulerAngles = new Vector3(-7.215f, -16.44f, 4.463f);
         }*/
-        newPositions.transform.parent = MainCamera.transform;
+
+        //newPositions.transform.parent = MainCamera.transform;
         if(RegTipPinch.GraspState == 1)
         {
             transform.SetLocalPositionAndRotation(RegTipPinch.localPos, RegTipPinch.localRot);
@@ -63,6 +65,8 @@ public class NewPositions : MonoBehaviour
         {
             transform.SetLocalPositionAndRotation(RegLargeDiameter.localPos, RegLargeDiameter.localRot);
         }
+
+        FeedbackScreen.ScreenOn();
         
         //transform.localScale = TipPinch.calibrateRatioVector;
     }
@@ -71,6 +75,7 @@ public class NewPositions : MonoBehaviour
     {
         newPositions.transform.parent = NewPositionsHolder.transform;
         transform.SetLocalPositionAndRotation(localPosHome, localRotHome);
+        transform.localScale = new Vector3(1, 1, 1);
         newParented = 0;
         
 

@@ -7,6 +7,7 @@ public class LineCodeTarget : MonoBehaviour
     LineRenderer lineRenderer;
     public Transform origin;
     public Transform destination;
+    public TipPinch TipPinch;
 
 /*    public void Redraw()
     {

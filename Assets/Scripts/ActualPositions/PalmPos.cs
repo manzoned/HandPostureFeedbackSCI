@@ -58,8 +58,10 @@ public class PalmPos : MonoBehaviour
         StartAlign++;
         //if(NewPositions.newParented == 1)
         //{
+
             if (RegTipPinch.GraspState == 1)
             {
+
                 RegPos = RegTipPinchPalmPos.tempPosition;
                 RegRot = RegTipPinchPalmPos.tempRotation;
             }
@@ -134,6 +136,10 @@ public class PalmPos : MonoBehaviour
             }
             if (StartAlign == StartAlignThreshold)
             {
+                if(HandTracking.HandUsed == 2)
+                {
+                    //gameObject.transform.
+                }    
 
                 NewPositions.ParentAlign(); 
                 if(RegTipPinch.GraspState == 1)
@@ -149,6 +155,7 @@ public class PalmPos : MonoBehaviour
                     RegLargeDiameter.ParentAlign();
                 }
 
+                StartAlign++;
                 
             }
             

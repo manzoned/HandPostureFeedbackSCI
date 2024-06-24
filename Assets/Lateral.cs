@@ -27,6 +27,9 @@ public class Lateral : MonoBehaviour
     public LateralIndexKnucklePos LateralIndexKnucklePos;
     public TrialNumberController TrialNumberController;
     public BlockingPlaneLateral BlockingPlaneLateral;
+    public int Redraw;
+    public RegLateralHolder RegLateralHolder;
+    public FeedbackTest FeedbackTest;
 
     public void Appear()
     {
@@ -44,6 +47,7 @@ public class Lateral : MonoBehaviour
                 GraspState = 1;
                 RegLateral.GraspState = 1;
                 BlockingPlaneLateral.BlockGuidance();
+                FeedbackTest.GuidanceInstructions();
             }
         }
 
@@ -116,33 +120,50 @@ public class Lateral : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (GraspState == 1 && waitKey < 2)
+        if (GraspState == 1 && waitKey < 2) // waitKey < 2
         {
-            
-
-            if(waitKey == 1 && targetParented == 0)
+            if (waitKey == 1 && targetParented == 0)
             {
-                //lateral.transform.parent = MainCamera.transform;
+
                 transform.SetLocalPositionAndRotation(localPos, localRot);
+
+
                 targetParented++;
             }
-            
 
+
+            waitKey++;
+
+        }
+        if (Redraw < 5)
+        {
             if (postureState == 1 && calibrateState == 0)
             {
                 Resize();
                 transform.localScale = calibrateRatioVector;
-                if(HandTracking.HandUsed == 2)
+                if (HandTracking.HandUsed == 2)
                 {
                     transform.localScale = new Vector3(calibrateRatioVector.x * -1, calibrateRatioVector.y, calibrateRatioVector.z);
+                    RegLateralHolder.gameObject.SetActive(true);
                 }
             }
-            //postureState = 1;
-            //waitKey = 1;
-            postureState++;
-            waitKey++;
+
+            if (HandTracking.HandUsed == 2)
+            {
+                if (Redraw > 2)
+                {
+                    RegLateral.transform.localScale = new Vector3(calibrateRatioVector.x * -1, calibrateRatioVector.y, calibrateRatioVector.z);
+                }
+            }
+            if (Redraw == 4)
+            {
+                RegLateralHolder.gameObject.SetActive(false);
+            }
 
         }
+        Redraw++;
+
+        postureState++;
 
     }
 }

@@ -30,8 +30,8 @@ public class RegTipPinch : MonoBehaviour
     {
         if (RegLargeDiameter.GraspState == 0 && RegLateral.GraspState == 0 && RegTherapistJoints.GraspState == 0)
         {
+
             RegTipPinchHolder.gameObject.SetActive(true);
-            //gameObject.SetActive(true);
             GraspState = 1;
             PalmPos.AlignPositions(); 
 
@@ -85,9 +85,10 @@ public class RegTipPinch : MonoBehaviour
 
     public void ParentAlign()
     {
-        regTipPinch.transform.parent = MainCamera.transform;
+      
+        //regTipPinch.transform.parent = MainCamera.transform;
         transform.SetLocalPositionAndRotation(localPos, localRot);
-        transform.localScale = TipPinch.calibrateRatioVector;
+
     }
 
     // Start is called before the first frame update
