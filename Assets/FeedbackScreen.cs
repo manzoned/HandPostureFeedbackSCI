@@ -69,49 +69,64 @@ public class FeedbackScreen : MonoBehaviour
         }
         
         // set positions for everything on the screen space - might be different for every posture - might need to adjust rotations as well or reset them better
-        localPosActualRig = new Vector3(-0.13f, -0.08f, 0.07f);
-        localPosTargetRig = new Vector3(-0.04f, -0.08f, 0.07f);
-        localPosActualSkeleton = new Vector3(0.13f, -0.02f, -0.25f);
-        localPosTargetSkeleton = new Vector3(0.13f, -0.02f, -0.25f);
-        if(HandTracking.HandUsed == 1)
+
+        if (HandTracking.HandUsed == 1)
         {
             localScaleRig = new Vector3(0.6f, 0.6f, 0.6f);
         }
+
         if(HandTracking.HandUsed == 2)
         {
+
             localScaleRig = new Vector3(-0.6f, 0.6f, 0.6f);
+
+            localPosActualRig = new Vector3(-0.13f, -0.08f, 0.07f);
+            localPosTargetRig = new Vector3(-0.04f, -0.08f, 0.07f);
+            localPosActualSkeleton = new Vector3(0.13f, -0.02f, -0.25f);
+            localPosTargetSkeleton = new Vector3(0.13f, -0.02f, -0.25f);
+
+            
+            
+
+            // set the positions 
+
+            if (TipPinch.GraspState == 1)
+            {
+                localRotActualRig.eulerAngles = new Vector3(11.2f, -180f, -48.9f);
+                localRotTargetSkeleton = RegTipPinch.transform.rotation;
+                localRotTargetRig.eulerAngles = new Vector3(-191.2f, -360f, -48.9f);
+                RegTipPinch.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
+                TipPinchRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
+                TipPinchRig.transform.localScale = localScaleRig;
+            }
+            if (Lateral.GraspState == 1)
+            {
+                localRotActualRig.eulerAngles = new Vector3(11.2f, -180f, -48.9f);
+
+                localRotTargetSkeleton = RegLateral.transform.rotation;
+                localRotTargetRig = LateralRig.transform.rotation;
+                RegLateral.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
+                LateralRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
+                LateralRig.transform.localScale = localScaleRig;
+            }
+            if (LargeDiameter.GraspState == 1)
+            {
+                localRotActualRig.eulerAngles = new Vector3(11.2f, -180f, -48.9f);
+
+                localRotTargetSkeleton = RegLargeDiameter.transform.rotation;
+                localRotTargetRig = LargeDiameterRig.transform.rotation;
+                RegLargeDiameter.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
+                LargeDiameterRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
+                LargeDiameterRig.transform.localScale = localScaleRig;
+            }
+
+            localRotActualSkeleton = NewPositions.transform.rotation;
+            NewPositions.transform.SetLocalPositionAndRotation(localPosActualSkeleton, localRotActualSkeleton);
+            ActualRig.transform.SetLocalPositionAndRotation(localPosActualRig, localRotActualRig);
+            ActualRig.transform.localScale = localScaleRig;
         }
 
-        // set the positions 
-        localRotActualSkeleton = NewPositions.transform.rotation;
-        localRotActualRig = ActualRig.transform.rotation;
-        NewPositions.transform.SetLocalPositionAndRotation(localPosActualSkeleton, localRotActualSkeleton);
-        ActualRig.transform.SetLocalPositionAndRotation(localPosActualRig, localRotActualRig);
-        ActualRig.transform.localScale = localScaleRig;
-        if(TipPinch.GraspState == 1)
-        {
-            localRotTargetSkeleton = RegTipPinch.transform.rotation;
-            localRotTargetRig = TipPinchRig.transform.rotation;
-            RegTipPinch.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
-            TipPinchRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
-            TipPinchRig.transform.localScale = localScaleRig;
-        }
-        if(Lateral.GraspState == 1)
-        {
-            localRotTargetSkeleton = RegLateral.transform.rotation;
-            localRotTargetRig = LateralRig.transform.rotation;
-            RegLateral.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
-            LateralRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
-            LateralRig.transform.localScale = localScaleRig;
-        }
-        if (LargeDiameter.GraspState == 1)
-        {
-            localRotTargetSkeleton = RegLargeDiameter.transform.rotation;
-            localRotTargetRig = LargeDiameterRig.transform.rotation;
-            RegLargeDiameter.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
-            LargeDiameterRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
-            LargeDiameterRig.transform.localScale = localScaleRig;
-        }
+
     }
 
     public void ResetScreen()

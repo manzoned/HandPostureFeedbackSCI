@@ -23,8 +23,16 @@ public class ActualRig : MonoBehaviour
     public LargeDiameter LargeDiameter;
     public TherapistGrasp TherapistGrasp;
     public TherapistJoints TherapistJoints;
+    public Vector3 homePos;
+    public Quaternion homeRot;
 
-    
+/*    public void AdjustAngle()
+    {
+        gameObject.transform.SetLocalPositionAndRotation(localPos, localRot);
+
+    }*/
+
+
     public void Appear()
     {
         
@@ -88,9 +96,12 @@ public class ActualRig : MonoBehaviour
                 float tempZrot = TipPinchRig.transform.eulerAngles.z - 180f * -1;
                 localRot = new Quaternion(0f, 0f, 0f, 0f);
                 //localRot.eulerAngles = new Vector3(TipPinchRig.transform.eulerAngles.x, -375f, tempZrot);
-                localRot.eulerAngles = new Vector3(TipPinchRig.transform.eulerAngles.x, TipPinchRig.transform.eulerAngles.y, tempZrot);
+                //localRot.eulerAngles = new Vector3(TipPinchRig.transform.eulerAngles.x, TipPinchRig.transform.eulerAngles.y, tempZrot);
 
                 localPos = new Vector3(-0.29f, -0.05f, 0.85f);
+                // try absolute values
+                localRot.eulerAngles = new Vector3(11.2f, -180f, -48.9f);
+
                 
             }
             if (Lateral.GraspState == 1)
@@ -119,11 +130,15 @@ public class ActualRig : MonoBehaviour
         gameObject.transform.localScale = localScale;
         gameObject.transform.SetLocalPositionAndRotation(localPos, localRot);
 
+
     }
 
     public void Disappear()
     {
         gameObject.transform.parent = MainCamera.transform;
+
+        gameObject.transform.SetLocalPositionAndRotation(homePos, homeRot);
+
         gameObject.SetActive(false);
         GraspState = 0;
         ActualMeshController.ActualMeshSet = 0;
@@ -132,7 +147,8 @@ public class ActualRig : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        homePos = new Vector3(0f, 0f, 0f);
+        homeRot.eulerAngles = new Vector3(0f, 0f, 0f);
     }
 
     // Update is called once per frame
