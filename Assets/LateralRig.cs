@@ -12,6 +12,7 @@ public class LateralRig : MonoBehaviour
     public Vector3 tempPos;
     public Quaternion tempRot;
     public Vector3 tempScale;
+    public MainCamera MainCamera;
 
     public void Appear()
     {
@@ -50,6 +51,7 @@ public class LateralRig : MonoBehaviour
 
     public void Disappear()
     {
+        gameObject.transform.parent = MainCamera.transform;
         gameObject.SetActive(false);
         GraspState = 0;
     }

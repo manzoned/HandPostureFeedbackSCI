@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 public class FeedbackScreen : MonoBehaviour
 {
     public FeedbackScreen feedbackScreen;
+    public SkeletonHolder SkeletonHolder;
     public MainCamera MainCamera;
     public FeedbackTest FeedbackTest;
     public HandTracking1 HandTracking;
@@ -29,12 +30,17 @@ public class FeedbackScreen : MonoBehaviour
     public Vector3 localPosActualSkeleton;
     public Vector3 localPosTargetSkeleton;
     public Vector3 localScaleRig;
+    public Vector3 localScaleActualSkeleton;
+    public Vector3 localScaleTargetSkeleton;
+    public Vector3 skeletonHolderPos;
+    public Quaternion skeletonHolderRot;
     public Quaternion localRotActualRig;
     public Quaternion localRotTargetRig;
     public Quaternion localRotActualSkeleton;
     public Quaternion localRotTargetSkeleton;
     public int ScreenIsOn;
     public int screenTime;
+    public string TargetName;
 
     public void ScreenOn()
     {
@@ -43,87 +49,224 @@ public class FeedbackScreen : MonoBehaviour
         //AttachtoScreen();
         FeedbackTest.gameObject.SetActive(false);
     }
-    
+
+    public void ResetTargetScale()
+    {
+        // scale was changed when adding skeletons to feedback screen to preserve alignment
+        // need to be changed back what they were in world space
+
+        if (HandTracking.HandUsed == 1)
+        {
+
+            if (TargetName == "TipPinch")
+            {
+                RegTipPinch.transform.localScale = new Vector3(TipPinch.calibrateRatioVector.x, TipPinch.calibrateRatioVector.y, TipPinch.calibrateRatioVector.z);
+            }
+            if (TargetName == "Lateral")
+            {
+                RegLateral.transform.localScale = new Vector3(Lateral.calibrateRatioVector.x, Lateral.calibrateRatioVector.y, Lateral.calibrateRatioVector.z);
+            }
+            if (TargetName == "LargeDiameter")
+            {
+                RegLargeDiameter.transform.localScale = new Vector3(LargeDiameter.calibrateRatioVector.x, LargeDiameter.calibrateRatioVector.y, LargeDiameter.calibrateRatioVector.z);
+            }
+
+        }
+        if (HandTracking.HandUsed == 2)
+        {
+
+            if(TargetName == "TipPinch")
+            {
+                RegTipPinch.transform.localScale = new Vector3(TipPinch.calibrateRatioVector.x * -1, TipPinch.calibrateRatioVector.y, TipPinch.calibrateRatioVector.z);
+            }
+            if(TargetName == "Lateral")
+            {
+                RegLateral.transform.localScale = new Vector3(Lateral.calibrateRatioVector.x * -1, Lateral.calibrateRatioVector.y, Lateral.calibrateRatioVector.z);
+            }
+            if(TargetName == "LargeDiameter")
+            {
+                RegLargeDiameter.transform.localScale = new Vector3(LargeDiameter.calibrateRatioVector.x * -1, LargeDiameter.calibrateRatioVector.y, LargeDiameter.calibrateRatioVector.z);
+            }
+
+        }
+        TargetName = "Null";
+    }
+
     public void AttachtoScreen()
     {
         // attach everything to the screen
         ActualRig.transform.parent = feedbackScreen.transform;
-        NewPositions.transform.parent = feedbackScreen.transform;
-        if(TipPinch.GraspState == 1)
+        NewPositions.transform.parent = SkeletonHolder.transform;
+
+        // scales need to be the same prior to being children of the feedback screen
+        if(HandTracking.HandUsed == 1)
         {
+            localScaleTargetSkeleton = new Vector3(localScaleActualSkeleton.x, localScaleActualSkeleton.y, localScaleActualSkeleton.z);
+
+        }
+        if (HandTracking.HandUsed == 2)
+        {
+            localScaleTargetSkeleton = new Vector3(localScaleActualSkeleton.x * -1, localScaleActualSkeleton.y, localScaleActualSkeleton.z);
+
+        }
+
+        if (TipPinch.GraspState == 1)
+        {
+            RegTipPinch.transform.localScale = localScaleTargetSkeleton;
             TipPinchRig.transform.parent = feedbackScreen.transform;
-            RegTipPinch.transform.parent = feedbackScreen.transform;
+            RegTipPinch.transform.parent = SkeletonHolder.transform;
             TipPinch.gameObject.SetActive(false);
+            TargetName = "TipPinch";
         }
         if(Lateral.GraspState == 1)
         {
+            RegLateral.transform.localScale = localScaleTargetSkeleton;
             LateralRig.transform.parent = feedbackScreen.transform;
-            RegLateral.transform.parent = feedbackScreen.transform;
+            RegLateral.transform.parent = SkeletonHolder.transform;
             Lateral.gameObject.SetActive(false);
+            TargetName = "Lateral";
         }
-        if(LargeDiameter.GraspState == 1)
+        if(LargeDiameter.GraspState ==1)
         {
+            RegLargeDiameter.transform.localScale = localScaleTargetSkeleton;
             LargeDiameterRig.transform.parent = feedbackScreen.transform;
-            RegLargeDiameter.transform.parent = feedbackScreen.transform;
-            LargeDiameter.gameObject.SetActive(false);  
+            RegLargeDiameter.transform.parent = SkeletonHolder.transform;
+            LargeDiameter.gameObject.SetActive(false);
+            TargetName = "LargeDiameter";
         }
-        
+      
         // set positions for everything on the screen space - might be different for every posture - might need to adjust rotations as well or reset them better
 
         if (HandTracking.HandUsed == 1)
         {
             localScaleRig = new Vector3(0.6f, 0.6f, 0.6f);
+            localScaleActualSkeleton = new Vector3(0.8f, 0.8f, 0.8f);
+            localPosActualSkeleton = new Vector3(0f, 0f, 0f);
+            localPosTargetSkeleton = new Vector3(0f, 0f, 0f);
+            localRotTargetSkeleton.eulerAngles = new Vector3(0f, 0f, 0f);
+            localRotActualSkeleton.eulerAngles = new Vector3(0f, 0f, 0f);
+            NewPositions.transform.localScale = localScaleActualSkeleton;
+            NewPositions.transform.SetLocalPositionAndRotation(localPosActualSkeleton, localRotActualSkeleton);
+
+            if (TipPinch.GraspState == 1)
+            {
+                localPosActualRig = new Vector3(-0.05f, -0.08f, 0.07f);
+                localPosTargetRig = new Vector3(0.05f, -0.08f, 0.07f);
+                localRotActualRig.eulerAngles = new Vector3(11.2f, 180f, 47.5f);
+                localRotTargetRig.eulerAngles = new Vector3(-191.2f, -360f, 47.5f);
+                TipPinchRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
+                TipPinchRig.transform.localScale = localScaleRig;
+                localScaleTargetSkeleton = new Vector3(TipPinch.calibrateRatio * localScaleActualSkeleton.x, TipPinch.calibrateRatio * localScaleActualSkeleton.y, TipPinch.calibrateRatio * localScaleActualSkeleton.z);
+                RegTipPinch.transform.localScale = localScaleTargetSkeleton;
+                RegTipPinch.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
+                skeletonHolderPos = new Vector3(-0.1f, 0.01f, -0.3f);
+                skeletonHolderRot.eulerAngles = new Vector3(0f, 0f, 0f);
+
+            }
+
+            if (Lateral.GraspState == 1)
+            {
+                localPosActualRig = new Vector3(-0.05f, -0.06f, 0.07f);
+                localPosTargetRig = new Vector3(0.05f, -0.06f, 0.07f);
+                localRotActualRig.eulerAngles = new Vector3(-93f, 80f, 80);
+                localRotTargetRig.eulerAngles = new Vector3(-93f, -445f, 80f);
+                LateralRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
+                LateralRig.transform.localScale = localScaleRig;
+                localScaleTargetSkeleton = new Vector3(Lateral.calibrateRatio * localScaleActualSkeleton.x, Lateral.calibrateRatio * localScaleActualSkeleton.y, Lateral.calibrateRatio * localScaleActualSkeleton.z);
+                RegLateral.transform.localScale = localScaleTargetSkeleton;
+                RegLateral.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
+                skeletonHolderPos = new Vector3(-0.2f, 0.01f, -0.3f);
+                skeletonHolderRot.eulerAngles = new Vector3(0f, 0f, 0f);
+
+            }
+
+            if (LargeDiameter.GraspState == 1)
+            {
+                localPosActualRig = new Vector3(-0.055f, -0.06f, 0.07f);
+                localPosTargetRig = new Vector3(0.055f, -0.06f, 0.07f);
+                localRotActualRig.eulerAngles = new Vector3(-60f, -180f, 22f);
+                localRotTargetRig.eulerAngles = new Vector3(-132f, -360f, 22f);
+                LargeDiameterRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
+                LargeDiameterRig.transform.localScale = localScaleRig;
+                localScaleTargetSkeleton = new Vector3(LargeDiameter.calibrateRatio * localScaleActualSkeleton.x, LargeDiameter.calibrateRatio * localScaleActualSkeleton.y, LargeDiameter.calibrateRatio * localScaleActualSkeleton.z);
+                RegLargeDiameter.transform.localScale = localScaleTargetSkeleton;
+                RegLargeDiameter.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
+                skeletonHolderPos = new Vector3(0.01f, 0.01f, -0.3f);
+                skeletonHolderRot.eulerAngles = new Vector3(0f, 0f, 0f);
+
+            }
+
+            ActualRig.transform.SetLocalPositionAndRotation(localPosActualRig, localRotActualRig);
+            ActualRig.transform.localScale = localScaleRig;
+            SkeletonHolder.transform.SetLocalPositionAndRotation(skeletonHolderPos, skeletonHolderRot);
         }
 
         if(HandTracking.HandUsed == 2)
         {
-
             localScaleRig = new Vector3(-0.6f, 0.6f, 0.6f);
+            localScaleActualSkeleton = new Vector3(0.8f, 0.8f, 0.8f);
+            localPosActualSkeleton = new Vector3(0f, 0f, 0f);
+            localPosTargetSkeleton = new Vector3(0f, 0f, 0f);
+            localRotTargetSkeleton.eulerAngles = new Vector3(0f, 0f, 0f);
+            localRotActualSkeleton.eulerAngles = new Vector3(0f, 0f, 0f);
 
-            localPosActualRig = new Vector3(-0.13f, -0.08f, 0.07f);
-            localPosTargetRig = new Vector3(-0.04f, -0.08f, 0.07f);
-            localPosActualSkeleton = new Vector3(0.13f, -0.02f, -0.25f);
-            localPosTargetSkeleton = new Vector3(0.13f, -0.02f, -0.25f);
 
-            
-            
+            NewPositions.transform.localScale = localScaleActualSkeleton;
+            NewPositions.transform.SetLocalPositionAndRotation(localPosActualSkeleton, localRotActualSkeleton);
 
             // set the positions 
 
             if (TipPinch.GraspState == 1)
             {
+                localPosActualRig = new Vector3(-0.13f, -0.08f, 0.07f);
+                localPosTargetRig = new Vector3(-0.04f, -0.08f, 0.07f);
                 localRotActualRig.eulerAngles = new Vector3(11.2f, -180f, -48.9f);
-                localRotTargetSkeleton = RegTipPinch.transform.rotation;
                 localRotTargetRig.eulerAngles = new Vector3(-191.2f, -360f, -48.9f);
-                RegTipPinch.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
                 TipPinchRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
                 TipPinchRig.transform.localScale = localScaleRig;
+                localScaleTargetSkeleton = new Vector3(TipPinch.calibrateRatio * localScaleActualSkeleton.x * -1, TipPinch.calibrateRatio * localScaleActualSkeleton.y, TipPinch.calibrateRatio * localScaleActualSkeleton.z);
+                RegTipPinch.transform.localScale = localScaleTargetSkeleton;
+                RegTipPinch.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
+                skeletonHolderPos = new Vector3(0.05f, 0.03f, -0.3f);
+                skeletonHolderRot.eulerAngles = new Vector3(0f, 0f, 0f);
+
             }
             if (Lateral.GraspState == 1)
             {
-                localRotActualRig.eulerAngles = new Vector3(11.2f, -180f, -48.9f);
-
-                localRotTargetSkeleton = RegLateral.transform.rotation;
-                localRotTargetRig = LateralRig.transform.rotation;
-                RegLateral.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
+                localPosActualRig = new Vector3(-0.13f, -0.06f, 0.07f);
+                localPosTargetRig = new Vector3(-0.02f, -0.06f, 0.07f);
+                localRotActualRig.eulerAngles = new Vector3(-93f, -460f, -100);
+                localRotTargetRig.eulerAngles = new Vector3(-93f, -445f, 80f);
                 LateralRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
                 LateralRig.transform.localScale = localScaleRig;
+                localScaleTargetSkeleton = new Vector3(Lateral.calibrateRatio * localScaleActualSkeleton.x * -1, Lateral.calibrateRatio * localScaleActualSkeleton.y, Lateral.calibrateRatio * localScaleActualSkeleton.z);
+                RegLateral.transform.localScale = localScaleTargetSkeleton;
+                RegLateral.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
+                skeletonHolderPos = new Vector3(0.12f, 0.01f, -0.3f);
+                skeletonHolderRot.eulerAngles = new Vector3(0f, 0f, 0f);
+
             }
             if (LargeDiameter.GraspState == 1)
             {
-                localRotActualRig.eulerAngles = new Vector3(11.2f, -180f, -48.9f);
-
-                localRotTargetSkeleton = RegLargeDiameter.transform.rotation;
-                localRotTargetRig = LargeDiameterRig.transform.rotation;
-                RegLargeDiameter.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
+                localPosActualRig = new Vector3(-0.13f, -0.08f, 0.07f);
+                localPosTargetRig = new Vector3(-0.02f, -0.08f, 0.07f);
+                localRotActualRig.eulerAngles = new Vector3(-60f, -500f, -50);
+                localRotTargetRig.eulerAngles = new Vector3(-60f, -500f, 125f);
                 LargeDiameterRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
                 LargeDiameterRig.transform.localScale = localScaleRig;
+                localScaleTargetSkeleton = new Vector3(LargeDiameter.calibrateRatio * localScaleActualSkeleton.x * -1, LargeDiameter.calibrateRatio * localScaleActualSkeleton.y, LargeDiameter.calibrateRatio * localScaleActualSkeleton.z);
+                RegLargeDiameter.transform.localScale = localScaleTargetSkeleton;
+                RegLargeDiameter.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
+                skeletonHolderPos = new Vector3(-0.07f, 0.01f, -0.3f);
+                skeletonHolderRot.eulerAngles = new Vector3(0f, 0f, 0f);
+
             }
 
-            localRotActualSkeleton = NewPositions.transform.rotation;
-            NewPositions.transform.SetLocalPositionAndRotation(localPosActualSkeleton, localRotActualSkeleton);
             ActualRig.transform.SetLocalPositionAndRotation(localPosActualRig, localRotActualRig);
             ActualRig.transform.localScale = localScaleRig;
+            SkeletonHolder.transform.SetLocalPositionAndRotation(skeletonHolderPos, skeletonHolderRot);
+            
+
         }
 
 
@@ -131,9 +274,15 @@ public class FeedbackScreen : MonoBehaviour
 
     public void ResetScreen()
     {
+
+        skeletonHolderPos = new Vector3(0f, 0f, 0f);
+        skeletonHolderRot.eulerAngles = new Vector3(0f, 0f, 0f);
+        SkeletonHolder.transform.SetLocalPositionAndRotation(skeletonHolderPos, skeletonHolderRot);
         gameObject.SetActive(false);
         ScreenIsOn = 0;
         screenTime = 0;
+
+        ResetTargetScale();
     }
 
     // Start is called before the first frame update
@@ -152,6 +301,10 @@ public class FeedbackScreen : MonoBehaviour
         if(screenTime == 5)
         {
             AttachtoScreen();
+        }
+        if(screenTime == 10)
+        {
+            //AdjustSkeleton();
         }
         
     }

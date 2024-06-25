@@ -11,6 +11,7 @@ public class LargeDiameterRig : MonoBehaviour
     public Vector3 tempPos;
     public Quaternion tempRot;
     public Vector3 tempScale;
+    public MainCamera MainCamera;
 
     public void Appear()
     {
@@ -48,6 +49,7 @@ public class LargeDiameterRig : MonoBehaviour
 
     public void Disappear()
     {
+        gameObject.transform.parent = MainCamera.transform;
         gameObject.SetActive(false);
         GraspState = 0;
     }

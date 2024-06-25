@@ -144,15 +144,27 @@ public class Lateral : MonoBehaviour
                 if (HandTracking.HandUsed == 2)
                 {
                     transform.localScale = new Vector3(calibrateRatioVector.x * -1, calibrateRatioVector.y, calibrateRatioVector.z);
-                    RegLateralHolder.gameObject.SetActive(true);
+                    //RegLateralHolder.gameObject.SetActive(true);
                 }
+                RegLateralHolder.gameObject.SetActive(true);
+
             }
 
+            if (HandTracking.HandUsed == 1)
+            {
+                if (Redraw > 2)
+                {
+                    RegLateral.transform.localScale = new Vector3(calibrateRatioVector.x, calibrateRatioVector.y, calibrateRatioVector.z);
+
+                }
+
+            }
             if (HandTracking.HandUsed == 2)
             {
                 if (Redraw > 2)
                 {
                     RegLateral.transform.localScale = new Vector3(calibrateRatioVector.x * -1, calibrateRatioVector.y, calibrateRatioVector.z);
+
                 }
             }
             if (Redraw == 4)

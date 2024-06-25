@@ -24,6 +24,7 @@ public class RegTipPinch : MonoBehaviour
     public RegTipPinchHolder RegTipPinchHolder;
     public Vector3 localPosHome;
     public Quaternion localRotHome;
+    public Vector3 localScale;
 
 
     public void Align()
