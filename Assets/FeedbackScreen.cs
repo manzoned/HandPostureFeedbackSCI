@@ -41,6 +41,7 @@ public class FeedbackScreen : MonoBehaviour
     public int ScreenIsOn;
     public int screenTime;
     public string TargetName;
+    public int FeedbackScreenState;
 
     public void ScreenOn()
     {
@@ -48,6 +49,7 @@ public class FeedbackScreen : MonoBehaviour
         ScreenIsOn = 1;
         //AttachtoScreen();
         FeedbackTest.gameObject.SetActive(false);
+        FeedbackScreenState = 1;
     }
 
     public void ResetTargetScale()
@@ -167,7 +169,7 @@ public class FeedbackScreen : MonoBehaviour
             if (Lateral.GraspState == 1)
             {
                 localPosActualRig = new Vector3(-0.05f, -0.06f, 0.07f);
-                localPosTargetRig = new Vector3(0.05f, -0.06f, 0.07f);
+                localPosTargetRig = new Vector3(0.04f, -0.06f, 0.07f);
                 localRotActualRig.eulerAngles = new Vector3(-93f, 80f, 80);
                 localRotTargetRig.eulerAngles = new Vector3(-93f, -445f, 80f);
                 LateralRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
@@ -183,7 +185,7 @@ public class FeedbackScreen : MonoBehaviour
             if (LargeDiameter.GraspState == 1)
             {
                 localPosActualRig = new Vector3(-0.055f, -0.06f, 0.07f);
-                localPosTargetRig = new Vector3(0.055f, -0.06f, 0.07f);
+                localPosTargetRig = new Vector3(0.05f, -0.06f, 0.07f);
                 localRotActualRig.eulerAngles = new Vector3(-60f, -180f, 22f);
                 localRotTargetRig.eulerAngles = new Vector3(-132f, -360f, 22f);
                 LargeDiameterRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
@@ -249,7 +251,7 @@ public class FeedbackScreen : MonoBehaviour
             if (LargeDiameter.GraspState == 1)
             {
                 localPosActualRig = new Vector3(-0.13f, -0.08f, 0.07f);
-                localPosTargetRig = new Vector3(-0.02f, -0.08f, 0.07f);
+                localPosTargetRig = new Vector3(-0.035f, -0.08f, 0.07f);
                 localRotActualRig.eulerAngles = new Vector3(-60f, -500f, -50);
                 localRotTargetRig.eulerAngles = new Vector3(-60f, -500f, 125f);
                 LargeDiameterRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
@@ -283,6 +285,7 @@ public class FeedbackScreen : MonoBehaviour
         screenTime = 0;
 
         ResetTargetScale();
+        FeedbackScreenState = 0;
     }
 
     // Start is called before the first frame update

@@ -37,6 +37,7 @@ public class PostureController : MonoBehaviour
 
     public PlaneCreator PlaneCreator;
     public ErrorScoreScript_v2 errorScoreScript;
+    public FeedbackScreen FeedbackScreen;
 
     // Start is called before the first frame update
     void Start()
@@ -135,10 +136,17 @@ public class PostureController : MonoBehaviour
         // input a title if a target grasp is set
         if (Lateral.GraspState == 1 || LargeDiameter.GraspState == 1 || TipPinch.GraspState == 1 || TherapistJoints.GraspState == 1)
         {
-            targetTitleOutput.text = "Target Posture:";
-            
+            if(FeedbackScreen.FeedbackScreenState == 0)
+            {
+                targetTitleOutput.text = "Target Posture:";
+            }
+
         }
-        else if (Lateral.GraspState == 0 && LargeDiameter.GraspState == 0 && TipPinch.GraspState == 0 && TherapistJoints.GraspState == 0)
+        if (Lateral.GraspState == 0 && LargeDiameter.GraspState == 0 && TipPinch.GraspState == 0 && TherapistJoints.GraspState == 0)
+        { 
+                targetTitleOutput.text = "";
+        }
+        if (FeedbackScreen.FeedbackScreenState == 1)
         {
             targetTitleOutput.text = "";
         }
