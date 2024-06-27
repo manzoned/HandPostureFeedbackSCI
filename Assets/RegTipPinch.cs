@@ -29,17 +29,21 @@ public class RegTipPinch : MonoBehaviour
 
     public void Align()
     {
-        if (RegLargeDiameter.GraspState == 0 && RegLateral.GraspState == 0 && RegTherapistJoints.GraspState == 0)
+        if(PalmPos.NewPositionSet == 1)
         {
+            if (RegLargeDiameter.GraspState == 0 && RegLateral.GraspState == 0 && RegTherapistJoints.GraspState == 0)
+            {
 
-            RegTipPinchHolder.gameObject.SetActive(true);
-            GraspState = 1;
-            PalmPos.AlignPositions(); 
+                RegTipPinchHolder.gameObject.SetActive(true);
+                GraspState = 1;
+                PalmPos.AlignPositions(); 
 
             
             
 
+            }
         }
+
 
     }
 

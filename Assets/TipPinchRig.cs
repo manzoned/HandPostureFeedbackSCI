@@ -25,8 +25,10 @@ public class TipPinchRig : MonoBehaviour
             {
                 gameObject.SetActive(true);
                 //tempPos = gameObject.transform.localPosition;
-                tempPos = new Vector3(0.26f, -0.05f, 0.85f);
-                tempRot.eulerAngles = new Vector3(-191.2f, -344.9f, 48.9f);
+                //tempPos = new Vector3(0.26f, -0.05f, 0.85f);
+                //tempRot.eulerAngles = new Vector3(-191.2f, -344.9f, 48.9f);
+                tempPos = new Vector3(-0.07f, -0.05f, 0.85f);
+                tempRot.eulerAngles = new Vector3(-191.2f, -360f, 48.9f);
                 tempScale = new Vector3(0.97f, 0.97f, 0.97f);
                 //tempRot = gameObject.transform.localRotation;
                 //tempScale = gameObject.transform.localScale;

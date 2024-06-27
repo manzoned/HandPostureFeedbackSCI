@@ -317,3 +317,17 @@ MonoBehaviour:
       id: 0
       description: None
       axisConstraint: 0
+  - localizationKey: 
+    keyword: Rotate Left
+    keyCode: 103
+    action:
+      id: 0
+      description: None
+      axisConstraint: 0
+  - localizationKey: 
+    keyword: Rotate Right
+    keyCode: 106
+    action:
+      id: 0
+      description: None
+      axisConstraint: 0

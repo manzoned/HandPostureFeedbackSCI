@@ -1,3 +1,4 @@
+using Microsoft.MixedReality.Toolkit;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,6 +7,7 @@ using UnityEngine.SceneManagement;
 public class FeedbackScreen : MonoBehaviour
 {
     public FeedbackScreen feedbackScreen;
+    public HandHolder HandHolder;
     public SkeletonHolder SkeletonHolder;
     public MainCamera MainCamera;
     public FeedbackTest FeedbackTest;
@@ -25,6 +27,7 @@ public class FeedbackScreen : MonoBehaviour
     public TipPinchRig TipPinchRig;
     public LateralRig LateralRig;
     public LargeDiameterRig LargeDiameterRig;
+    public PalmPos PalmPos;
     public Vector3 localPosActualRig;
     public Vector3 localPosTargetRig;
     public Vector3 localPosActualSkeleton;
@@ -33,23 +36,31 @@ public class FeedbackScreen : MonoBehaviour
     public Vector3 localScaleActualSkeleton;
     public Vector3 localScaleTargetSkeleton;
     public Vector3 skeletonHolderPos;
+    public Vector3 handHolderPos;
     public Quaternion skeletonHolderRot;
     public Quaternion localRotActualRig;
     public Quaternion localRotTargetRig;
     public Quaternion localRotActualSkeleton;
     public Quaternion localRotTargetSkeleton;
+    public Quaternion handHolderRot;
     public int ScreenIsOn;
     public int screenTime;
     public string TargetName;
     public int FeedbackScreenState;
+    public int rotationScale;
 
     public void ScreenOn()
     {
-        gameObject.SetActive(true);
-        ScreenIsOn = 1;
-        //AttachtoScreen();
-        FeedbackTest.gameObject.SetActive(false);
-        FeedbackScreenState = 1;
+        // if position is set you can turn this on but not otherwise
+        if (PalmPos.NewPositionSet == 1)
+        {
+            gameObject.SetActive(true);
+            ScreenIsOn = 1;
+            //AttachtoScreen();
+            FeedbackTest.gameObject.SetActive(false);
+            FeedbackScreenState = 1;
+        }
+
     }
 
     public void ResetTargetScale()
@@ -77,15 +88,15 @@ public class FeedbackScreen : MonoBehaviour
         if (HandTracking.HandUsed == 2)
         {
 
-            if(TargetName == "TipPinch")
+            if (TargetName == "TipPinch")
             {
                 RegTipPinch.transform.localScale = new Vector3(TipPinch.calibrateRatioVector.x * -1, TipPinch.calibrateRatioVector.y, TipPinch.calibrateRatioVector.z);
             }
-            if(TargetName == "Lateral")
+            if (TargetName == "Lateral")
             {
                 RegLateral.transform.localScale = new Vector3(Lateral.calibrateRatioVector.x * -1, Lateral.calibrateRatioVector.y, Lateral.calibrateRatioVector.z);
             }
-            if(TargetName == "LargeDiameter")
+            if (TargetName == "LargeDiameter")
             {
                 RegLargeDiameter.transform.localScale = new Vector3(LargeDiameter.calibrateRatioVector.x * -1, LargeDiameter.calibrateRatioVector.y, LargeDiameter.calibrateRatioVector.z);
             }
@@ -101,7 +112,7 @@ public class FeedbackScreen : MonoBehaviour
         NewPositions.transform.parent = SkeletonHolder.transform;
 
         // scales need to be the same prior to being children of the feedback screen
-        if(HandTracking.HandUsed == 1)
+        if (HandTracking.HandUsed == 1)
         {
             localScaleTargetSkeleton = new Vector3(localScaleActualSkeleton.x, localScaleActualSkeleton.y, localScaleActualSkeleton.z);
 
@@ -120,7 +131,7 @@ public class FeedbackScreen : MonoBehaviour
             TipPinch.gameObject.SetActive(false);
             TargetName = "TipPinch";
         }
-        if(Lateral.GraspState == 1)
+        if (Lateral.GraspState == 1)
         {
             RegLateral.transform.localScale = localScaleTargetSkeleton;
             LateralRig.transform.parent = feedbackScreen.transform;
@@ -128,7 +139,7 @@ public class FeedbackScreen : MonoBehaviour
             Lateral.gameObject.SetActive(false);
             TargetName = "Lateral";
         }
-        if(LargeDiameter.GraspState ==1)
+        if (LargeDiameter.GraspState == 1)
         {
             RegLargeDiameter.transform.localScale = localScaleTargetSkeleton;
             LargeDiameterRig.transform.parent = feedbackScreen.transform;
@@ -136,12 +147,12 @@ public class FeedbackScreen : MonoBehaviour
             LargeDiameter.gameObject.SetActive(false);
             TargetName = "LargeDiameter";
         }
-      
+
         // set positions for everything on the screen space - might be different for every posture - might need to adjust rotations as well or reset them better
 
         if (HandTracking.HandUsed == 1)
         {
-            localScaleRig = new Vector3(0.6f, 0.6f, 0.6f);
+            localScaleRig = new Vector3(0.65f, 0.65f, 0.65f);
             localScaleActualSkeleton = new Vector3(0.8f, 0.8f, 0.8f);
             localPosActualSkeleton = new Vector3(0f, 0f, 0f);
             localPosTargetSkeleton = new Vector3(0f, 0f, 0f);
@@ -152,8 +163,8 @@ public class FeedbackScreen : MonoBehaviour
 
             if (TipPinch.GraspState == 1)
             {
-                localPosActualRig = new Vector3(-0.05f, -0.08f, 0.07f);
-                localPosTargetRig = new Vector3(0.05f, -0.08f, 0.07f);
+                localPosActualRig = new Vector3(-0.05f, -0.08f, 0.11f);
+                localPosTargetRig = new Vector3(0.05f, -0.08f, 0.11f);
                 localRotActualRig.eulerAngles = new Vector3(11.2f, 180f, 47.5f);
                 localRotTargetRig.eulerAngles = new Vector3(-191.2f, -360f, 47.5f);
                 TipPinchRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
@@ -168,8 +179,8 @@ public class FeedbackScreen : MonoBehaviour
 
             if (Lateral.GraspState == 1)
             {
-                localPosActualRig = new Vector3(-0.05f, -0.06f, 0.07f);
-                localPosTargetRig = new Vector3(0.04f, -0.06f, 0.07f);
+                localPosActualRig = new Vector3(-0.05f, -0.06f, 0.11f);
+                localPosTargetRig = new Vector3(0.04f, -0.06f, 0.11f);
                 localRotActualRig.eulerAngles = new Vector3(-93f, 80f, 80);
                 localRotTargetRig.eulerAngles = new Vector3(-93f, -445f, 80f);
                 LateralRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
@@ -184,8 +195,8 @@ public class FeedbackScreen : MonoBehaviour
 
             if (LargeDiameter.GraspState == 1)
             {
-                localPosActualRig = new Vector3(-0.055f, -0.06f, 0.07f);
-                localPosTargetRig = new Vector3(0.05f, -0.06f, 0.07f);
+                localPosActualRig = new Vector3(-0.055f, -0.06f, 0.11f);
+                localPosTargetRig = new Vector3(0.05f, -0.06f, 0.11f);
                 localRotActualRig.eulerAngles = new Vector3(-60f, -180f, 22f);
                 localRotTargetRig.eulerAngles = new Vector3(-132f, -360f, 22f);
                 LargeDiameterRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
@@ -203,9 +214,9 @@ public class FeedbackScreen : MonoBehaviour
             SkeletonHolder.transform.SetLocalPositionAndRotation(skeletonHolderPos, skeletonHolderRot);
         }
 
-        if(HandTracking.HandUsed == 2)
+        if (HandTracking.HandUsed == 2)
         {
-            localScaleRig = new Vector3(-0.6f, 0.6f, 0.6f);
+            localScaleRig = new Vector3(-0.65f, 0.65f, 0.65f);
             localScaleActualSkeleton = new Vector3(0.8f, 0.8f, 0.8f);
             localPosActualSkeleton = new Vector3(0f, 0f, 0f);
             localPosTargetSkeleton = new Vector3(0f, 0f, 0f);
@@ -220,8 +231,8 @@ public class FeedbackScreen : MonoBehaviour
 
             if (TipPinch.GraspState == 1)
             {
-                localPosActualRig = new Vector3(-0.13f, -0.08f, 0.07f);
-                localPosTargetRig = new Vector3(-0.04f, -0.08f, 0.07f);
+                localPosActualRig = new Vector3(-0.13f, -0.08f, 0.11f);
+                localPosTargetRig = new Vector3(-0.04f, -0.08f, 0.11f);
                 localRotActualRig.eulerAngles = new Vector3(11.2f, -180f, -48.9f);
                 localRotTargetRig.eulerAngles = new Vector3(-191.2f, -360f, -48.9f);
                 TipPinchRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
@@ -235,8 +246,8 @@ public class FeedbackScreen : MonoBehaviour
             }
             if (Lateral.GraspState == 1)
             {
-                localPosActualRig = new Vector3(-0.13f, -0.06f, 0.07f);
-                localPosTargetRig = new Vector3(-0.02f, -0.06f, 0.07f);
+                localPosActualRig = new Vector3(-0.13f, -0.06f, 0.11f);
+                localPosTargetRig = new Vector3(-0.02f, -0.06f, 0.11f);
                 localRotActualRig.eulerAngles = new Vector3(-93f, -460f, -100);
                 localRotTargetRig.eulerAngles = new Vector3(-93f, -445f, 80f);
                 LateralRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
@@ -250,8 +261,8 @@ public class FeedbackScreen : MonoBehaviour
             }
             if (LargeDiameter.GraspState == 1)
             {
-                localPosActualRig = new Vector3(-0.13f, -0.08f, 0.07f);
-                localPosTargetRig = new Vector3(-0.035f, -0.08f, 0.07f);
+                localPosActualRig = new Vector3(-0.135f, -0.08f, 0.11f);
+                localPosTargetRig = new Vector3(-0.03f, -0.08f, 0.11f);
                 localRotActualRig.eulerAngles = new Vector3(-60f, -500f, -50);
                 localRotTargetRig.eulerAngles = new Vector3(-60f, -500f, 125f);
                 LargeDiameterRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
@@ -267,7 +278,7 @@ public class FeedbackScreen : MonoBehaviour
             ActualRig.transform.SetLocalPositionAndRotation(localPosActualRig, localRotActualRig);
             ActualRig.transform.localScale = localScaleRig;
             SkeletonHolder.transform.SetLocalPositionAndRotation(skeletonHolderPos, skeletonHolderRot);
-            
+
 
         }
 
@@ -286,12 +297,71 @@ public class FeedbackScreen : MonoBehaviour
 
         ResetTargetScale();
         FeedbackScreenState = 0;
+
+        handHolderPos = new Vector3(0f, 0f, 0f);
+        handHolderRot.eulerAngles = new Vector3(0f, 0f, 0f);
+        HandHolder.transform.SetLocalPositionAndRotation(handHolderPos, handHolderRot);
+    }
+
+    public void RotateLeft()
+    {
+        if(FeedbackScreenState == 1)
+        {
+            handHolderRot.eulerAngles = new Vector3(handHolderRot.eulerAngles.x, handHolderRot.eulerAngles.y - rotationScale, handHolderRot.eulerAngles.z);
+            localRotActualRig.eulerAngles = new Vector3(localRotActualRig.eulerAngles.x, localRotActualRig.eulerAngles.y - rotationScale, localRotActualRig.eulerAngles.z);
+            localRotTargetRig.eulerAngles = new Vector3(localRotTargetRig.eulerAngles.x, localRotTargetRig.eulerAngles.y - rotationScale, localRotTargetRig.eulerAngles.z);
+            HandHolder.transform.SetLocalPositionAndRotation(handHolderPos, handHolderRot);
+            ActualRig.transform.SetLocalPositionAndRotation(localPosActualRig, localRotActualRig);
+            
+            if(TipPinch.GraspState == 1) 
+            {
+                TipPinchRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
+            }
+            if(Lateral.GraspState == 1)
+            {
+                LateralRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
+            }
+            if(LargeDiameter.GraspState == 1)
+            {
+                LargeDiameterRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
+            }
+
+
+            // maybe move x depending on rotation value - because still moves on external axis... but might be dependent on pose as well
+        }
+    }
+
+    public void RotateRight()
+    {
+        if (FeedbackScreenState == 1)
+        {
+            handHolderRot.eulerAngles = new Vector3(handHolderRot.eulerAngles.x, handHolderRot.eulerAngles.y + rotationScale, handHolderRot.eulerAngles.z);
+            HandHolder.transform.SetLocalPositionAndRotation(handHolderPos, handHolderRot);
+            localRotActualRig.eulerAngles = new Vector3(localRotActualRig.eulerAngles.x, localRotActualRig.eulerAngles.y + rotationScale, localRotActualRig.eulerAngles.z);
+            localRotTargetRig.eulerAngles = new Vector3(localRotTargetRig.eulerAngles.x, localRotTargetRig.eulerAngles.y + rotationScale, localRotTargetRig.eulerAngles.z);
+            HandHolder.transform.SetLocalPositionAndRotation(handHolderPos, handHolderRot);
+            ActualRig.transform.SetLocalPositionAndRotation(localPosActualRig, localRotActualRig);
+
+            if (TipPinch.GraspState == 1)
+            {
+                TipPinchRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
+            }
+            if (Lateral.GraspState == 1)
+            {
+                LateralRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
+            }
+            if (LargeDiameter.GraspState == 1)
+            {
+                LargeDiameterRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
+            }
+
+        }
     }
 
     // Start is called before the first frame update
     void Start()
     {
-        
+        rotationScale = 10;
     }
 
     // Update is called once per frame

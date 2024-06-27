@@ -92,13 +92,16 @@ public class TipPinch : MonoBehaviour
             if (HandTracking.HandUsed == 1)
             {
                 transform.localScale = new Vector3(calibrateRatioVector.x, calibrateRatioVector.y, calibrateRatioVector.z);
-                localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, localRot.eulerAngles.y * -1, localRot.eulerAngles.z);
+                localPos = new Vector3 (-0.08f, localPos.y, localPos.z);
+                localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, -16.05f, localRot.eulerAngles.z);
 
             }
             if (HandTracking.HandUsed == 2)
             {
                 transform.localScale = new Vector3(calibrateRatioVector.x * -1, calibrateRatioVector.y, calibrateRatioVector.z);
-                localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, localRot.eulerAngles.y * -1, localRot.eulerAngles.z);
+                //localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, localRot.eulerAngles.y * -1, localRot.eulerAngles.z);
+                localPos = new Vector3(0f, localPos.y, localPos.z);
+                localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, 30f, localRot.eulerAngles.z);
             }
 
             transform.SetLocalPositionAndRotation(localPos, localRot);
@@ -113,7 +116,7 @@ public class TipPinch : MonoBehaviour
         // include handedness details here... if left, flip the x scale and will also have to move to the right
         if (HandTracking.HandUsed == 1)
         {
-            localPos = new Vector3(0.17f, 0.01f, 0.4f);
+            localPos = new Vector3(-0.14f, 0.01f, 0.4f);
             localRot = new Quaternion(0f, 0f, 0f, 0);
             localRot.eulerAngles = new Vector3 (-7.215f, -8f, 4.463f);
         }

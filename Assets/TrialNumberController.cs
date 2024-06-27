@@ -116,7 +116,7 @@ public class TrialNumberController : MonoBehaviour
         if(HandTracking.initialCal == 1)
         {
             // iterate a trial number
-            trialOutput.text = $"Trial Number: {trialCounter}";
+            trialOutput.text = $"Repetition Number: {trialCounter}";
         }
 
 

@@ -19,7 +19,9 @@ public class ErrorScoreScript_v2 : MonoBehaviour
     public TextMeshProUGUI angle_output;
     public TextMeshProUGUI feedback_test;
     public FeedbackTest FeedbackTest;
-    
+    public TextMeshPro overallScoreText_output;
+    public TextMeshPro overallMatchText_output;
+    public ScoreBackPlate ScoreBackPlate;
 
     // reference actual saved positions
     public ThumbTipPos ThumbTipPos;
@@ -291,6 +293,8 @@ public class ErrorScoreScript_v2 : MonoBehaviour
     // angle variables
     public float MeanAngleDiff;
     public float MaxJointAngleDiff;
+    public float AngleDiffUpperBound;
+    public float OverallScore100;
     public string MaxJointAngleDiffName;
     public float MedianJointAngleDiff;
     public string MedianJointAngleDiffName;
@@ -329,6 +333,8 @@ public class ErrorScoreScript_v2 : MonoBehaviour
     {
         angle_output.text = "";
         positionset = 0;
+
+        
     }
     public void Set()
     {
@@ -780,6 +786,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
         MeanAngleDiff = Mathf.Round(MeanAngleDiff);
         DiffSum = 0; // reset value 
         JointCount = 0; // reset value
+        
 
         // create new overall score based on the MeanAngleDiff 
         // this should be out of 100 and displayed in a more intuitive and user friendly way
@@ -787,7 +794,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
         if (positionset == 1)
         {
             //Debug.Log("here");
-            switch (MaxJointAngleDiffName)
+            /*switch (MaxJointAngleDiffName)
             {
                 case "ThumbKnuckleAngle":
                 case "ThumbDistalAngle":
@@ -835,7 +842,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
 
             }
 
-            angle_output.text = angle_text;
+            angle_output.text = angle_text;*/
 
             /*            switch (MeanAngleDiff)
                         {
@@ -860,35 +867,96 @@ public class ErrorScoreScript_v2 : MonoBehaviour
                                 angle_output.text = "";
                                 break;
                         }*/
-            float upperbound_error = 30f; // any error above this will be red
-            float color_multiplier = (1/upperbound_error*2); 
-            if (MeanAngleDiff < upperbound_error/2)
+
+            // old way of showing specific error with color coding
+
+            /*            float upperbound_error = 40f; // any error above this will be red
+                        float color_multiplier = (1/upperbound_error*2); 
+                        if (MeanAngleDiff < upperbound_error/2)
+                        {
+                            float r_color = (MeanAngleDiff * color_multiplier);
+                            float g_color = 1f;
+                            float b_color = 0f;
+                            angle_output.color = new Color(r_color, g_color, b_color, 1f);
+                        }
+
+                        if(MeanAngleDiff == upperbound_error/2)
+                        {
+                            float r_color = 1f;
+                            float g_color = 1f;
+                            float b_color = 0f;
+                            angle_output.color = new Color(r_color, g_color, b_color, 1f);
+                        }
+
+                        if (MeanAngleDiff > upperbound_error/2)
+                        {
+                            float r_color = 1f;
+                            float g_color = 2f - (MeanAngleDiff * color_multiplier);
+                            float b_color = 0f;
+
+                            angle_output.color = new Color(r_color, g_color, b_color, 1f);
+                        }*/
+
+            // new overall score
+
+            float upperbound_error = 40f; // any error above this will be red
+            OverallScore100 = 100 - (MeanAngleDiff / upperbound_error * 100);
+            OverallScore100 = Mathf.Round(OverallScore100);
+            overallScoreText_output.text = "" + OverallScore100 + "";
+
+            if (OverallScore100 < 50)
             {
-                float r_color = (MeanAngleDiff * color_multiplier);
-                float g_color = 1f;
-                float b_color = 0f;
-                angle_output.color = new Color(r_color, g_color, b_color, 1f);
+                overallMatchText_output.text = "Bad Match!";
+            }
+            if(OverallScore100 > 50 && OverallScore100 < 75)
+            {
+                overallMatchText_output.text = "OK Match!";
+            }
+            if(OverallScore100 > 75)
+            {
+                overallMatchText_output.text = "Great Match!";
             }
 
-            if(MeanAngleDiff == upperbound_error/2)
+            float upperbound_color = 100f; // maximum greenness - flipped from old method... higher score is more green
+            float color_multiplier = (1 / upperbound_color * 2);
+            if (OverallScore100 < upperbound_color / 2)
+            {
+                float overall_score_temp = OverallScore100;
+                if(overall_score_temp < upperbound_color * 0.1) // below 10% on task
+                {
+                    overall_score_temp = upperbound_color * 0.1f;
+                }
+                float r_color = 1f;
+                float g_color = overall_score_temp * color_multiplier;
+                float b_color = 0f;
+
+                ScoreBackPlate.GetComponent<Renderer>().material.color = new Color(r_color, g_color, b_color, 1f);
+
+            }
+
+            if (OverallScore100 == upperbound_color / 2)
             {
                 float r_color = 1f;
                 float g_color = 1f;
                 float b_color = 0f;
-                angle_output.color = new Color(r_color, g_color, b_color, 1f);
+                ScoreBackPlate.GetComponent<Renderer>().material.color = new Color(r_color, g_color, b_color, 1f);
             }
 
-            if (MeanAngleDiff > upperbound_error/2)
+            if (OverallScore100 > upperbound_color / 2)
             {
-                float r_color = 1f;
-                float g_color = 2f - (MeanAngleDiff * color_multiplier);
-                float b_color = 0f;
+                float overall_score_temp = OverallScore100;
+                if (overall_score_temp > upperbound_color * 0.9) // above 90% on task
+                {
+                    overall_score_temp = upperbound_color;
+                }
 
-                angle_output.color = new Color(r_color, g_color, b_color, 1f);
+                float r_color = 2f - (overall_score_temp * color_multiplier);
+                float g_color = 1f;
+                float b_color = 0f;
+                ScoreBackPlate.GetComponent<Renderer>().material.color = new Color(r_color, g_color, b_color, 1f);
             }
 
-            
-
+            //ScoreBackPlate.GetComponent<Renderer>().material.color = new Color(0, 0, 0);
         }
 
     }
@@ -909,559 +977,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
             feedback_test.text = "Feedback Test";
         }
 
-        /////////////////////////////////////////////////////////////////////////////
-        // if or case statements to make whatever the target posture the target variable
-        // but also can only have one target at once... or else will screw up
-
-        //**
-        /*        if (Lateral.GraspState == 1)
-                {
-                    TargetThumbTipPos = LateralThumbTipPos.tempPosition;
-                    TargetThumbDistalPos = LateralThumbDistalPos.tempPosition;
-                    TargetThumbProximalPos = LateralThumbProximalPos.tempPosition;
-                    TargetMetaThumbPos = LateralMetaThumbPos.tempPosition;
-                    TargetIndexTipPos = LateralIndexTipPos.tempPosition;
-                    TargetIndexDistalPos = LateralIndexDistalPos.tempPosition;
-                    TargetIndexMiddlePos = LateralIndexMiddlePos.tempPosition;
-                    TargetIndexKnucklePos = LateralIndexKnucklePos.tempPosition;
-                    TargetMetaIndexPos = LateralMetaIndexPos.tempPosition;
-                    TargetMiddleTipPos = LateralMiddleTipPos.tempPosition;
-                    TargetMiddleDistalPos = LateralMiddleDistalPos.tempPosition;
-                    TargetMiddleMiddlePos = LateralMiddleMiddlePos.tempPosition;
-                    TargetMiddleKnucklePos = LateralMiddleKnucklePos.tempPosition;
-                    TargetMetaMiddlePos = LateralMetaMiddlePos.tempPosition;
-                    TargetRingTipPos = LateralRingTipPos.tempPosition;
-                    TargetRingDistalPos = LateralRingDistalPos.tempPosition;
-                    TargetRingMiddlePos = LateralRingMiddlePos.tempPosition;
-                    TargetRingKnucklePos = LateralRingKnucklePos.tempPosition;
-                    TargetMetaRingPos = LateralMetaRingPos.tempPosition;
-                    TargetPinkyTipPos = LateralPinkyTipPos.tempPosition;
-                    TargetPinkyDistalPos = LateralPinkyDistalPos.tempPosition;
-                    TargetPinkyMiddlePos = LateralPinkyMiddlePos.tempPosition;
-                    TargetPinkyKnucklePos = LateralPinkyKnucklePos.tempPosition;
-                    TargetMetaPinkyPos = LateralMetaPinkyPos.tempPosition;
-                    TargetWristPos = LateralWristPos.tempPosition;
-                    TargetPalmPos = LateralPalmPos.tempPosition;
-                    TargetPalmRot = LateralPalmPos.tempRotation;
-
-                }
-
-                if (TipPinch.GraspState == 1)
-                {
-                    TargetThumbTipPos = TipPinchThumbTipPos.tempPosition;
-                    TargetThumbDistalPos = TipPinchThumbDistalPos.tempPosition;
-                    TargetThumbProximalPos = TipPinchThumbProximalPos.tempPosition;
-                    TargetMetaThumbPos = TipPinchMetaThumbPos.tempPosition;
-                    TargetIndexTipPos = TipPinchIndexTipPos.tempPosition;
-                    TargetIndexDistalPos = TipPinchIndexDistalPos.tempPosition;
-                    TargetIndexMiddlePos = TipPinchIndexMiddlePos.tempPosition;
-                    TargetIndexKnucklePos = TipPinchIndexKnucklePos.tempPosition;
-                    TargetMetaIndexPos = TipPinchMetaIndexPos.tempPosition;
-                    TargetMiddleTipPos = TipPinchMiddleTipPos.tempPosition;
-                    TargetMiddleDistalPos = TipPinchMiddleDistalPos.tempPosition;
-                    TargetMiddleMiddlePos = TipPinchMiddleMiddlePos.tempPosition;
-                    TargetMiddleKnucklePos = TipPinchMiddleKnucklePos.tempPosition;
-                    TargetMetaMiddlePos = TipPinchMetaMiddlePos.tempPosition;
-                    TargetRingTipPos = TipPinchRingTipPos.tempPosition;
-                    TargetRingDistalPos = TipPinchRingDistalPos.tempPosition;
-                    TargetRingMiddlePos = TipPinchRingMiddlePos.tempPosition;
-                    TargetRingKnucklePos = TipPinchRingKnucklePos.tempPosition;
-                    TargetMetaRingPos = TipPinchMetaRingPos.tempPosition;
-                    TargetPinkyTipPos = TipPinchPinkyTipPos.tempPosition;
-                    TargetPinkyDistalPos = TipPinchPinkyDistalPos.tempPosition;
-                    TargetPinkyMiddlePos = TipPinchPinkyMiddlePos.tempPosition;
-                    TargetPinkyKnucklePos = TipPinchPinkyKnucklePos.tempPosition;
-                    TargetMetaPinkyPos = TipPinchMetaPinkyPos.tempPosition;
-                    TargetWristPos = TipPinchWristPos.tempPosition;
-                    TargetPalmPos = TipPinchPalmPos.tempPosition;
-                    TargetPalmRot = TipPinchPalmPos.tempRotation;
-                }
-
-                if (LargeDiameter.GraspState == 1)
-                {
-                    TargetThumbTipPos = LargeDiameterThumbTipPos.tempPosition;
-                    TargetThumbDistalPos = LargeDiameterThumbDistalPos.tempPosition;
-                    TargetThumbProximalPos = LargeDiameterThumbProximalPos.tempPosition;
-                    TargetMetaThumbPos = LargeDiameterMetaThumbPos.tempPosition;
-                    TargetIndexTipPos = LargeDiameterIndexTipPos.tempPosition;
-                    TargetIndexDistalPos = LargeDiameterIndexDistalPos.tempPosition;
-                    TargetIndexMiddlePos = LargeDiameterIndexMiddlePos.tempPosition;
-                    TargetIndexKnucklePos = LargeDiameterIndexKnucklePos.tempPosition;
-                    TargetMetaIndexPos = LargeDiameterMetaIndexPos.tempPosition;
-                    TargetMiddleTipPos = LargeDiameterMiddleTipPos.tempPosition;
-                    TargetMiddleDistalPos = LargeDiameterMiddleDistalPos.tempPosition;
-                    TargetMiddleMiddlePos = LargeDiameterMiddleMiddlePos.tempPosition;
-                    TargetMiddleKnucklePos = LargeDiameterMiddleKnucklePos.tempPosition;
-                    TargetMetaMiddlePos = LargeDiameterMetaMiddlePos.tempPosition;
-                    TargetRingTipPos = LargeDiameterRingTipPos.tempPosition;
-                    TargetRingDistalPos = LargeDiameterRingDistalPos.tempPosition;
-                    TargetRingMiddlePos = LargeDiameterRingMiddlePos.tempPosition;
-                    TargetRingKnucklePos = LargeDiameterRingKnucklePos.tempPosition;
-                    TargetMetaRingPos = LargeDiameterMetaRingPos.tempPosition;
-                    TargetPinkyTipPos = LargeDiameterPinkyTipPos.tempPosition;
-                    TargetPinkyDistalPos = LargeDiameterPinkyDistalPos.tempPosition;
-                    TargetPinkyMiddlePos = LargeDiameterPinkyMiddlePos.tempPosition;
-                    TargetPinkyKnucklePos = LargeDiameterPinkyKnucklePos.tempPosition;
-                    TargetMetaPinkyPos = LargeDiameterMetaPinkyPos.tempPosition;
-                    TargetWristPos = LargeDiameterWristPos.tempPosition;
-                    TargetPalmPos = LargeDiameterPalmPos.tempPositon;
-                    TargetPalmRot = LargeDiameterPalmPos.tempRotation;
-                }*/
-
-        /////////////////////////////////////////////////////////////////////////////
-        // calculate eclidean distance between actual joint and target joint position 
-        // dont need distance calculation for now - uncomment this and other sections to include
-
-
-        /*        ThumbTipDiff = Mathf.Sqrt(Mathf.Pow(ThumbTipPos.tempPosition.x - TargetThumbTipPos.x, 2)
-                    + Mathf.Pow(ThumbTipPos.tempPosition.y - TargetThumbTipPos.y, 2)
-                    + Mathf.Pow(ThumbTipPos.tempPosition.z - TargetThumbTipPos.z, 2));
-                ThumbDistalDiff = Mathf.Sqrt(Mathf.Pow(ThumbDistalPos.tempPosition.x - TargetThumbDistalPos.x, 2)
-                    + Mathf.Pow(ThumbDistalPos.tempPosition.y - TargetThumbDistalPos.y, 2)
-                    + Mathf.Pow(ThumbDistalPos.tempPosition.z - TargetThumbDistalPos.z, 2));
-                ThumbProximalDiff = Mathf.Sqrt(Mathf.Pow(ThumbProximalPos.tempPosition.x - TargetThumbProximalPos.x, 2)
-                    + Mathf.Pow(ThumbProximalPos.tempPosition.y - TargetThumbProximalPos.y, 2)
-                    + Mathf.Pow(ThumbProximalPos.tempPosition.z - TargetThumbProximalPos.z, 2));
-                MetaThumbDiff = Mathf.Sqrt(Mathf.Pow(MetaThumbPos.tempPosition.x - TargetMetaThumbPos.x, 2)
-                    + Mathf.Pow(MetaThumbPos.tempPosition.y - TargetMetaThumbPos.y, 2)
-                    + Mathf.Pow(MetaThumbPos.tempPosition.z - TargetMetaThumbPos.z, 2));
-                IndexTipDiff = Mathf.Sqrt(Mathf.Pow(IndexTipPos.tempPosition.x - TargetIndexTipPos.x, 2)
-                    + Mathf.Pow(IndexTipPos.tempPosition.y - TargetIndexTipPos.y, 2)
-                    + Mathf.Pow(IndexTipPos.tempPosition.z - TargetIndexTipPos.z, 2));
-                IndexDistalDiff = Mathf.Sqrt(Mathf.Pow(IndexDistalPos.tempPosition.x - TargetIndexDistalPos.x, 2)
-                    + Mathf.Pow(IndexDistalPos.tempPosition.y - TargetIndexDistalPos.y, 2)
-                    + Mathf.Pow(IndexDistalPos.tempPosition.z - TargetIndexDistalPos.z, 2));
-                IndexMiddleDiff = Mathf.Sqrt(Mathf.Pow(IndexMiddlePos.tempPosition.x - TargetIndexMiddlePos.x, 2)
-                    + Mathf.Pow(IndexMiddlePos.tempPosition.y - TargetIndexMiddlePos.y, 2)
-                    + Mathf.Pow(IndexMiddlePos.tempPosition.z - TargetIndexMiddlePos.z, 2));
-                IndexKnuckleDiff = Mathf.Sqrt(Mathf.Pow(IndexKnucklePos.tempPosition.x - TargetIndexKnucklePos.x, 2)
-                    + Mathf.Pow(IndexKnucklePos.tempPosition.y - TargetIndexKnucklePos.y, 2)
-                    + Mathf.Pow(IndexKnucklePos.tempPosition.z - TargetIndexKnucklePos.z, 2));
-                MetaIndexDiff = Mathf.Sqrt(Mathf.Pow(MetaIndexPos.tempPosition.x - TargetMetaIndexPos.x, 2)
-                    + Mathf.Pow(MetaIndexPos.tempPosition.y - TargetMetaIndexPos.y, 2)
-                    + Mathf.Pow(MetaIndexPos.tempPosition.z - TargetMetaIndexPos.z, 2));
-                MiddleTipDiff = Mathf.Sqrt(Mathf.Pow(MiddleTipPos.tempPosition.x - TargetMiddleTipPos.x, 2)
-                    + Mathf.Pow(MiddleTipPos.tempPosition.y - TargetMiddleTipPos.y, 2)
-                    + Mathf.Pow(MiddleTipPos.tempPosition.z - TargetMiddleTipPos.z, 2));
-                MiddleDistalDiff = Mathf.Sqrt(Mathf.Pow(MiddleDistalPos.tempPosition.x - TargetMiddleDistalPos.x, 2)
-                    + Mathf.Pow(MiddleDistalPos.tempPosition.y - TargetMiddleDistalPos.y, 2)
-                    + Mathf.Pow(MiddleDistalPos.tempPosition.z - TargetMiddleDistalPos.z, 2));
-                MiddleMiddleDiff = Mathf.Sqrt(Mathf.Pow(MiddleMiddlePos.tempPosition.x - TargetMiddleMiddlePos.x, 2)
-                    + Mathf.Pow(MiddleMiddlePos.tempPosition.y - TargetMiddleMiddlePos.y, 2)
-                    + Mathf.Pow(MiddleMiddlePos.tempPosition.z - TargetMiddleMiddlePos.z, 2));
-                MiddleKnuckleDiff = Mathf.Sqrt(Mathf.Pow(MiddleKnucklePos.tempPosition.x - TargetMiddleKnucklePos.x, 2)
-                    + Mathf.Pow(MiddleKnucklePos.tempPosition.y - TargetMiddleKnucklePos.y, 2)
-                    + Mathf.Pow(MiddleKnucklePos.tempPosition.z - TargetMiddleKnucklePos.z, 2));
-                MetaMiddleDiff = Mathf.Sqrt(Mathf.Pow(MetaMiddlePos.tempPosition.x - TargetMetaMiddlePos.x, 2)
-                    + Mathf.Pow(MetaMiddlePos.tempPosition.y - TargetMetaMiddlePos.y, 2)
-                    + Mathf.Pow(MetaMiddlePos.tempPosition.z - TargetMetaMiddlePos.z, 2));
-                RingTipDiff = Mathf.Sqrt(Mathf.Pow(RingTipPos.tempPosition.x - TargetRingTipPos.x, 2)
-                    + Mathf.Pow(RingTipPos.tempPosition.y - TargetRingTipPos.y, 2)
-                    + Mathf.Pow(RingTipPos.tempPosition.z - TargetRingTipPos.z, 2));
-                RingDistalDiff = Mathf.Sqrt(Mathf.Pow(RingDistalPos.tempPosition.x - TargetRingDistalPos.x, 2)
-                    + Mathf.Pow(RingDistalPos.tempPosition.y - TargetRingDistalPos.y, 2)
-                    + Mathf.Pow(RingDistalPos.tempPosition.z - TargetRingDistalPos.z, 2));
-                RingMiddleDiff = Mathf.Sqrt(Mathf.Pow(RingMiddlePos.tempPosition.x - TargetRingMiddlePos.x, 2)
-                    + Mathf.Pow(RingMiddlePos.tempPosition.y - TargetRingMiddlePos.y, 2)
-                    + Mathf.Pow(RingMiddlePos.tempPosition.z - TargetRingMiddlePos.z, 2));
-                RingKnuckleDiff = Mathf.Sqrt(Mathf.Pow(RingKnucklePos.tempPosition.x - TargetRingKnucklePos.x, 2)
-                    + Mathf.Pow(RingKnucklePos.tempPosition.y - TargetRingKnucklePos.y, 2)
-                    + Mathf.Pow(RingKnucklePos.tempPosition.z - TargetRingKnucklePos.z, 2));
-                MetaRingDiff = Mathf.Sqrt(Mathf.Pow(MetaRingPos.tempPosition.x - TargetMetaRingPos.x, 2)
-                    + Mathf.Pow(MetaRingPos.tempPosition.y - TargetMetaRingPos.y, 2)
-                    + Mathf.Pow(MetaRingPos.tempPosition.z - TargetMetaRingPos.z, 2));
-                PinkyTipDiff = Mathf.Sqrt(Mathf.Pow(PinkyTipPos.tempPosition.x - TargetPinkyTipPos.x, 2)
-                    + Mathf.Pow(PinkyTipPos.tempPosition.y - TargetPinkyTipPos.y, 2)
-                    + Mathf.Pow(PinkyTipPos.tempPosition.z - TargetPinkyTipPos.z, 2));
-                PinkyDistalDiff = Mathf.Sqrt(Mathf.Pow(PinkyDistalPos.tempPosition.x - TargetPinkyDistalPos.x, 2)
-                    + Mathf.Pow(PinkyDistalPos.tempPosition.y - TargetPinkyDistalPos.y, 2)
-                    + Mathf.Pow(PinkyDistalPos.tempPosition.z - TargetPinkyDistalPos.z, 2));
-                PinkyMiddleDiff = Mathf.Sqrt(Mathf.Pow(PinkyMiddlePos.tempPosition.x - TargetPinkyMiddlePos.x, 2)
-                    + Mathf.Pow(PinkyMiddlePos.tempPosition.y - TargetPinkyMiddlePos.y, 2)
-                    + Mathf.Pow(PinkyMiddlePos.tempPosition.z - TargetPinkyMiddlePos.z, 2));
-                PinkyKnuckleDiff = Mathf.Sqrt(Mathf.Pow(PinkyKnucklePos.tempPosition.x - TargetPinkyKnucklePos.x, 2)
-                    + Mathf.Pow(PinkyKnucklePos.tempPosition.y - TargetPinkyKnucklePos.y, 2)
-                    + Mathf.Pow(PinkyKnucklePos.tempPosition.z - TargetPinkyKnucklePos.z, 2));
-                MetaPinkyDiff = Mathf.Sqrt(Mathf.Pow(MetaPinkyPos.tempPosition.x - TargetMetaPinkyPos.x, 2)
-                    + Mathf.Pow(MetaPinkyPos.tempPosition.y - TargetMetaPinkyPos.y, 2)
-                    + Mathf.Pow(MetaPinkyPos.tempPosition.z - TargetMetaPinkyPos.z, 2));
-                WristPosDiff = Mathf.Sqrt(Mathf.Pow(WristPos.tempPosition.x - TargetWristPos.x, 2)
-                    + Mathf.Pow(WristPos.tempPosition.y - TargetWristPos.y, 2)
-                    + Mathf.Pow(WristPos.tempPosition.z - TargetWristPos.z, 2));
-
-                // create name, value pairs 
-
-                Joint[] joints = {new Joint {JointDiffName = "ThumbTip", JointDiffValue = ThumbTipDiff},
-                                  new Joint {JointDiffName = "ThumbDistal", JointDiffValue = ThumbDistalDiff},
-                                  new Joint {JointDiffName = "ThumbProximal", JointDiffValue = ThumbProximalDiff},
-                                  new Joint {JointDiffName = "MetaThumb", JointDiffValue = MetaThumbDiff},
-                                  new Joint {JointDiffName = "IndexTip", JointDiffValue = IndexTipDiff},
-                                  new Joint {JointDiffName = "IndexDistal", JointDiffValue = IndexDistalDiff},
-                                  new Joint {JointDiffName = "IndexMiddle", JointDiffValue = IndexMiddleDiff},
-                                  new Joint {JointDiffName = "IndexKnuckle", JointDiffValue = IndexKnuckleDiff},
-                                  new Joint {JointDiffName = "MetaIndex", JointDiffValue = MetaIndexDiff},
-                                  new Joint {JointDiffName = "MiddleTip", JointDiffValue = MiddleTipDiff},
-                                  new Joint {JointDiffName = "MiddleDistal", JointDiffValue = MiddleDistalDiff},
-                                  new Joint {JointDiffName = "MiddleMiddle", JointDiffValue = MiddleMiddleDiff},
-                                  new Joint {JointDiffName = "MiddleKnuckle", JointDiffValue = MiddleKnuckleDiff},
-                                  new Joint {JointDiffName = "MetaMiddle", JointDiffValue = MetaMiddleDiff},
-                                  new Joint {JointDiffName = "RingTip", JointDiffValue = RingTipDiff},
-                                  new Joint {JointDiffName = "RingDistal", JointDiffValue = RingDistalDiff},
-                                  new Joint {JointDiffName = "RingMiddle", JointDiffValue = RingMiddleDiff},
-                                  new Joint {JointDiffName = "RingKnuckle", JointDiffValue = RingKnuckleDiff},
-                                  new Joint {JointDiffName = "MetaRing", JointDiffValue = MetaRingDiff},
-                                  new Joint {JointDiffName = "PinkyTip", JointDiffValue = PinkyTipDiff},
-                                  new Joint {JointDiffName = "PinkyDistal", JointDiffValue = PinkyDistalDiff},
-                                  new Joint {JointDiffName = "PinkyMiddle", JointDiffValue = PinkyMiddleDiff},
-                                  new Joint {JointDiffName = "PinkyKnuckle", JointDiffValue = PinkyKnuckleDiff},
-                                  new Joint {JointDiffName = "MetaPinky", JointDiffValue = MetaPinkyDiff},
-                                  new Joint{JointDiffName = "Wrist", JointDiffValue = WristPosDiff} };
-                IEnumerable<Joint> query = joints.OrderBy(joint => joint.JointDiffValue);
-                foreach (Joint joint in query)
-                {
-                    MaxJointDiffName = joint.JointDiffName;
-                    MaxJointDiff = joint.JointDiffValue;
-                    DiffSum += joint.JointDiffValue; // zero this out at end of outer loop
-                    JointCount += 1; // zero this out at end out outer loop
-                    if (JointCount == 13) // middle value of total number of joints 
-                    {
-                        MedianJointDiff = joint.JointDiffValue;
-                        MedianJointDiffName = joint.JointDiffName;
-                    }
-
-                }
-
-                MeanDiff = DiffSum / JointCount;
-                DiffSum = 0; // reset value 
-                JointCount = 0; // reset value*/
-
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////
-        // calculate angles of target and actual postures, calculate differences, try showing them in registered space...
-        //**
-        /*        float TargetThumbKnuckleAngle = functions.CalculateAngle(TargetMetaThumbPos.x, TargetMetaThumbPos.y, TargetMetaThumbPos.z,
-                                                                         TargetThumbProximalPos.x, TargetThumbProximalPos.y, TargetThumbProximalPos.z,
-                                                                         TargetThumbDistalPos.x, TargetThumbDistalPos.y, TargetThumbDistalPos.z);
-                float TargetThumbDistalAngle = functions.CalculateAngle(TargetThumbProximalPos.x, TargetThumbProximalPos.y, TargetThumbProximalPos.z,
-                                                                        TargetThumbDistalPos.x, TargetThumbDistalPos.y, TargetThumbDistalPos.z,
-                                                                        TargetThumbTipPos.x, TargetThumbTipPos.y, TargetThumbTipPos.z);
-                float TargetIndexKnuckleAngle = functions.CalculateAngle(TargetMetaIndexPos.x, TargetMetaIndexPos.y, TargetMetaIndexPos.z,
-                                                                         TargetIndexKnucklePos.x, TargetIndexKnucklePos.y, TargetIndexKnucklePos.z,
-                                                                         TargetIndexMiddlePos.x, TargetIndexMiddlePos.y, TargetIndexMiddlePos.z);
-                float TargetIndexMiddleAngle = functions.CalculateAngle(TargetIndexKnucklePos.x, TargetIndexKnucklePos.y, TargetIndexKnucklePos.z,
-                                                                        TargetIndexMiddlePos.x, TargetIndexMiddlePos.y, TargetIndexMiddlePos.z,
-                                                                        TargetIndexDistalPos.x, TargetIndexDistalPos.y, TargetIndexDistalPos.z);
-                float TargetIndexDistalAngle = functions.CalculateAngle(TargetIndexMiddlePos.x, TargetIndexMiddlePos.y, TargetIndexMiddlePos.z,
-                                                                        TargetIndexDistalPos.x, TargetIndexDistalPos.y, TargetIndexDistalPos.z,
-                                                                        TargetIndexTipPos.x, TargetIndexTipPos.y, TargetIndexTipPos.z);
-                float TargetMiddleKnuckleAngle = functions.CalculateAngle(TargetMetaMiddlePos.x, TargetMetaMiddlePos.y, TargetMetaMiddlePos.z,
-                                                                          TargetMiddleKnucklePos.x, TargetMiddleKnucklePos.y, TargetMiddleKnucklePos.z,
-                                                                          TargetMiddleMiddlePos.x, TargetMiddleMiddlePos.y, TargetMiddleMiddlePos.z);
-                float TargetMiddleMiddleAngle = functions.CalculateAngle(TargetMiddleKnucklePos.x, TargetMiddleKnucklePos.y, TargetMiddleKnucklePos.z,
-                                                                         TargetMiddleMiddlePos.x, TargetMiddleMiddlePos.y, TargetMiddleMiddlePos.z,
-                                                                         TargetMiddleDistalPos.x, TargetMiddleDistalPos.y, TargetMiddleDistalPos.z);
-                float TargetMiddleDistalAngle = functions.CalculateAngle(TargetMiddleMiddlePos.x, TargetMiddleMiddlePos.y, TargetMiddleMiddlePos.z,
-                                                                         TargetMiddleDistalPos.x, TargetMiddleDistalPos.y, TargetMiddleDistalPos.z,
-                                                                         TargetMiddleTipPos.x, TargetMiddleTipPos.y, TargetMiddleTipPos.z);
-                float TargetRingKnuckleAngle = functions.CalculateAngle(TargetMetaRingPos.x, TargetMetaRingPos.y, TargetMetaRingPos.z,
-                                                                        TargetRingKnucklePos.x, TargetRingKnucklePos.y, TargetRingKnucklePos.z,
-                                                                        TargetRingMiddlePos.x, TargetRingMiddlePos.y, TargetRingMiddlePos.z);
-                float TargetRingMiddleAngle = functions.CalculateAngle(TargetRingKnucklePos.x, TargetRingKnucklePos.y, TargetRingKnucklePos.z,
-                                                                       TargetRingMiddlePos.x, TargetRingMiddlePos.y, TargetRingMiddlePos.z,
-                                                                       TargetRingDistalPos.x, TargetRingDistalPos.y, TargetRingDistalPos.z);
-                float TargetRingDistalAngle = functions.CalculateAngle(TargetRingMiddlePos.x, TargetRingMiddlePos.y, TargetRingMiddlePos.z,
-                                                                       TargetRingDistalPos.x, TargetRingDistalPos.y, TargetRingDistalPos.z,
-                                                                       TargetRingTipPos.x, TargetRingTipPos.y, TargetRingTipPos.z);
-                float TargetPinkyKnuckleAngle = functions.CalculateAngle(TargetMetaPinkyPos.x, TargetMetaPinkyPos.y, TargetMetaPinkyPos.z,
-                                                                         TargetPinkyKnucklePos.x, TargetPinkyKnucklePos.y, TargetPinkyKnucklePos.z,
-                                                                         TargetPinkyMiddlePos.x, TargetPinkyMiddlePos.y, TargetPinkyMiddlePos.z);
-                float TargetPinkyMiddleAngle = functions.CalculateAngle(TargetPinkyKnucklePos.x, TargetPinkyKnucklePos.y, TargetPinkyKnucklePos.z,
-                                                                        TargetPinkyMiddlePos.x, TargetPinkyMiddlePos.y, TargetPinkyMiddlePos.z,
-                                                                        TargetPinkyDistalPos.x, TargetPinkyDistalPos.y, TargetPinkyDistalPos.z);
-                float TargetPinkyDistalAngle = functions.CalculateAngle(TargetPinkyMiddlePos.x, TargetPinkyMiddlePos.y, TargetPinkyMiddlePos.z,
-                                                                        TargetPinkyDistalPos.x, TargetPinkyDistalPos.y, TargetPinkyDistalPos.z,
-                                                                        TargetPinkyTipPos.x, TargetPinkyTipPos.y, TargetPinkyTipPos.z);
-                // wrist is tricky because don't have forearm position
-                float TargetWristAngle = functions.CalculateAngle(TargetWristPos.x, TargetWristPos.y, TargetWristPos.z,
-                                                                  TargetMetaMiddlePos.x, TargetMetaMiddlePos.y, TargetMetaMiddlePos.z,
-                                                                  TargetMiddleKnucklePos.x, TargetMiddleKnucklePos.y, TargetMiddleKnucklePos.z);
-
-                // actual angles
-                float ThumbKnuckleAngle = functions.CalculateAngle(MetaThumbPos.tempPosition.x, MetaThumbPos.tempPosition.y, MetaThumbPos.tempPosition.z,
-                                                                         ThumbProximalPos.tempPosition.x, ThumbProximalPos.tempPosition.y, ThumbProximalPos.tempPosition.z,
-                                                                         ThumbDistalPos.tempPosition.x, ThumbDistalPos.tempPosition.y, ThumbDistalPos.tempPosition.z);
-                float ThumbDistalAngle = functions.CalculateAngle(ThumbProximalPos.tempPosition.x, ThumbProximalPos.tempPosition.y, ThumbProximalPos.tempPosition.z,
-                                                                        ThumbDistalPos.tempPosition.x, ThumbDistalPos.tempPosition.y, ThumbDistalPos.tempPosition.z,
-                                                                        ThumbTipPos.tempPosition.x, ThumbTipPos.tempPosition.y, ThumbTipPos.tempPosition.z);
-                float IndexKnuckleAngle = functions.CalculateAngle(MetaIndexPos.tempPosition.x, MetaIndexPos.tempPosition.y, MetaIndexPos.tempPosition.z,
-                                                                         IndexKnucklePos.tempPosition.x, IndexKnucklePos.tempPosition.y, IndexKnucklePos.tempPosition.z,
-                                                                         IndexMiddlePos.tempPosition.x, IndexMiddlePos.tempPosition.y, IndexMiddlePos.tempPosition.z);
-                float IndexMiddleAngle = functions.CalculateAngle(IndexKnucklePos.tempPosition.x, IndexKnucklePos.tempPosition.y, IndexKnucklePos.tempPosition.z,
-                                                                        IndexMiddlePos.tempPosition.x, IndexMiddlePos.tempPosition.y, IndexMiddlePos.tempPosition.z,
-                                                                        IndexDistalPos.tempPosition.x, IndexDistalPos.tempPosition.y, IndexDistalPos.tempPosition.z);
-                float IndexDistalAngle = functions.CalculateAngle(IndexMiddlePos.tempPosition.x, IndexMiddlePos.tempPosition.y, IndexMiddlePos.tempPosition.z,
-                                                                        IndexDistalPos.tempPosition.x, IndexDistalPos.tempPosition.y, IndexDistalPos.tempPosition.z,
-                                                                        IndexTipPos.tempPosition.x, IndexTipPos.tempPosition.y, IndexTipPos.tempPosition.z);
-                float MiddleKnuckleAngle = functions.CalculateAngle(MetaMiddlePos.tempPosition.x, MetaMiddlePos.tempPosition.y, MetaMiddlePos.tempPosition.z,
-                                                                          MiddleKnucklePos.tempPosition.x, MiddleKnucklePos.tempPosition.y, MiddleKnucklePos.tempPosition.z,
-                                                                          MiddleMiddlePos.tempPosition.x, MiddleMiddlePos.tempPosition.y, MiddleMiddlePos.tempPosition.z);
-                float MiddleMiddleAngle = functions.CalculateAngle(MiddleKnucklePos.tempPosition.x, MiddleKnucklePos.tempPosition.y, MiddleKnucklePos.tempPosition.z,
-                                                                         MiddleMiddlePos.tempPosition.x, MiddleMiddlePos.tempPosition.y, MiddleMiddlePos.tempPosition.z,
-                                                                         MiddleDistalPos.tempPosition.x, MiddleDistalPos.tempPosition.y, MiddleDistalPos.tempPosition.z);
-                float MiddleDistalAngle = functions.CalculateAngle(MiddleMiddlePos.tempPosition.x, MiddleMiddlePos.tempPosition.y, MiddleMiddlePos.tempPosition.z,
-                                                                         MiddleDistalPos.tempPosition.x, MiddleDistalPos.tempPosition.y, MiddleDistalPos.tempPosition.z,
-                                                                         MiddleTipPos.tempPosition.x, MiddleTipPos.tempPosition.y, MiddleTipPos.tempPosition.z);
-                float RingKnuckleAngle = functions.CalculateAngle(MetaRingPos.tempPosition.x, MetaRingPos.tempPosition.y, MetaRingPos.tempPosition.z,
-                                                                        RingKnucklePos.tempPosition.x, RingKnucklePos.tempPosition.y, RingKnucklePos.tempPosition.z,
-                                                                        RingMiddlePos.tempPosition.x, RingMiddlePos.tempPosition.y, RingMiddlePos.tempPosition.z);
-                float RingMiddleAngle = functions.CalculateAngle(RingKnucklePos.tempPosition.x, RingKnucklePos.tempPosition.y, RingKnucklePos.tempPosition.z,
-                                                                       RingMiddlePos.tempPosition.x, RingMiddlePos.tempPosition.y, RingMiddlePos.tempPosition.z,
-                                                                       RingDistalPos.tempPosition.x, RingDistalPos.tempPosition.y, RingDistalPos.tempPosition.z);
-                float RingDistalAngle = functions.CalculateAngle(RingMiddlePos.tempPosition.x, RingMiddlePos.tempPosition.y, RingMiddlePos.tempPosition.z,
-                                                                       RingDistalPos.tempPosition.x, RingDistalPos.tempPosition.y, RingDistalPos.tempPosition.z,
-                                                                       RingTipPos.tempPosition.x, RingTipPos.tempPosition.y, RingTipPos.tempPosition.z);
-                float PinkyKnuckleAngle = functions.CalculateAngle(MetaPinkyPos.tempPosition.x, MetaPinkyPos.tempPosition.y, MetaPinkyPos.tempPosition.z,
-                                                                         PinkyKnucklePos.tempPosition.x, PinkyKnucklePos.tempPosition.y, PinkyKnucklePos.tempPosition.z,
-                                                                         PinkyMiddlePos.tempPosition.x, PinkyMiddlePos.tempPosition.y, PinkyMiddlePos.tempPosition.z);
-                float PinkyMiddleAngle = functions.CalculateAngle(PinkyKnucklePos.tempPosition.x, PinkyKnucklePos.tempPosition.y, PinkyKnucklePos.tempPosition.z,
-                                                                        PinkyMiddlePos.tempPosition.x, PinkyMiddlePos.tempPosition.y, PinkyMiddlePos.tempPosition.z,
-                                                                        PinkyDistalPos.tempPosition.x, PinkyDistalPos.tempPosition.y, PinkyDistalPos.tempPosition.z);
-                float PinkyDistalAngle = functions.CalculateAngle(PinkyMiddlePos.tempPosition.x, PinkyMiddlePos.tempPosition.y, PinkyMiddlePos.tempPosition.z,
-                                                                        PinkyDistalPos.tempPosition.x, PinkyDistalPos.tempPosition.y, PinkyDistalPos.tempPosition.z,
-                                                                        PinkyTipPos.tempPosition.x, PinkyTipPos.tempPosition.y, PinkyTipPos.tempPosition.z);
-
-
-                // calculate angle differences
-
-                ThumbKnuckleAngleDiff = MathF.Abs(TargetThumbKnuckleAngle - ThumbKnuckleAngle);
-                ThumbDistalAngleDiff = MathF.Abs(TargetThumbDistalAngle - ThumbDistalAngle);
-                IndexKnuckleAngleDiff = MathF.Abs(TargetIndexKnuckleAngle - IndexKnuckleAngle);
-                IndexMiddleAngleDiff = MathF.Abs(TargetIndexMiddleAngle - IndexMiddleAngle);
-                IndexDistalAngleDiff = MathF.Abs(TargetIndexDistalAngle - IndexDistalAngle);
-                MiddleKnuckleAngleDiff = MathF.Abs(TargetMiddleKnuckleAngle - MiddleKnuckleAngle);
-                MiddleMiddleAngleDiff = MathF.Abs(TargetMiddleMiddleAngle - MiddleMiddleAngle);
-                MiddleDistalAngleDiff = MathF.Abs(TargetMiddleDistalAngle - MiddleDistalAngle);
-                RingKnuckleAngleDiff = MathF.Abs(TargetRingKnuckleAngle - RingKnuckleAngle);
-                RingMiddleAngleDiff = MathF.Abs(TargetRingMiddleAngle - RingMiddleAngle);
-                RingDistalAngleDiff = MathF.Abs(TargetRingDistalAngle - RingDistalAngle);
-                PinkyKnuckleAngleDiff = MathF.Abs(TargetPinkyKnuckleAngle - PinkyKnuckleAngle);
-                PinkyMiddleAngleDiff = MathF.Abs(TargetPinkyMiddleAngle - PinkyMiddleAngle);
-                PinkyDistalAngleDiff = MathF.Abs(TargetPinkyDistalAngle - PinkyDistalAngle);
-
-
-                JointAngle[] jointAngles = {new JointAngle {JointAngleName = "ThumbKnuckleAngle", JointAngleValue = ThumbKnuckleAngleDiff},
-                                            new JointAngle {JointAngleName = "ThumbDistalAngle", JointAngleValue = ThumbDistalAngleDiff},
-                                            new JointAngle {JointAngleName = "IndexKnuckleAngle", JointAngleValue = IndexKnuckleAngleDiff},
-                                            new JointAngle {JointAngleName = "IndexMiddleAngle", JointAngleValue = IndexMiddleAngleDiff},
-                                            new JointAngle {JointAngleName = "IndexDistalAngle", JointAngleValue = IndexDistalAngleDiff},
-                                            new JointAngle {JointAngleName = "MiddleKnuckleAngle", JointAngleValue = MiddleKnuckleAngleDiff},
-                                            new JointAngle {JointAngleName = "MiddleMiddleAngle", JointAngleValue = MiddleMiddleAngleDiff},
-                                            new JointAngle {JointAngleName = "MiddleDistalAngle", JointAngleValue = MiddleDistalAngleDiff},
-                                            new JointAngle {JointAngleName = "RingKnuckleAngle", JointAngleValue = RingKnuckleAngleDiff},
-                                            new JointAngle {JointAngleName = "RingMiddleAngle", JointAngleValue = RingMiddleAngleDiff},
-                                            new JointAngle {JointAngleName = "RingDistalAngle", JointAngleValue = RingDistalAngleDiff},
-                                            new JointAngle {JointAngleName = "PinkyKnuckleAngle", JointAngleValue = PinkyKnuckleAngleDiff},
-                                            new JointAngle {JointAngleName = "PinkyMiddleAngle", JointAngleValue = PinkyMiddleAngleDiff},
-                                            new JointAngle {JointAngleName = "PinkyDistalAngle", JointAngleValue = PinkyDistalAngleDiff} };
-
-                IEnumerable<JointAngle> query2 = jointAngles.OrderBy(jointAngle => jointAngle.JointAngleValue);
-                foreach (JointAngle jointAngle in query2)
-                {
-                    // iterate to see largest angle difference, mean, and median
-                    MaxJointAngleDiffName = jointAngle.JointAngleName;
-                    MaxJointAngleDiff = jointAngle.JointAngleValue;
-                    DiffSum += jointAngle.JointAngleValue; // zero this out at end of outer loop
-                    JointCount += 1; // zero this out at end of outer loop
-                    if (JointCount == 13) // middle value of total number of joints
-                    {
-                        MedianJointAngleDiff = jointAngle.JointAngleValue;
-                        MedianJointAngleDiffName = jointAngle.JointAngleName;
-                    }
-
-
-                }
-
-                MeanAngleDiff = DiffSum / JointCount;
-                MeanAngleDiff = Mathf.Round(MeanAngleDiff);
-                DiffSum = 0; // reset value 
-                JointCount = 0; // reset value*/
-
-        //////////////////////////////////////////////////////////////////////////////////////////////////////
-        // text output, try to change color based on score... try this at some point
-        // put some if statements in to make this more readable
-        // distance
-        // dont need distance difference for now - uncomment & move canvas to include again
-
-
-        /*        if (Input.GetKeyDown(KeyCode.Alpha2))
-                {
-                    positionset = 1;
-                }
-
-                if (positionset == 0)
-                {
-                    distance_output.text = "";
-                }
-                else if (positionset == 1)
-                {
-                    switch (MaxJointDiffName)
-                    {
-                        case "ThumbTip":
-                        case "ThumbDistal":
-                        case "ThumbProximal":
-                        case "MetaThumb":
-                            distance_output.text = "Farthest Finger: " + "\n"
-                                                    + "Thumb" + "\n"
-                                                    + "Mean Error: " + "\n"
-                                                    + MeanDiff;
-                            break;
-
-                        case "IndexKnuckle":
-                        case "IndexMiddle":
-                        case "IndexDistal":
-                        case "IndexTip":
-                        case "MetaIndex":
-                            distance_output.text = "Farthest Finger: " + "\n"
-                                                  + "Index Finger" + "\n"
-                                                  + "Mean Error: " + "\n"
-                                                  + MeanDiff;
-                            break;
-
-                        case "MiddleKnuckle":
-                        case "MiddleMiddle":
-                        case "MiddleDistal":
-                        case "MiddleTip":
-                        case "MetaMiddle":
-                            distance_output.text = "Farthest Finger: " + "\n"
-                                                  + "Middle Finger" + "\n"
-                                                  + "Mean Error: " + "\n"
-                                                  + MeanDiff;
-                            break;
-
-                        case "RingKnuckle":
-                        case "RingMiddle":
-                        case "RingDistal":
-                        case "RingTip":
-                        case "MetaRing":
-                            distance_output.text = "Farthest Finger: " + "\n"
-                                                  + "Ring Finger" + "\n"
-                                                  + "Mean Error: " + "\n"
-                                                  + MeanDiff;
-                            break;
-
-                        case "PinkyKnuckle":
-                        case "PinkyMiddle":
-                        case "PinkyDistal":
-                        case "PinkyTip":
-                        case "MetaPinky":
-                            distance_output.text = "Farthest Finger: " + "\n"
-                                                  + "Pinky Finger" + "\n"
-                                                  + "Mean Error: " + "\n"
-                                                  + MeanDiff;
-                            break;
-
-                        case "Wrist":
-                            distance_output.text = "Farthest Joint: " + "\n"
-                                                  + "Wrist" + "\n"
-                                                  + "Mean Error: " + "\n"
-                                                  + MeanDiff;
-                            break;
-                    }
-
-                    switch (MeanDiff)
-                    {
-                        case < 0.001f:
-                            distance_output.text = "";
-                            break;
-                        case < 0.03f:
-                            distance_output.color = Color.green;
-                            distance_output.text = "Great Position!";
-                            break;
-                        case < 0.3f:
-                            distance_output.color = Color.yellow;
-                            break;
-                        case > 0.3f:
-                            distance_output.color = Color.red;
-                            break;
-                    }
-                }*/
-
-        // angle**
-        /*        if (positionset == 1)
-                {
-                    switch (MaxJointAngleDiffName)
-                    {
-                        case "ThumbKnuckleAngle":
-                        case "ThumbDistalAngle":
-                            angle_text = "Focus on: " + "\n"
-                                                + "Thumb" + "\n" + "\n"
-                                                + "Mean Angular Error: " + "\n"
-                                                + MeanAngleDiff + " degrees" + "\n";
-                            break;
-
-                        case "IndexKnuckleAngle":
-                        case "IndexMiddleAngle":
-                        case "IndexDistalAngle":
-                            angle_text = "Focus on: " + "\n"
-                                                    + "Index Finger" + "\n" + "\n"
-                                                    + "Mean Angular Error: " + "\n"
-                                                    + MeanAngleDiff + " degrees" +"\n";
-                            break;
-
-                        case "MiddleKnuckleAngle":
-                        case "MiddleMiddleAngle":
-                        case "MiddleDistalAngle":
-                            angle_text = "Focus on: " + "\n"
-                                                + "Middle Finger" + "\n" + "\n"
-                                                + "Mean Angular Error: " + "\n"
-                                                + MeanAngleDiff + " degrees" +"\n";
-                            break;
-
-                        case "RingKnuckleAngle":
-                        case "RingMiddleAngle":
-                        case "RingDistalAngle":
-                            angle_text = "Focus on: " + "\n"
-                                                + "Ring Finger" + "\n" + "\n"
-                                                + "Mean Angular Error: " + "\n"
-                                                + MeanAngleDiff + " degrees" + "\n";
-                            break;
-
-                        case "PinkyKnuckleAngle":
-                        case "PinkyMiddleAngle":
-                        case "PinkyDistalAngle":
-                            angle_text = "Focus on : " + "\n"
-                                                + "Pinky Finger" + "\n" + "\n"
-                                                + "Mean Error: " + "\n"
-                                                + MeanAngleDiff + " degrees" + "\n";
-                            break;
-
-                    }
-
-                    angle_output.text = angle_text;
-
-                    switch (MeanAngleDiff)
-                    {
-                        case < 2: // these can change depending on decided thresholds
-                            angle_output.color = Color.green;
-                            //angle_output.text = "Perfect Posture!";
-                            break;
-                        case < 10:
-                            angle_output.color = Color.green;
-                            //angle_output.text = angle_text + "\n" + "Good Posture!";
-                            break;
-                        case < 15:
-                            angle_output.color = Color.yellow;
-                            //angle_output.text = angle_text + "\n" + "OK Posture!";
-                            break;
-                        case > 15:
-                            angle_output.color = Color.red;
-                            //angle_output.text = angle_text + "\n" + "Bad Posture!";
-                            break;
-                        case float.NaN:
-                            angle_output.text = "";
-                            break;
-                    }
-
-                }*/
+        
 
 
 

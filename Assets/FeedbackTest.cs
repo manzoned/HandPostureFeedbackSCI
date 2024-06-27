@@ -1,3 +1,5 @@
+using Microsoft.MixedReality.Toolkit;
+using Microsoft.MixedReality.Toolkit.Utilities.Solvers;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -10,6 +12,8 @@ public class FeedbackTest : MonoBehaviour
     public LargeDiameter LargeDiameter;
     public TherapistGrasp TherapistGrasp;
     public TextMeshProUGUI guidanceOutput;
+    public SolverHandler SolverHandler;
+    public HandTracking1 HandTracking;
 
     public void GuidanceInstructions()
     {
@@ -35,6 +39,16 @@ public class FeedbackTest : MonoBehaviour
             guidanceOutput.text = "Grasp the object between all of your fingers";
         }
 
+        if (HandTracking.HandUsed == 1)
+        {
+            SolverHandler.AdditionalOffset = new Vector3(-0.2f, -0.2f, 0.4f);
+
+        }
+        if (HandTracking.HandUsed == 2)
+        {
+            SolverHandler.AdditionalOffset = new Vector3(0.2f, -0.2f, 0.4f);
+
+        }
     }
 
     public void GuidanceInstructionsOff()

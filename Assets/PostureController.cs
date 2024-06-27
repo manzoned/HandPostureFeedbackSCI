@@ -9,7 +9,8 @@ using UnityEngine.AI;
 
 public class PostureController : MonoBehaviour
 {
-    public TextMeshProUGUI targetTitleOutput;
+    public TextMeshProUGUI targetTitleOutput_right;
+    public TextMeshProUGUI targetTitleOutput_left;
     public TextMeshProUGUI performanceOutput;
     public TextMeshProUGUI calibrationOutput;
     public TextMeshProUGUI guidanceFreqOutput;
@@ -138,17 +139,31 @@ public class PostureController : MonoBehaviour
         {
             if(FeedbackScreen.FeedbackScreenState == 0)
             {
-                targetTitleOutput.text = "Target Posture:";
+                if(HandTracking.HandUsed == 1)
+                {
+                    targetTitleOutput_left.text = "Target Posture:";
+                    targetTitleOutput_right.text = "";
+                }
+                if (HandTracking.HandUsed == 2)
+                {
+                    targetTitleOutput_left.text = "";
+                    targetTitleOutput_right.text = "Target Posture:";
+                }
+
+
             }
 
         }
         if (Lateral.GraspState == 0 && LargeDiameter.GraspState == 0 && TipPinch.GraspState == 0 && TherapistJoints.GraspState == 0)
         { 
-                targetTitleOutput.text = "";
+                targetTitleOutput_left.text = "";
+                targetTitleOutput_right.text = "";
+
         }
         if (FeedbackScreen.FeedbackScreenState == 1)
         {
-            targetTitleOutput.text = "";
+            targetTitleOutput_left.text = "";
+            targetTitleOutput_right.text = "";
         }
 
         // input a title if an actual grasp posture is set

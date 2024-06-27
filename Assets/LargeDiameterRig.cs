@@ -21,7 +21,9 @@ public class LargeDiameterRig : MonoBehaviour
             {
                 gameObject.SetActive(true);
                 GraspState = 1;
-                tempPos = new Vector3(0.25f, -0.02f, 0.75f);
+                //tempPos = new Vector3(0.25f, -0.02f, 0.75f);
+                tempPos = new Vector3(-0.07f, -0.03f, 0.75f);
+
                 tempRot.eulerAngles = new Vector3(-132f, -360f, 27f);
                 tempScale = new Vector3(0.97f, 0.97f, 0.97f);
 
@@ -41,7 +43,7 @@ public class LargeDiameterRig : MonoBehaviour
 
     public void LeftHandAdjustment()
     {
-        transform.localPosition = new Vector3(0.07f, -0.02f, 0.75f);
+        transform.localPosition = new Vector3(0.07f, -0.03f, 0.75f);
         transform.localScale = new Vector3(-0.97f, 0.97f, 0.97f);
         localRot.eulerAngles = new Vector3(-132f, -360f, -27f);
         transform.transform.localRotation = localRot;

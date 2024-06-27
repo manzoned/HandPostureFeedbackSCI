@@ -78,30 +78,36 @@ public class Lateral : MonoBehaviour
             if (HandTracking.HandUsed == 1)
             {
                 transform.localScale = new Vector3(calibrateRatioVector.x, calibrateRatioVector.y, calibrateRatioVector.z);
-                localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, -11.73f, localRot.eulerAngles.z);
-                localPos = new Vector3(0.05f, 0.04f, 0.3f);
+                //localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, -11.73f, localRot.eulerAngles.z);
+                //localPos = new Vector3(0.05f, 0.04f, 0.3f);
+                localPos = new Vector3(0f, localPos.y, localPos.z);
+                localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, -40f, localRot.eulerAngles.z);
 
             }
             if (HandTracking.HandUsed == 2)
             {
                 transform.localScale = new Vector3(calibrateRatioVector.x * -1, calibrateRatioVector.y, calibrateRatioVector.z);
-                localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, 9.4f, localRot.eulerAngles.z);
-                localPos = new Vector3(0.25f, 0.04f, 0.3f);
+                //localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, 9.4f, localRot.eulerAngles.z);
+                //localPos = new Vector3(0.25f, 0.04f, 0.3f);
+                localPos = new Vector3(0.25f, localPos.y, localPos.z);
+                localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, 14f, localRot.eulerAngles.z);
 
             }
 
-            transform.SetLocalPositionAndRotation(localPos, localRot);
+           transform.SetLocalPositionAndRotation(localPos, localRot);
         }
 
     }
     // Start is called before the first frame update
     void Start()
     {
-        if (HandTracking.HandUsed == 1)
+        if (HandTracking.HandUsed == 1) // try changing this to the other side
         {
             localPos = new Vector3(-0.15f, 0.05f, 0.4f);
             localRot = new Quaternion(0f, 0f, 0f, 0);
-            localRot.eulerAngles = new Vector3(-0.95f, 11.73f, 0.084f);
+            //localRot.eulerAngles = new Vector3(-0.95f, 11.73f, 0.084f);
+            localRot.eulerAngles = new Vector3(-0.95f, -23.35f, 0.084f);
+
         }
         if (HandTracking.HandUsed == 2)
         {

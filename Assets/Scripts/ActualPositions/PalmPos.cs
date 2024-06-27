@@ -41,6 +41,7 @@ public class PalmPos : MonoBehaviour
     public int FinishAlign;
     public int lineCodeTimer;
     public int StartAlignThreshold;
+    public int NewPositionSet;
 
     public void Disappear()
     {
@@ -49,6 +50,7 @@ public class PalmPos : MonoBehaviour
         transform.position = destroyPos;
         StartAlign = 0;
         lineActive = 0;
+        NewPositionSet = 0;
 
     }
 
@@ -103,7 +105,7 @@ public class PalmPos : MonoBehaviour
         StartAlign = 0;
         lineActive = 1;
         lineCodeTimer = 0;
-
+        NewPositionSet = 1;
         
 
     }

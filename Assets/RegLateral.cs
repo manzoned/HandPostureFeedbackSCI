@@ -24,12 +24,16 @@ public class RegLateral : MonoBehaviour
 
     public void Align()
     {
-        if (RegLargeDiameter.GraspState == 0 && RegTipPinch.GraspState == 0 && RegTherapistJoints.GraspState == 0)
+        if(PalmPos.NewPositionSet == 1)
         {
-            RegLateralHolder.gameObject.SetActive(true);
-            GraspState = 1;
-            PalmPos.AlignPositions();
+            if (RegLargeDiameter.GraspState == 0 && RegTipPinch.GraspState == 0 && RegTherapistJoints.GraspState == 0)
+            {
+                RegLateralHolder.gameObject.SetActive(true);
+                GraspState = 1;
+                PalmPos.AlignPositions();
+            }
         }
+
 
     }
     public void Disappear()

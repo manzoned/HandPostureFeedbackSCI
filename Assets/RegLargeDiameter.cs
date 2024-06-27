@@ -27,12 +27,16 @@ public class RegLargeDiameter : MonoBehaviour
 
     public void Align()
     {
-        if (RegTipPinch.GraspState == 0 && RegLateral.GraspState == 0 && RegTherapistJoints.GraspState == 0)
+        if(PalmPos.NewPositionSet == 1)
         {
-            RegLargeDiameterHolder.gameObject.SetActive(true);
-            GraspState = 1;
-            PalmPos.AlignPositions();
+            if (RegTipPinch.GraspState == 0 && RegLateral.GraspState == 0 && RegTherapistJoints.GraspState == 0)
+            {
+                RegLargeDiameterHolder.gameObject.SetActive(true);
+                GraspState = 1;
+                PalmPos.AlignPositions();
+            }
         }
+
 
 
 

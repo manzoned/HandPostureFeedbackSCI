@@ -81,14 +81,18 @@ public class LargeDiameter : MonoBehaviour
             if (HandTracking.HandUsed == 1)
             {
                 transform.localScale = new Vector3(calibrateRatioVector.x, calibrateRatioVector.y, calibrateRatioVector.z);
-                localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, 21f, localRot.eulerAngles.z);
+                //localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, 21f, localRot.eulerAngles.z);
+                localPos = new Vector3(0f, localPos.y, localPos.z);
+                localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, -8.58f, localRot.eulerAngles.z);
 
             }
             if (HandTracking.HandUsed == 2)
             {
                 transform.localScale = new Vector3(calibrateRatioVector.x * -1, calibrateRatioVector.y, calibrateRatioVector.z);
-                localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, 5.5f, localRot.eulerAngles.z);
-                localPos = new Vector3(0.04f, -0.01f, 0.29f);
+                //localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, 5.5f, localRot.eulerAngles.z);
+                //localPos = new Vector3(0.04f, -0.01f, 0.29f);
+                localPos = new Vector3(0f, localPos.y, localPos.z);
+                localRot.eulerAngles = new Vector3(localRot.eulerAngles.x, 11.8f, localRot.eulerAngles.z);
 
             }
 
@@ -102,9 +106,9 @@ public class LargeDiameter : MonoBehaviour
     {
         if (HandTracking.HandUsed == 1)
         {
-            localPos = new Vector3(0.19f, -0.01f, 0.29f);
+            localPos = new Vector3(0f, -0.02f, 0.29f);
             localRot = new Quaternion(0f, 0f, 0f, 0);
-            localRot.eulerAngles = new Vector3(-9.28f, 5.536f, -2.617f);
+            localRot.eulerAngles = new Vector3(-9.28f, -8.58f, -2.617f);
         }
         if (HandTracking.HandUsed == 2)
         {

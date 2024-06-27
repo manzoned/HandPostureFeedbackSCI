@@ -22,7 +22,9 @@ public class LateralRig : MonoBehaviour
             {
                 gameObject.SetActive(true);
                 GraspState = 1;
-                tempPos = new Vector3(0.215f, -0.04f, 0.75f);
+                //tempPos = new Vector3(0.215f, -0.04f, 0.75f);
+                tempPos = new Vector3(-0.07f, -0.04f, 0.75f);
+
                 tempRot.eulerAngles = new Vector3(-93f, -445f, 127f);
                 tempScale = new Vector3(0.97f, 0.97f, 0.97f);
 
