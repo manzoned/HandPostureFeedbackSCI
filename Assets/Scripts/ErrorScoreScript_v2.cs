@@ -298,6 +298,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
     public string MaxJointAngleDiffName;
     public float MedianJointAngleDiff;
     public string MedianJointAngleDiffName;
+    public float upperbound_error;
 
     // used to iterate the joint distance differences... uncomment if need to include
 /*    class Joint
@@ -898,24 +899,45 @@ public class ErrorScoreScript_v2 : MonoBehaviour
                         }*/
 
             // new overall score
+            upperbound_error = 30f; // maximum error on our percentage scale... based on some estimates when trying the system... tinker with this if need too
 
-            float upperbound_error = 40f; // any error above this will be red
-            OverallScore100 = 100 - (MeanAngleDiff / upperbound_error * 100);
+            // upperbound error might need to change depending on target grasp (e.g., tippinch only incorporates two fingers into error)
+
+            /*            if (TipPinch.GraspState == 1)
+                        {
+                            upperbound_error = 30f;
+                        }
+                        if (Lateral.GraspState == 1 || LargeDiameter.GraspState == 1)
+                        {
+                            upperbound_error = 40f;
+                        }*/
+
+            OverallScore100 = 100 - ((MeanAngleDiff / upperbound_error) * 100);
             OverallScore100 = Mathf.Round(OverallScore100);
+
+            if (MeanAngleDiff > upperbound_error)
+            {
+                OverallScore100 = 0;
+            }
+
             overallScoreText_output.text = "" + OverallScore100 + "";
 
             if (OverallScore100 < 50)
             {
                 overallMatchText_output.text = "Bad Match!";
+                //overallMatchText_output.text = "" + MeanAngleDiff + "";
             }
             if(OverallScore100 > 50 && OverallScore100 < 75)
             {
                 overallMatchText_output.text = "OK Match!";
+                //overallMatchText_output.text = "" + MeanAngleDiff + "";
             }
-            if(OverallScore100 > 75)
+            if (OverallScore100 > 74)
             {
                 overallMatchText_output.text = "Great Match!";
+                //overallMatchText_output.text = "" + MeanAngleDiff + "";
             }
+            //Debug.Log(OverallScore100);
 
             float upperbound_color = 100f; // maximum greenness - flipped from old method... higher score is more green
             float color_multiplier = (1 / upperbound_color * 2);
@@ -931,6 +953,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
                 float b_color = 0f;
 
                 ScoreBackPlate.GetComponent<Renderer>().material.color = new Color(r_color, g_color, b_color, 1f);
+                overallMatchText_output.color = new Color(r_color, g_color, b_color, 1f);
 
             }
 
@@ -940,6 +963,8 @@ public class ErrorScoreScript_v2 : MonoBehaviour
                 float g_color = 1f;
                 float b_color = 0f;
                 ScoreBackPlate.GetComponent<Renderer>().material.color = new Color(r_color, g_color, b_color, 1f);
+                overallMatchText_output.color = new Color(r_color, g_color, b_color, 1f);
+
             }
 
             if (OverallScore100 > upperbound_color / 2)
@@ -954,6 +979,8 @@ public class ErrorScoreScript_v2 : MonoBehaviour
                 float g_color = 1f;
                 float b_color = 0f;
                 ScoreBackPlate.GetComponent<Renderer>().material.color = new Color(r_color, g_color, b_color, 1f);
+                overallMatchText_output.color = new Color(r_color, g_color, b_color, 1f);
+
             }
 
             //ScoreBackPlate.GetComponent<Renderer>().material.color = new Color(0, 0, 0);

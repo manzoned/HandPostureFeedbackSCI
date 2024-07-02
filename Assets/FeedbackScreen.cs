@@ -180,9 +180,9 @@ public class FeedbackScreen : MonoBehaviour
             if (Lateral.GraspState == 1)
             {
                 localPosActualRig = new Vector3(-0.05f, -0.06f, 0.11f);
-                localPosTargetRig = new Vector3(0.04f, -0.06f, 0.11f);
-                localRotActualRig.eulerAngles = new Vector3(-93f, 80f, 80);
-                localRotTargetRig.eulerAngles = new Vector3(-93f, -445f, 80f);
+                localPosTargetRig = new Vector3(0.05f, -0.06f, 0.11f);
+                localRotActualRig.eulerAngles = new Vector3(-93f, 100f, 80);
+                localRotTargetRig.eulerAngles = new Vector3(-93f, -430f, 80f);
                 LateralRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
                 LateralRig.transform.localScale = localScaleRig;
                 localScaleTargetSkeleton = new Vector3(Lateral.calibrateRatio * localScaleActualSkeleton.x, Lateral.calibrateRatio * localScaleActualSkeleton.y, Lateral.calibrateRatio * localScaleActualSkeleton.z);
@@ -195,8 +195,8 @@ public class FeedbackScreen : MonoBehaviour
 
             if (LargeDiameter.GraspState == 1)
             {
-                localPosActualRig = new Vector3(-0.055f, -0.06f, 0.11f);
-                localPosTargetRig = new Vector3(0.05f, -0.06f, 0.11f);
+                localPosActualRig = new Vector3(-0.06f, -0.06f, 0.11f);
+                localPosTargetRig = new Vector3(0.06f, -0.06f, 0.11f);
                 localRotActualRig.eulerAngles = new Vector3(-60f, -180f, 22f);
                 localRotTargetRig.eulerAngles = new Vector3(-132f, -360f, 22f);
                 LargeDiameterRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
@@ -212,6 +212,10 @@ public class FeedbackScreen : MonoBehaviour
             ActualRig.transform.SetLocalPositionAndRotation(localPosActualRig, localRotActualRig);
             ActualRig.transform.localScale = localScaleRig;
             SkeletonHolder.transform.SetLocalPositionAndRotation(skeletonHolderPos, skeletonHolderRot);
+
+            handHolderPos = new Vector3(0.015f, 0f, 0.03f);
+            handHolderRot.eulerAngles = new Vector3(0f, -20f, 0f);
+            HandHolder.transform.SetLocalPositionAndRotation(handHolderPos, handHolderRot);
         }
 
         if (HandTracking.HandUsed == 2)
@@ -246,7 +250,7 @@ public class FeedbackScreen : MonoBehaviour
             }
             if (Lateral.GraspState == 1)
             {
-                localPosActualRig = new Vector3(-0.13f, -0.06f, 0.11f);
+                localPosActualRig = new Vector3(-0.135f, -0.06f, 0.11f);
                 localPosTargetRig = new Vector3(-0.02f, -0.06f, 0.11f);
                 localRotActualRig.eulerAngles = new Vector3(-93f, -460f, -100);
                 localRotTargetRig.eulerAngles = new Vector3(-93f, -445f, 80f);
@@ -263,7 +267,7 @@ public class FeedbackScreen : MonoBehaviour
             {
                 localPosActualRig = new Vector3(-0.135f, -0.08f, 0.11f);
                 localPosTargetRig = new Vector3(-0.03f, -0.08f, 0.11f);
-                localRotActualRig.eulerAngles = new Vector3(-60f, -500f, -50);
+                localRotActualRig.eulerAngles = new Vector3(-60f, -510f, -50);
                 localRotTargetRig.eulerAngles = new Vector3(-60f, -500f, 125f);
                 LargeDiameterRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
                 LargeDiameterRig.transform.localScale = localScaleRig;
@@ -279,7 +283,9 @@ public class FeedbackScreen : MonoBehaviour
             ActualRig.transform.localScale = localScaleRig;
             SkeletonHolder.transform.SetLocalPositionAndRotation(skeletonHolderPos, skeletonHolderRot);
 
-
+            handHolderPos = new Vector3(-0.015f, 0f, 0.03f);
+            handHolderRot.eulerAngles = new Vector3(0f, 20f, 0f);
+            HandHolder.transform.SetLocalPositionAndRotation(handHolderPos, handHolderRot);
         }
 
 
@@ -361,7 +367,7 @@ public class FeedbackScreen : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        rotationScale = 10;
+        rotationScale = 30;
     }
 
     // Update is called once per frame

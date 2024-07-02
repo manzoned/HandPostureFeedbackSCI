@@ -23,9 +23,9 @@ public class LateralRig : MonoBehaviour
                 gameObject.SetActive(true);
                 GraspState = 1;
                 //tempPos = new Vector3(0.215f, -0.04f, 0.75f);
-                tempPos = new Vector3(-0.07f, -0.04f, 0.75f);
+                tempPos = new Vector3(-0.07f, -0.04f, 0.85f);
 
-                tempRot.eulerAngles = new Vector3(-93f, -445f, 127f);
+                tempRot.eulerAngles = new Vector3(-93f, -475f, 127f);
                 tempScale = new Vector3(0.97f, 0.97f, 0.97f);
 
                 if(HandTracking.HandUsed == 1)
@@ -45,7 +45,7 @@ public class LateralRig : MonoBehaviour
 
     public void LeftHandAdjustment()
     {
-        transform.localPosition = new Vector3(0.075f, -0.04f, 0.75f);
+        transform.localPosition = new Vector3(0.105f, -0.04f, 0.85f);
         transform.localScale = new Vector3(-0.97f, 0.97f, 0.97f);
         localRot.eulerAngles = new Vector3(-93f, -445f, 80f);
         transform.transform.localRotation = localRot;
