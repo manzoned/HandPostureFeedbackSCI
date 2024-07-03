@@ -899,7 +899,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
                         }*/
 
             // new overall score
-            upperbound_error = 30f; // maximum error on our percentage scale... based on some estimates when trying the system... tinker with this if need too
+            upperbound_error = 40f; // maximum error on our percentage scale... based on some estimates when trying the system... tinker with this if need too
 
             // upperbound error might need to change depending on target grasp (e.g., tippinch only incorporates two fingers into error)
 
