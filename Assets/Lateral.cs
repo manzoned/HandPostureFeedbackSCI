@@ -30,6 +30,8 @@ public class Lateral : MonoBehaviour
     public int Redraw;
     public RegLateralHolder RegLateralHolder;
     public FeedbackTest FeedbackTest;
+    public ChooseTargetPrompt ChooseTargetPrompt;
+    public SetPosturePrompt SetPosturePrompt;
 
     public void Appear()
     {
@@ -48,6 +50,8 @@ public class Lateral : MonoBehaviour
                 RegLateral.GraspState = 1;
                 BlockingPlaneLateral.BlockGuidance();
                 FeedbackTest.GuidanceInstructions();
+                ChooseTargetPrompt.ChooseTargetOff();
+                SetPosturePrompt.SetPosturePromptOn();
             }
         }
 

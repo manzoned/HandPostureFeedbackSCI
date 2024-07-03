@@ -20,6 +20,7 @@ public class HandTracking1 : MonoBehaviour
     public RegTipPinch RegTipPinch;
     public RegLateral RegLateral;
     public RegLargeDiameter RegLargeDiameter;
+    public ChooseTargetPrompt ChooseTargetPrompt;
 
     public GameObject sphereMarker;
     public GameObject squareMarker;
@@ -124,8 +125,10 @@ public class HandTracking1 : MonoBehaviour
         {
             initialCal = 1;
             redoCal = 0;
+            ChooseTargetPrompt.ChooseTargetOn();
+
         }
-        
+
     }
 
     

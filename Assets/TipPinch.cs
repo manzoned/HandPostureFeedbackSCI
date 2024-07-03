@@ -36,6 +36,8 @@ public class TipPinch : MonoBehaviour
     //public LineCodeTarget LineCodeTarget;
     public int Redraw;
     public FeedbackTest FeedbackTest;
+    public ChooseTargetPrompt ChooseTargetPrompt;
+    public SetPosturePrompt SetPosturePrompt;
    
     public void Appear()
     {
@@ -56,7 +58,8 @@ public class TipPinch : MonoBehaviour
                 RegTipPinch.GraspState = 1;
                 BlockingPlaneTipPinch.BlockGuidance();
                 FeedbackTest.GuidanceInstructions();
-                
+                ChooseTargetPrompt.ChooseTargetOff();
+                SetPosturePrompt.SetPosturePromptOn();
 
             }
         }

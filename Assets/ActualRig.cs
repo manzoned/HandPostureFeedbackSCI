@@ -1,11 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 public class ActualRig : MonoBehaviour
 {
     public HandTracking1 HandTracking;
     public MainCamera MainCamera;
+    public ChooseTargetPrompt ChooseTargetPrompt;
+    public ScorePrompt ScorePrompt;
+    public SetPosturePrompt SetPosturePrompt;
     //public TherapistJoints TherapistJoints;
     public PalmPos PalmPos;
     public ActualMeshController ActualMeshController;
@@ -146,6 +150,9 @@ public class ActualRig : MonoBehaviour
         GraspState = 0;
         ActualMeshController.ActualMeshSet = 0;
         //ActualMeshController.initialThumbRigSetActual = 0;
+        ChooseTargetPrompt.ChooseTargetOn();
+        SetPosturePrompt.SetPosturePromptOff();
+        ScorePrompt.ScorePromptOff();
     }
     // Start is called before the first frame update
     void Start()

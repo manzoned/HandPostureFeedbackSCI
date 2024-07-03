@@ -18,6 +18,7 @@ public class NewPositions : MonoBehaviour
     public RegLateral RegLateral;
     public RegLargeDiameter RegLargeDiameter;
     public FeedbackScreen FeedbackScreen;
+    public ScorePrompt ScorePrompt;
 /*    public void Disappear()
     {
         gameObject.SetActive(false);
@@ -67,6 +68,7 @@ public class NewPositions : MonoBehaviour
         }
 
         FeedbackScreen.ScreenOn();
+        ScorePrompt.ScorePromptOff();
         
         //transform.localScale = TipPinch.calibrateRatioVector;
     }

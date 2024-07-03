@@ -22,6 +22,8 @@ public class PalmPos : MonoBehaviour
     public RegLargeDiameterPalmPos RegLargeDiameterPalmPos;
     public RegTherapistPalmPos RegTherapistPalmPos;
     public NewPositions NewPositions;
+    public ScorePrompt ScorePrompt;
+    public SetPosturePrompt SetPosturePrompt;
     public Vector3 tempPosition;
     public Quaternion tempRotation;
     public Vector3 RegPos;
@@ -106,6 +108,8 @@ public class PalmPos : MonoBehaviour
         lineActive = 1;
         lineCodeTimer = 0;
         NewPositionSet = 1;
+        SetPosturePrompt.SetPosturePromptOff();
+        ScorePrompt.ScorePromptOn();
         
 
     }

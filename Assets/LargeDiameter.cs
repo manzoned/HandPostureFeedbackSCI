@@ -33,6 +33,8 @@ public class LargeDiameter : MonoBehaviour
     public int Redraw;
     public RegLargeDiameterHolder RegLargeDiameterHolder;
     public FeedbackTest FeedbackTest;
+    public ChooseTargetPrompt ChooseTargetPrompt;
+    public SetPosturePrompt SetPosturePrompt;
 
     public void Appear()
     {
@@ -51,6 +53,8 @@ public class LargeDiameter : MonoBehaviour
                 RegLargeDiameter.GraspState = 1;
                 BlockingPlaneLargeDiameter.BlockGuidance();
                 FeedbackTest.GuidanceInstructions();
+                ChooseTargetPrompt.ChooseTargetOff();
+                SetPosturePrompt.SetPosturePromptOn();
             }
         }
 
