@@ -43,7 +43,7 @@ public class PostureController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-
+        Instructions.guidanceFreq = 3; // default is high guidance
     }
 
     // Update is called once per frame
@@ -199,12 +199,12 @@ public class PostureController : MonoBehaviour
             calibrationOutput.color = Color.red;
         }
 
-        if (HandTracking.redoCal == 0 && HandTracking.initialCal == 0)
+/*        if (HandTracking.redoCal == 0 && HandTracking.initialCal == 0)
         {
             calibrationOutput.text = "Please Begin Calibration (say: calibrate)";
-        }
+        }*/
 
-        if (Instructions.guidanceFreq == 0)
+/*        if (Instructions.guidanceFreq == 0)
         {
             guidanceFreqOutput.text = "Please select a guidance frequency (say: low guidance, medium guidance, or high guidance)";
             guidanceFreqOutput.color = Color.red;
@@ -224,7 +224,7 @@ public class PostureController : MonoBehaviour
         if (HandTracking.HandUsed > 0)
         {
             handednessOutput.text = "";
-        }
+        }*/
         
         // code to define different guidance levels specific to each grasp type
 

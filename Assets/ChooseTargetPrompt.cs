@@ -28,8 +28,8 @@ public class ChooseTargetPrompt : MonoBehaviour
                 {
                     promptState = 1;
                     gameObject.SetActive(true);
-                    promptText = "Choose a target posture" + "\n" + "(say: 'Marble' or 'Block' or 'Credit Card')";
-                    targetPromptOutput.text = promptText;
+                    //promptText = "Choose a target posture" + "\n" + "(say: 'Marble' or 'Block' or 'Credit Card')";
+                    //targetPromptOutput.text = promptText;
                 }
 
             }

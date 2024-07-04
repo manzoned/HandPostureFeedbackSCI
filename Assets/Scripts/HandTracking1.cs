@@ -21,6 +21,7 @@ public class HandTracking1 : MonoBehaviour
     public RegLateral RegLateral;
     public RegLargeDiameter RegLargeDiameter;
     public ChooseTargetPrompt ChooseTargetPrompt;
+    public CalibrationPrompt CalibrationPrompt;
 
     public GameObject sphereMarker;
     public GameObject squareMarker;
@@ -125,6 +126,7 @@ public class HandTracking1 : MonoBehaviour
         {
             initialCal = 1;
             redoCal = 0;
+            CalibrationPrompt.CalibrationPromptOff();
             ChooseTargetPrompt.ChooseTargetOn();
 
         }
@@ -193,6 +195,7 @@ public class HandTracking1 : MonoBehaviour
     {
         if (HandUsed > 0)
         {
+            
             if(tempHandUsed != HandUsed)
             {
                 //HandSwitchCounter = HandSwitchCounter + 1;

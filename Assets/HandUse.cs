@@ -11,6 +11,7 @@ public class HandUse : MonoBehaviour
     public InstructionsPart4 InstructionsPart4;
     public InstructionsPart5 InstructionsPart5;
     public HandTracking1 HandTracking;
+    public HandUsePrompt HandUsePrompt;
 
     public void InstructionsOn()
     {
@@ -20,21 +21,27 @@ public class HandUse : MonoBehaviour
         InstructionsPart4.gameObject.SetActive(false);
         InstructionsPart5.gameObject.SetActive(false);
         gameObject.SetActive(true);
-
+        State = 1;
     }
 
     public void InstructionsOff()
     {
         gameObject.SetActive(false);
         State = 0;
+        HandUsePrompt.HandUsePromptOn();
     }
 
     public void RightHand()
     {
         HandTracking.HandUsed = 1;
+        HandUsePrompt.HandUsePromptOff();
     }
 
-    public void LeftHand() { HandTracking.HandUsed = 2; }
+    public void LeftHand() 
+    { 
+        HandTracking.HandUsed = 2;
+        HandUsePrompt.HandUsePromptOff();
+    }
     // Start is called before the first frame update
     void Start()
     {

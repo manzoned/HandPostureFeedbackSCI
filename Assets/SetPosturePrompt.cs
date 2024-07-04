@@ -19,8 +19,8 @@ public class SetPosturePrompt : MonoBehaviour
         {
             promptState = 1;
             gameObject.SetActive(true);
-            promptText = "Set your posture" + "\n" + "(say: 'Ready' or 'Complete')";
-            SetPosturePromptOutput.text = promptText;
+            //promptText = "Set your posture" + "\n" + "(say: 'Ready' or 'Complete')";
+            //SetPosturePromptOutput.text = promptText;
             if (HandTracking.HandUsed == 1)
             {
                 SolverHandler.AdditionalOffset = new Vector3(0.05f, 0.08f, 0.4f);

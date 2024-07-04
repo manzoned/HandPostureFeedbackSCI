@@ -21,8 +21,8 @@ public class ScorePrompt : MonoBehaviour
         {
             promptState = 1;
             gameObject.SetActive(true);
-            promptText = "Ask for your score (say: 'Score' or 'Performance')";
-            scorePromptOutput.text = promptText;
+            //promptText = "Ask for your score (say: 'Score' or 'Performance')";
+            //scorePromptOutput.text = promptText;
 
             if (HandTracking.HandUsed == 1)
             {
