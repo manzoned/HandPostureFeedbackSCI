@@ -32,6 +32,7 @@ public class Lateral : MonoBehaviour
     public FeedbackTest FeedbackTest;
     public ChooseTargetPrompt ChooseTargetPrompt;
     public SetPosturePrompt SetPosturePrompt;
+    public TargetPosturePanel TargetPosturePanel;
 
     public void Appear()
     {
@@ -52,7 +53,9 @@ public class Lateral : MonoBehaviour
                 FeedbackTest.GuidanceInstructions();
                 ChooseTargetPrompt.ChooseTargetOff();
                 SetPosturePrompt.SetPosturePromptOn();
+                TargetPosturePanel.ScreenOn();
             }
+
         }
 
 

@@ -24,6 +24,7 @@ public class PalmPos : MonoBehaviour
     public NewPositions NewPositions;
     public ScorePrompt ScorePrompt;
     public SetPosturePrompt SetPosturePrompt;
+    public TargetPosturePanel TargetPosturePanel;
     public Vector3 tempPosition;
     public Quaternion tempRotation;
     public Vector3 RegPos;
@@ -92,6 +93,7 @@ public class PalmPos : MonoBehaviour
         //new 
         //StartAlign = 0;
         //Debug.Log(StartAlign);  
+        TargetPosturePanel.ScreenOff();
     }
 
     public void Set()
@@ -108,9 +110,9 @@ public class PalmPos : MonoBehaviour
         lineActive = 1;
         lineCodeTimer = 0;
         NewPositionSet = 1;
-        SetPosturePrompt.SetPosturePromptOff();
-        ScorePrompt.ScorePromptOn();
-        
+        //SetPosturePrompt.SetPosturePromptOff();
+        //ScorePrompt.ScorePromptOn();
+        TargetPosturePanel.ScorePromptOn();
 
     }
 

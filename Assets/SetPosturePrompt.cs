@@ -15,7 +15,7 @@ public class SetPosturePrompt : MonoBehaviour
     public HandTracking1 HandTracking;
     public void SetPosturePromptOn()
     {
-        if(ChooseTargetPrompt.promptState == 0 && ScorePrompt.promptState == 0)
+/*        if(ChooseTargetPrompt.promptState == 0 && ScorePrompt.promptState == 0)
         {
             promptState = 1;
             gameObject.SetActive(true);
@@ -31,7 +31,7 @@ public class SetPosturePrompt : MonoBehaviour
                 SolverHandler.AdditionalOffset = new Vector3(-0.05f, 0.08f, 0.4f);
 
             }
-        }
+        }*/
 
     }
 

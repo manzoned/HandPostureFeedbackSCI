@@ -35,6 +35,7 @@ public class LargeDiameter : MonoBehaviour
     public FeedbackTest FeedbackTest;
     public ChooseTargetPrompt ChooseTargetPrompt;
     public SetPosturePrompt SetPosturePrompt;
+    public TargetPosturePanel TargetPosturePanel;
 
     public void Appear()
     {
@@ -55,6 +56,7 @@ public class LargeDiameter : MonoBehaviour
                 FeedbackTest.GuidanceInstructions();
                 ChooseTargetPrompt.ChooseTargetOff();
                 SetPosturePrompt.SetPosturePromptOn();
+                TargetPosturePanel.ScreenOn();
             }
         }
 

@@ -23,7 +23,7 @@ public class TipPinchRig : MonoBehaviour
         {
             if (TipPinch.GraspState == 1)
             {
-                gameObject.SetActive(true);
+                gameObject.SetActive(true); 
                 //tempPos = gameObject.transform.localPosition;
                 //tempPos = new Vector3(0.26f, -0.05f, 0.85f);
                 //tempRot.eulerAngles = new Vector3(-191.2f, -344.9f, 48.9f);
@@ -63,7 +63,7 @@ public class TipPinchRig : MonoBehaviour
     }
     public void Disappear()
     {
-        gameObject.transform.parent = MainCamera.transform;
+        gameObject.transform.parent = MainCamera.transform; 
         gameObject.SetActive(false);
         GraspState = 0;
 

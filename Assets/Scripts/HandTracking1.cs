@@ -22,6 +22,7 @@ public class HandTracking1 : MonoBehaviour
     public RegLargeDiameter RegLargeDiameter;
     public ChooseTargetPrompt ChooseTargetPrompt;
     public CalibrationPrompt CalibrationPrompt;
+    public RepetitionPrompt RepetitionPrompt;
 
     public GameObject sphereMarker;
     public GameObject squareMarker;
@@ -128,6 +129,7 @@ public class HandTracking1 : MonoBehaviour
             redoCal = 0;
             CalibrationPrompt.CalibrationPromptOff();
             ChooseTargetPrompt.ChooseTargetOn();
+            RepetitionPrompt.RepetitionPromptOn();
 
         }
 

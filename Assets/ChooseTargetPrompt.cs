@@ -17,6 +17,7 @@ public class ChooseTargetPrompt : MonoBehaviour
     public string promptText;
     public ScorePrompt ScorePrompt;
     public SetPosturePrompt SetPosturePrompt;
+    public RepetitionPrompt RepetitionPrompt;
 
     public void ChooseTargetOn()
     {
@@ -28,6 +29,7 @@ public class ChooseTargetPrompt : MonoBehaviour
                 {
                     promptState = 1;
                     gameObject.SetActive(true);
+                    RepetitionPrompt.RepetitionPromptOn();
                     //promptText = "Choose a target posture" + "\n" + "(say: 'Marble' or 'Block' or 'Credit Card')";
                     //targetPromptOutput.text = promptText;
                 }

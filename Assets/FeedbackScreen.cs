@@ -28,6 +28,7 @@ public class FeedbackScreen : MonoBehaviour
     public LateralRig LateralRig;
     public LargeDiameterRig LargeDiameterRig;
     public PalmPos PalmPos;
+    public RepetitionPrompt RepetitionPrompt;
     public Vector3 localPosActualRig;
     public Vector3 localPosTargetRig;
     public Vector3 localPosActualSkeleton;
@@ -59,6 +60,7 @@ public class FeedbackScreen : MonoBehaviour
             //AttachtoScreen();
             FeedbackTest.gameObject.SetActive(false);
             FeedbackScreenState = 1;
+            RepetitionPrompt.RepetitionPromptOff();
         }
 
     }
