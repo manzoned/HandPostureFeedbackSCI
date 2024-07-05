@@ -19,7 +19,7 @@ public class FeedbackTest : MonoBehaviour
     {
         if(TipPinch.GraspState == 1 || Lateral.GraspState == 1 || LargeDiameter.GraspState == 1)
         {
-            gameObject.SetActive(true);
+            //gameObject.SetActive(true);
         }
         if(TherapistGrasp.GraspState == 1)
         {

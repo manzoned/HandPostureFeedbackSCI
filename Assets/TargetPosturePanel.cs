@@ -22,6 +22,8 @@ public class TargetPosturePanel : MonoBehaviour
     public TextMeshPro RepPromptOutput;
     public TextMeshPro InstructionsPromptOutput;
     public TrialNumberController TrialNumberController;
+    public InstructionsTextBox InstructionsTextBox;
+    public RepetitionTextBox RepetitionTextBox;
     public int ScreenIsOn;
     public int ScreenTime;
     public Vector3 skeletonPos;
@@ -54,10 +56,13 @@ public class TargetPosturePanel : MonoBehaviour
         {
             // put the screen on the opposite side of the hand 
             SolverHandler.AdditionalOffset = new Vector3(-0.2f, -0.04f, 0f);
+            InstructionsTextBox.transform.localPosition = new Vector3(-0.126f, -0.048f, 0.125f);
         }
         if(HandTracking.HandUsed == 2)
         {
             SolverHandler.AdditionalOffset = new Vector3(0.2f, -0.04f, 0f);
+            InstructionsTextBox.transform.localPosition = new Vector3(-0.132f, -0.048f, 0.125f);
+
         }
 
     }
@@ -177,7 +182,7 @@ public class TargetPosturePanel : MonoBehaviour
              $"Total Repetitions = {TrialNumberController.trialCounter}";
         }
 
-        InstructionsText = InstructionsText + "\n" + "When ready, set your posture." + "\n" + "(say: 'Ready' or 'Complete')";
+        InstructionsText = InstructionsText + "\n" + "\n" + "When ready, set your posture." + "\n" + "(say: 'Ready' or 'Complete')";
         InstructionsPromptOutput.text = InstructionsText;
         RepPromptOutput.text = RepPromptText;
     }
@@ -196,18 +201,6 @@ public class TargetPosturePanel : MonoBehaviour
         {
             TipPinch.transform.parent = MainCamera.transform;
             TipPinchRig.transform.parent = MainCamera.transform;
-/*            if(HandTracking.HandUsed == 1)
-            {
-                TipPinch.transform.localScale = new Vector3(TipPinch.calibrateRatioVector.x, TipPinch.calibrateRatioVector.y, TipPinch.calibrateRatioVector.z);
-                TipPinchRig.transform.localScale = new Vector3(TipPinch.calibrateRatioVector.x, TipPinch.calibrateRatioVector.y, TipPinch.calibrateRatioVector.z);
-                TipPinchRig.transform.localPosition = TipPinchRig.tempPos;
-            }
-            if (HandTracking.HandUsed == 2)
-            {
-                TipPinch.transform.localScale = new Vector3(TipPinch.calibrateRatioVector.x * -1, TipPinch.calibrateRatioVector.y, TipPinch.calibrateRatioVector.z);
-                TipPinchRig.transform.localScale = new Vector3(TipPinch.calibrateRatioVector.x * -1, TipPinch.calibrateRatioVector.y, TipPinch.calibrateRatioVector.z);
-                TipPinchRig.transform.localPosition = TipPinchRig.localPos;
-            }*/
 
         }
         if(TargetName == "Lateral")
@@ -223,9 +216,7 @@ public class TargetPosturePanel : MonoBehaviour
         gameObject.SetActive(false);
         ScreenIsOn = 0;
         ScreenTime = 0;
-        /*handholderpos = new Vector3(0f, 0f, 0f);
-        handholderrot.eulerAngles = new Vector3(0f, 0f, 0f);
-        HandHolderTarget.transform.SetLocalPositionAndRotation(handholderpos, handholderrot);*/
+
     }
     // Start is called before the first frame update
     void Start()
