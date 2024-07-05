@@ -55,13 +55,13 @@ public class TargetPosturePanel : MonoBehaviour
         if(HandTracking.HandUsed == 1)
         {
             // put the screen on the opposite side of the hand 
-            SolverHandler.AdditionalOffset = new Vector3(-0.2f, -0.04f, 0f);
-            InstructionsTextBox.transform.localPosition = new Vector3(-0.126f, -0.048f, 0.125f);
+            SolverHandler.AdditionalOffset = new Vector3(-0.18f, -0.088f, 0f);
+            InstructionsTextBox.transform.localPosition = new Vector3(-0.126f, -0.048f, 0.19f);
         }
         if(HandTracking.HandUsed == 2)
         {
-            SolverHandler.AdditionalOffset = new Vector3(0.2f, -0.04f, 0f);
-            InstructionsTextBox.transform.localPosition = new Vector3(-0.132f, -0.048f, 0.125f);
+            SolverHandler.AdditionalOffset = new Vector3(0.18f, -0.088f, 0f);
+            InstructionsTextBox.transform.localPosition = new Vector3(-0.132f, -0.048f, 0.19f);
 
         }
 
@@ -85,16 +85,16 @@ public class TargetPosturePanel : MonoBehaviour
                 localScaleRig = new Vector3(TipPinch.calibrateRatioVector.x - 0.36f, TipPinch.calibrateRatioVector.y - 0.36f, TipPinch.calibrateRatioVector.z - 0.36f);
                 skeletonPos = new Vector3(0.08f, 0.03f, -0.2f);
                 skeletonRot.eulerAngles = new Vector3(-7.22f, -21.57f, 4.46f);
-                targetRigPos = new Vector3(0.06f, -0.01f, 0.1f);
+                targetRigPos = new Vector3(0.06f, 0f, 0.12f);
                 targetRigRot.eulerAngles = new Vector3(-191.2f, 0f, 48.9f);
             }
             if (HandTracking.HandUsed == 2)
             {
                 localScaleSkeleton = new Vector3(TipPinch.calibrateRatioVector.x * -1f + 0.28f, TipPinch.calibrateRatioVector.y - 0.28f, TipPinch.calibrateRatioVector.z - 0.28f);
                 localScaleRig = new Vector3(TipPinch.calibrateRatioVector.x * -1f + 0.36f, TipPinch.calibrateRatioVector.y - 0.36f, TipPinch.calibrateRatioVector.z - 0.36f);
-                skeletonPos = new Vector3(0.013f, 0.034f, -0.2f);
+                skeletonPos = new Vector3(0f, 0.04f, -0.2f);
                 skeletonRot.eulerAngles = new Vector3(-7.22f, 8f, 4.46f);
-                targetRigPos = new Vector3(-0.04f, -0.01f, 0.1f);
+                targetRigPos = new Vector3(-0.06f, 0f, 0.12f);
                 targetRigRot.eulerAngles = new Vector3(-191.2f, 0f, -48.9f);
             }
 
@@ -119,9 +119,9 @@ public class TargetPosturePanel : MonoBehaviour
             {
                 localScaleSkeleton = new Vector3(Lateral.calibrateRatioVector.x - 0.28f, Lateral.calibrateRatioVector.y - 0.28f, Lateral.calibrateRatioVector.z - 0.28f);
                 localScaleRig = new Vector3(Lateral.calibrateRatioVector.x - 0.36f, Lateral.calibrateRatioVector.y - 0.36f, Lateral.calibrateRatioVector.z - 0.36f);
-                skeletonPos = new Vector3(-0.02f, 0.015f, -0.2f);
+                skeletonPos = new Vector3(-0.02f, 0.018f, -0.2f);
                 skeletonRot.eulerAngles = new Vector3(-7.22f, -21.57f, 4.46f);
-                targetRigPos = new Vector3(0.04f, 0f, 0.1f);
+                targetRigPos = new Vector3(0.04f, 0.01f, 0.12f);
                 targetRigRot.eulerAngles = new Vector3(-85.2f, -1000.8f, -61.9f);
             }
             if (HandTracking.HandUsed == 2)
@@ -130,7 +130,7 @@ public class TargetPosturePanel : MonoBehaviour
                 localScaleRig = new Vector3(Lateral.calibrateRatioVector.x * -1f + 0.36f, Lateral.calibrateRatioVector.y - 0.36f, Lateral.calibrateRatioVector.z - 0.36f);
                 skeletonPos = new Vector3(0.09f, 0.034f, -0.2f);
                 skeletonRot.eulerAngles = new Vector3(-7.22f, 8f, 4.46f);
-                targetRigPos = new Vector3(-0.045f, 0f, 0.1f);
+                targetRigPos = new Vector3(-0.045f, 0.01f, 0.12f);
                 targetRigRot.eulerAngles = new Vector3(-92.9f, -595.8f, 218.3f);
             }
 
@@ -157,7 +157,7 @@ public class TargetPosturePanel : MonoBehaviour
                 localScaleRig = new Vector3(LargeDiameter.calibrateRatioVector.x - 0.36f, LargeDiameter.calibrateRatioVector.y - 0.36f, LargeDiameter.calibrateRatioVector.z - 0.36f);
                 skeletonPos = new Vector3(0.12f, 0.034f, -0.22f);
                 skeletonRot.eulerAngles = new Vector3(-5.58f, -13.11f, -6.82f);
-                targetRigPos = new Vector3(0.05f, 0f, 0.1f);
+                targetRigPos = new Vector3(0.05f, 0.01f, 0.12f);
                 targetRigRot.eulerAngles = new Vector3(-122.5f, -375f, 41.07f);
             }
             if (HandTracking.HandUsed == 2)
@@ -166,7 +166,7 @@ public class TargetPosturePanel : MonoBehaviour
                 localScaleRig = new Vector3(LargeDiameter.calibrateRatioVector.x * -1f + 0.36f, LargeDiameter.calibrateRatioVector.y - 0.36f, LargeDiameter.calibrateRatioVector.z - 0.36f);
                 skeletonPos = new Vector3(-0.09f, 0.034f, -0.2f);
                 skeletonRot.eulerAngles = new Vector3(-7.22f, 8f, 4.46f);
-                targetRigPos = new Vector3(-0.05f, 0f, 0.1f);
+                targetRigPos = new Vector3(-0.05f, 0.01f, 0.12f);
                 targetRigRot.eulerAngles = new Vector3(-132.6f, -349.7f, -33.7f);
             }
 

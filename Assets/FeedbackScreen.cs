@@ -165,8 +165,8 @@ public class FeedbackScreen : MonoBehaviour
 
             if (TipPinch.GraspState == 1)
             {
-                localPosActualRig = new Vector3(-0.05f, -0.08f, 0.11f);
-                localPosTargetRig = new Vector3(0.05f, -0.08f, 0.11f);
+                localPosActualRig = new Vector3(-0.065f, -0.08f, 0.11f);
+                localPosTargetRig = new Vector3(0.045f, -0.08f, 0.11f);
                 localRotActualRig.eulerAngles = new Vector3(11.2f, 180f, 47.5f);
                 localRotTargetRig.eulerAngles = new Vector3(-191.2f, -360f, 47.5f);
                 TipPinchRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
@@ -174,15 +174,15 @@ public class FeedbackScreen : MonoBehaviour
                 localScaleTargetSkeleton = new Vector3(TipPinch.calibrateRatio * localScaleActualSkeleton.x, TipPinch.calibrateRatio * localScaleActualSkeleton.y, TipPinch.calibrateRatio * localScaleActualSkeleton.z);
                 RegTipPinch.transform.localScale = localScaleTargetSkeleton;
                 RegTipPinch.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
-                skeletonHolderPos = new Vector3(-0.1f, 0.01f, -0.3f);
+                skeletonHolderPos = new Vector3(-0.11f, 0.01f, -0.3f);
                 skeletonHolderRot.eulerAngles = new Vector3(0f, 0f, 0f);
 
             }
 
             if (Lateral.GraspState == 1)
             {
-                localPosActualRig = new Vector3(-0.05f, -0.06f, 0.11f);
-                localPosTargetRig = new Vector3(0.05f, -0.06f, 0.11f);
+                localPosActualRig = new Vector3(-0.065f, -0.06f, 0.11f);
+                localPosTargetRig = new Vector3(0.035f, -0.06f, 0.11f);
                 localRotActualRig.eulerAngles = new Vector3(-93f, 100f, 80);
                 localRotTargetRig.eulerAngles = new Vector3(-93f, -430f, 80f);
                 LateralRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
@@ -190,15 +190,15 @@ public class FeedbackScreen : MonoBehaviour
                 localScaleTargetSkeleton = new Vector3(Lateral.calibrateRatio * localScaleActualSkeleton.x, Lateral.calibrateRatio * localScaleActualSkeleton.y, Lateral.calibrateRatio * localScaleActualSkeleton.z);
                 RegLateral.transform.localScale = localScaleTargetSkeleton;
                 RegLateral.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
-                skeletonHolderPos = new Vector3(-0.2f, 0.01f, -0.3f);
+                skeletonHolderPos = new Vector3(-0.21f, 0.01f, -0.3f);
                 skeletonHolderRot.eulerAngles = new Vector3(0f, 0f, 0f);
 
             }
 
             if (LargeDiameter.GraspState == 1)
             {
-                localPosActualRig = new Vector3(-0.06f, -0.06f, 0.11f);
-                localPosTargetRig = new Vector3(0.06f, -0.06f, 0.11f);
+                localPosActualRig = new Vector3(-0.065f, -0.06f, 0.11f);
+                localPosTargetRig = new Vector3(0.055f, -0.06f, 0.11f);
                 localRotActualRig.eulerAngles = new Vector3(-60f, -180f, 22f);
                 localRotTargetRig.eulerAngles = new Vector3(-132f, -360f, 22f);
                 LargeDiameterRig.transform.SetLocalPositionAndRotation(localPosTargetRig, localRotTargetRig);
@@ -206,7 +206,7 @@ public class FeedbackScreen : MonoBehaviour
                 localScaleTargetSkeleton = new Vector3(LargeDiameter.calibrateRatio * localScaleActualSkeleton.x, LargeDiameter.calibrateRatio * localScaleActualSkeleton.y, LargeDiameter.calibrateRatio * localScaleActualSkeleton.z);
                 RegLargeDiameter.transform.localScale = localScaleTargetSkeleton;
                 RegLargeDiameter.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
-                skeletonHolderPos = new Vector3(0.01f, 0.01f, -0.3f);
+                skeletonHolderPos = new Vector3(0.005f, 0.01f, -0.3f);
                 skeletonHolderRot.eulerAngles = new Vector3(0f, 0f, 0f);
 
             }
@@ -237,7 +237,7 @@ public class FeedbackScreen : MonoBehaviour
 
             if (TipPinch.GraspState == 1)
             {
-                localPosActualRig = new Vector3(-0.13f, -0.08f, 0.11f);
+                localPosActualRig = new Vector3(-0.14f, -0.08f, 0.11f);
                 localPosTargetRig = new Vector3(-0.04f, -0.08f, 0.11f);
                 localRotActualRig.eulerAngles = new Vector3(11.2f, -180f, -48.9f);
                 localRotTargetRig.eulerAngles = new Vector3(-191.2f, -360f, -48.9f);
@@ -246,13 +246,13 @@ public class FeedbackScreen : MonoBehaviour
                 localScaleTargetSkeleton = new Vector3(TipPinch.calibrateRatio * localScaleActualSkeleton.x * -1, TipPinch.calibrateRatio * localScaleActualSkeleton.y, TipPinch.calibrateRatio * localScaleActualSkeleton.z);
                 RegTipPinch.transform.localScale = localScaleTargetSkeleton;
                 RegTipPinch.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
-                skeletonHolderPos = new Vector3(0.05f, 0.03f, -0.3f);
+                skeletonHolderPos = new Vector3(0.04f, 0.03f, -0.3f);
                 skeletonHolderRot.eulerAngles = new Vector3(0f, 0f, 0f);
 
             }
             if (Lateral.GraspState == 1)
             {
-                localPosActualRig = new Vector3(-0.135f, -0.06f, 0.11f);
+                localPosActualRig = new Vector3(-0.14f, -0.06f, 0.11f);
                 localPosTargetRig = new Vector3(-0.02f, -0.06f, 0.11f);
                 localRotActualRig.eulerAngles = new Vector3(-93f, -460f, -100);
                 localRotTargetRig.eulerAngles = new Vector3(-93f, -445f, 80f);
@@ -267,7 +267,7 @@ public class FeedbackScreen : MonoBehaviour
             }
             if (LargeDiameter.GraspState == 1)
             {
-                localPosActualRig = new Vector3(-0.135f, -0.08f, 0.11f);
+                localPosActualRig = new Vector3(-0.14f, -0.08f, 0.11f);
                 localPosTargetRig = new Vector3(-0.03f, -0.08f, 0.11f);
                 localRotActualRig.eulerAngles = new Vector3(-60f, -510f, -50);
                 localRotTargetRig.eulerAngles = new Vector3(-60f, -500f, 125f);
@@ -276,7 +276,7 @@ public class FeedbackScreen : MonoBehaviour
                 localScaleTargetSkeleton = new Vector3(LargeDiameter.calibrateRatio * localScaleActualSkeleton.x * -1, LargeDiameter.calibrateRatio * localScaleActualSkeleton.y, LargeDiameter.calibrateRatio * localScaleActualSkeleton.z);
                 RegLargeDiameter.transform.localScale = localScaleTargetSkeleton;
                 RegLargeDiameter.transform.SetLocalPositionAndRotation(localPosTargetSkeleton, localRotTargetSkeleton);
-                skeletonHolderPos = new Vector3(-0.07f, 0.01f, -0.3f);
+                skeletonHolderPos = new Vector3(-0.08f, 0.01f, -0.3f);
                 skeletonHolderRot.eulerAngles = new Vector3(0f, 0f, 0f);
 
             }

@@ -263,14 +263,14 @@ MonoBehaviour:
       axisConstraint: 0
   - localizationKey: 
     keyword: Zoom In
-    keyCode: 122
+    keyCode: 270
     action:
       id: 0
       description: None
       axisConstraint: 0
   - localizationKey: 
     keyword: Zoom Out
-    keyCode: 111
+    keyCode: 269
     action:
       id: 0
       description: None
