@@ -195,7 +195,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
     public TipPinch TipPinch;
     public LargeDiameter LargeDiameter;
     public TherapistJoints TherapistJoints;
-    public ForearmPos forearmPos;
+    //public ForearmPos forearmPos;
 
     // public target angles... need to be public to draw mesh hand
     public float targetThumbTriangleAngle;
@@ -216,6 +216,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
     public float TargetPinkyDistalAngle;
 
     public float ActualThumbTriangleAngle;
+    public float ThumbIndexDistance;
     public float MetaThumbAngle;
     public float ThumbKnuckleAngle;
     public float ThumbDistalAngle;
@@ -266,20 +267,20 @@ public class ErrorScoreScript_v2 : MonoBehaviour
 
     // private joint angle differences
 
-    private float ThumbKnuckleAngleDiff;
-    private float ThumbDistalAngleDiff;
-    private float IndexKnuckleAngleDiff;
-    private float IndexDistalAngleDiff;
-    private float IndexMiddleAngleDiff;
-    private float MiddleKnuckleAngleDiff;
-    private float MiddleDistalAngleDiff;
-    private float MiddleMiddleAngleDiff;
-    private float RingKnuckleAngleDiff;
-    private float RingDistalAngleDiff;
-    private float RingMiddleAngleDiff;
-    private float PinkyKnuckleAngleDiff;
-    private float PinkyDistalAngleDiff;
-    private float PinkyMiddleAngleDiff;
+    public float ThumbKnuckleAngleDiff;
+    public float ThumbDistalAngleDiff;
+    public float IndexKnuckleAngleDiff;
+    public float IndexDistalAngleDiff;
+    public float IndexMiddleAngleDiff;
+    public float MiddleKnuckleAngleDiff;
+    public float MiddleDistalAngleDiff;
+    public float MiddleMiddleAngleDiff;
+    public float RingKnuckleAngleDiff;
+    public float RingDistalAngleDiff;
+    public float RingMiddleAngleDiff;
+    public float PinkyKnuckleAngleDiff;
+    public float PinkyDistalAngleDiff;
+    public float PinkyMiddleAngleDiff;
     //private float WristAngleDiff; // need to figure out this calculation first
 
     // calculated variables
@@ -360,17 +361,17 @@ public class ErrorScoreScript_v2 : MonoBehaviour
     public void Set()
     {
         positionset = 1;
-        setWristAngle = forearmPos.wristAngleAdjusted;
-        setWristAngle = Mathf.Round(setWristAngle);
+        /*        setWristAngle = forearmPos.wristAngleAdjusted;
+                setWristAngle = Mathf.Round(setWristAngle);
 
-        if (setWristAngle > tenodesisThreshold)
-        {
-            TenodesisDetected = 1;
-        }
-        else if (setWristAngle < tenodesisThreshold)
-        {
-            TenodesisDetected = 0;
-        }
+                if (setWristAngle > tenodesisThreshold)
+                {
+                    TenodesisDetected = 1;
+                }
+                else if (setWristAngle < tenodesisThreshold)
+                {
+                    TenodesisDetected = 0;
+                }*/
     }
 
     // function to label target positions for calculations
@@ -605,46 +606,46 @@ public class ErrorScoreScript_v2 : MonoBehaviour
         //////////////////////////////////////////////////////////////////////////////////////////////////////////////
         // calculate angles of target and actual postures, calculate differences, try showing them in registered space...
 
-        float TargetThumbKnuckleAngle = functions.CalculateAngle(TargetMetaThumbPos.x, TargetMetaThumbPos.y, TargetMetaThumbPos.z,
+        TargetThumbKnuckleAngle = functions.CalculateAngle(TargetMetaThumbPos.x, TargetMetaThumbPos.y, TargetMetaThumbPos.z,
                                                                  TargetThumbProximalPos.x, TargetThumbProximalPos.y, TargetThumbProximalPos.z,
                                                                  TargetThumbDistalPos.x, TargetThumbDistalPos.y, TargetThumbDistalPos.z);
-        float TargetThumbDistalAngle = functions.CalculateAngle(TargetThumbProximalPos.x, TargetThumbProximalPos.y, TargetThumbProximalPos.z,
+        TargetThumbDistalAngle = functions.CalculateAngle(TargetThumbProximalPos.x, TargetThumbProximalPos.y, TargetThumbProximalPos.z,
                                                                 TargetThumbDistalPos.x, TargetThumbDistalPos.y, TargetThumbDistalPos.z,
                                                                 TargetThumbTipPos.x, TargetThumbTipPos.y, TargetThumbTipPos.z);
-        float TargetIndexKnuckleAngle = functions.CalculateAngle(TargetMetaIndexPos.x, TargetMetaIndexPos.y, TargetMetaIndexPos.z,
+        TargetIndexKnuckleAngle = functions.CalculateAngle(TargetMetaIndexPos.x, TargetMetaIndexPos.y, TargetMetaIndexPos.z,
                                                                  TargetIndexKnucklePos.x, TargetIndexKnucklePos.y, TargetIndexKnucklePos.z,
                                                                  TargetIndexMiddlePos.x, TargetIndexMiddlePos.y, TargetIndexMiddlePos.z);
-        float TargetIndexMiddleAngle = functions.CalculateAngle(TargetIndexKnucklePos.x, TargetIndexKnucklePos.y, TargetIndexKnucklePos.z,
+        TargetIndexMiddleAngle = functions.CalculateAngle(TargetIndexKnucklePos.x, TargetIndexKnucklePos.y, TargetIndexKnucklePos.z,
                                                                 TargetIndexMiddlePos.x, TargetIndexMiddlePos.y, TargetIndexMiddlePos.z,
                                                                 TargetIndexDistalPos.x, TargetIndexDistalPos.y, TargetIndexDistalPos.z);
-        float TargetIndexDistalAngle = functions.CalculateAngle(TargetIndexMiddlePos.x, TargetIndexMiddlePos.y, TargetIndexMiddlePos.z,
+        TargetIndexDistalAngle = functions.CalculateAngle(TargetIndexMiddlePos.x, TargetIndexMiddlePos.y, TargetIndexMiddlePos.z,
                                                                 TargetIndexDistalPos.x, TargetIndexDistalPos.y, TargetIndexDistalPos.z,
                                                                 TargetIndexTipPos.x, TargetIndexTipPos.y, TargetIndexTipPos.z);
-        float TargetMiddleKnuckleAngle = functions.CalculateAngle(TargetMetaMiddlePos.x, TargetMetaMiddlePos.y, TargetMetaMiddlePos.z,
+        TargetMiddleKnuckleAngle = functions.CalculateAngle(TargetMetaMiddlePos.x, TargetMetaMiddlePos.y, TargetMetaMiddlePos.z,
                                                                   TargetMiddleKnucklePos.x, TargetMiddleKnucklePos.y, TargetMiddleKnucklePos.z,
                                                                   TargetMiddleMiddlePos.x, TargetMiddleMiddlePos.y, TargetMiddleMiddlePos.z);
-        float TargetMiddleMiddleAngle = functions.CalculateAngle(TargetMiddleKnucklePos.x, TargetMiddleKnucklePos.y, TargetMiddleKnucklePos.z,
+        TargetMiddleMiddleAngle = functions.CalculateAngle(TargetMiddleKnucklePos.x, TargetMiddleKnucklePos.y, TargetMiddleKnucklePos.z,
                                                                  TargetMiddleMiddlePos.x, TargetMiddleMiddlePos.y, TargetMiddleMiddlePos.z,
                                                                  TargetMiddleDistalPos.x, TargetMiddleDistalPos.y, TargetMiddleDistalPos.z);
-        float TargetMiddleDistalAngle = functions.CalculateAngle(TargetMiddleMiddlePos.x, TargetMiddleMiddlePos.y, TargetMiddleMiddlePos.z,
+        TargetMiddleDistalAngle = functions.CalculateAngle(TargetMiddleMiddlePos.x, TargetMiddleMiddlePos.y, TargetMiddleMiddlePos.z,
                                                                  TargetMiddleDistalPos.x, TargetMiddleDistalPos.y, TargetMiddleDistalPos.z,
                                                                  TargetMiddleTipPos.x, TargetMiddleTipPos.y, TargetMiddleTipPos.z);
-        float TargetRingKnuckleAngle = functions.CalculateAngle(TargetMetaRingPos.x, TargetMetaRingPos.y, TargetMetaRingPos.z,
+        TargetRingKnuckleAngle = functions.CalculateAngle(TargetMetaRingPos.x, TargetMetaRingPos.y, TargetMetaRingPos.z,
                                                                 TargetRingKnucklePos.x, TargetRingKnucklePos.y, TargetRingKnucklePos.z,
                                                                 TargetRingMiddlePos.x, TargetRingMiddlePos.y, TargetRingMiddlePos.z);
-        float TargetRingMiddleAngle = functions.CalculateAngle(TargetRingKnucklePos.x, TargetRingKnucklePos.y, TargetRingKnucklePos.z,
+        TargetRingMiddleAngle = functions.CalculateAngle(TargetRingKnucklePos.x, TargetRingKnucklePos.y, TargetRingKnucklePos.z,
                                                                TargetRingMiddlePos.x, TargetRingMiddlePos.y, TargetRingMiddlePos.z,
                                                                TargetRingDistalPos.x, TargetRingDistalPos.y, TargetRingDistalPos.z);
-        float TargetRingDistalAngle = functions.CalculateAngle(TargetRingMiddlePos.x, TargetRingMiddlePos.y, TargetRingMiddlePos.z,
+        TargetRingDistalAngle = functions.CalculateAngle(TargetRingMiddlePos.x, TargetRingMiddlePos.y, TargetRingMiddlePos.z,
                                                                TargetRingDistalPos.x, TargetRingDistalPos.y, TargetRingDistalPos.z,
                                                                TargetRingTipPos.x, TargetRingTipPos.y, TargetRingTipPos.z);
-        float TargetPinkyKnuckleAngle = functions.CalculateAngle(TargetMetaPinkyPos.x, TargetMetaPinkyPos.y, TargetMetaPinkyPos.z,
+        TargetPinkyKnuckleAngle = functions.CalculateAngle(TargetMetaPinkyPos.x, TargetMetaPinkyPos.y, TargetMetaPinkyPos.z,
                                                                  TargetPinkyKnucklePos.x, TargetPinkyKnucklePos.y, TargetPinkyKnucklePos.z,
                                                                  TargetPinkyMiddlePos.x, TargetPinkyMiddlePos.y, TargetPinkyMiddlePos.z);
-        float TargetPinkyMiddleAngle = functions.CalculateAngle(TargetPinkyKnucklePos.x, TargetPinkyKnucklePos.y, TargetPinkyKnucklePos.z,
+        TargetPinkyMiddleAngle = functions.CalculateAngle(TargetPinkyKnucklePos.x, TargetPinkyKnucklePos.y, TargetPinkyKnucklePos.z,
                                                                 TargetPinkyMiddlePos.x, TargetPinkyMiddlePos.y, TargetPinkyMiddlePos.z,
                                                                 TargetPinkyDistalPos.x, TargetPinkyDistalPos.y, TargetPinkyDistalPos.z);
-        float TargetPinkyDistalAngle = functions.CalculateAngle(TargetPinkyMiddlePos.x, TargetPinkyMiddlePos.y, TargetPinkyMiddlePos.z,
+        TargetPinkyDistalAngle = functions.CalculateAngle(TargetPinkyMiddlePos.x, TargetPinkyMiddlePos.y, TargetPinkyMiddlePos.z,
                                                                 TargetPinkyDistalPos.x, TargetPinkyDistalPos.y, TargetPinkyDistalPos.z,
                                                                 TargetPinkyTipPos.x, TargetPinkyTipPos.y, TargetPinkyTipPos.z);
 
@@ -654,6 +655,9 @@ public class ErrorScoreScript_v2 : MonoBehaviour
                                                                   TargetMiddleKnucklePos.x, TargetMiddleKnucklePos.y, TargetMiddleKnucklePos.z);*/
 
         // actual angles
+        ThumbIndexDistance = Mathf.Sqrt((Mathf.Pow(ThumbDistalPos.tempPosition.x - IndexKnucklePos.tempPosition.x, 2)) +
+                                        (Mathf.Pow(ThumbDistalPos.tempPosition.y - IndexKnucklePos.tempPosition.y, 2) +
+                                        (Mathf.Pow(ThumbDistalPos.tempPosition.z - IndexKnucklePos.tempPosition.z, 2))));
 
         MetaThumbAngle = functions.CalculateAngle(WristPos.tempPosition.x, WristPos.tempPosition.y, WristPos.tempPosition.z,
                                                   MetaThumbPos.tempPosition.x, MetaThumbPos.tempPosition.y, MetaThumbPos.tempPosition.z,
@@ -815,14 +819,14 @@ public class ErrorScoreScript_v2 : MonoBehaviour
 
         // normalized to reduce the weight of the finger tips/distal joints because they are less meaningful
 
-/*        float JointAngleWeight = 0.85f;
-        float TipAngleWeight = 0.15f;
+        /*        float JointAngleWeight = 0.85f;
+                float TipAngleWeight = 0.15f;
 
-        DiffSumThumb = (ThumbKnuckleAngleDiff * JointAngleWeight) + (ThumbDistalAngleDiff * TipAngleWeight);
-        DiffSumIndex = (IndexKnuckleAngleDiff * JointAngleWeight/2) + (IndexMiddleAngleDiff * JointAngleWeight/ 2) + (IndexDistalAngleDiff * TipAngleWeight);
-        DiffSumMiddle = (MiddleKnuckleAngleDiff * JointAngleWeight / 2) + (MiddleMiddleAngleDiff * JointAngleWeight / 2) + (MiddleDistalAngleDiff * TipAngleWeight);
-        DiffSumRing = (RingKnuckleAngleDiff * JointAngleWeight / 2) + (RingMiddleAngleDiff * JointAngleWeight / 2) + (RingDistalAngleDiff * TipAngleWeight);
-        DiffSumPinky = (PinkyKnuckleAngleDiff * JointAngleWeight / 2) + (PinkyMiddleAngleDiff * JointAngleWeight / 2) + (PinkyDistalAngleDiff * TipAngleWeight);*/
+                DiffSumThumb = (ThumbKnuckleAngleDiff * JointAngleWeight) + (ThumbDistalAngleDiff * TipAngleWeight);
+                DiffSumIndex = (IndexKnuckleAngleDiff * JointAngleWeight / 2) + (IndexMiddleAngleDiff * JointAngleWeight / 2) + (IndexDistalAngleDiff * TipAngleWeight);
+                DiffSumMiddle = (MiddleKnuckleAngleDiff * JointAngleWeight / 2) + (MiddleMiddleAngleDiff * JointAngleWeight / 2) + (MiddleDistalAngleDiff * TipAngleWeight);
+                DiffSumRing = (RingKnuckleAngleDiff * JointAngleWeight / 2) + (RingMiddleAngleDiff * JointAngleWeight / 2) + (RingDistalAngleDiff * TipAngleWeight);
+                DiffSumPinky = (PinkyKnuckleAngleDiff * JointAngleWeight / 2) + (PinkyMiddleAngleDiff * JointAngleWeight / 2) + (PinkyDistalAngleDiff * TipAngleWeight);*/
 
         if (TipPinch.GraspState == 1)
         {
@@ -881,10 +885,12 @@ public class ErrorScoreScript_v2 : MonoBehaviour
 
         NormalizedAverageError = NormalizedThumbError + NormalizedIndexError + NormalizedMiddleError + NormalizedRingError + NormalizedPinkyError;
 
+        NormalizedAverageError = NormalizedAverageError - 5f; // 5 degrees error is the new zero, 5 degree error tolerance
+
 
         DiffSum = 0; // reset value 
         JointCount = 0; // reset value
-        
+
 
         // create new overall score based on the MeanAngleDiff 
         // this should be out of 100 and displayed in a more intuitive and user friendly way
@@ -996,7 +1002,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
                         }*/
 
             // new overall score
-            upperbound_error = 40f; // maximum error on our percentage scale... based on some estimates when trying the system... tinker with this if need too
+            upperbound_error = 35f; // maximum error on our percentage scale... based on some estimates when trying the system... tinker with this if need too
 
             // upperbound error might need to change depending on target grasp (e.g., tippinch only incorporates two fingers into error)
 
@@ -1013,9 +1019,17 @@ public class ErrorScoreScript_v2 : MonoBehaviour
             OverallScore100 = 100 - ((NormalizedAverageError / upperbound_error) * 100);
             OverallScore100 = Mathf.Round(OverallScore100);
 
-            if (MeanAngleDiff > upperbound_error)
+            /*            if (MeanAngleDiff > upperbound_error)
+                        {
+                            OverallScore100 = 0;
+                        }*/
+            if (NormalizedAverageError > upperbound_error)
             {
                 OverallScore100 = 0;
+            }
+            if (NormalizedAverageError <= 0)
+            {
+                OverallScore100 = 99;
             }
 
             overallScoreText_output.text = "" + OverallScore100 + "";
@@ -1025,7 +1039,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
                 overallMatchText_output.text = "Bad Match!";
                 //overallMatchText_output.text = "" + MeanAngleDiff + "";
             }
-            if(OverallScore100 > 49 && OverallScore100 < 75)
+            if (OverallScore100 > 49 && OverallScore100 < 75)
             {
                 overallMatchText_output.text = "OK Match!";
                 //overallMatchText_output.text = "" + MeanAngleDiff + "";
@@ -1042,7 +1056,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
             if (OverallScore100 < upperbound_color / 2)
             {
                 float overall_score_temp = OverallScore100;
-                if(overall_score_temp < upperbound_color * 0.1) // below 10% on task
+                if (overall_score_temp < upperbound_color * 0.1) // below 10% on task
                 {
                     overall_score_temp = upperbound_color * 0.1f;
                 }
@@ -1096,13 +1110,13 @@ public class ErrorScoreScript_v2 : MonoBehaviour
     void Update()
     {
 
-        if(Input.GetKeyDown(KeyCode.Alpha0))
+        if (Input.GetKeyDown(KeyCode.Alpha0))
         {
             FeedbackTest.gameObject.SetActive(true);
             feedback_test.text = "Feedback Test";
         }
 
-        
+
 
 
 

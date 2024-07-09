@@ -5,6 +5,9 @@ using UnityEngine;
 public class ActualMeshController : MonoBehaviour
 {
     public ErrorScoreScript_v2 ErrorScoreScript;
+    public TipPinch TipPinch;
+    public Lateral Lateral;
+    public LargeDiameter LargeDiameter;
     public HandTracking1 HandTracking;
     public ActualThumb1 ActualThumb1;
     public ActualThumb2 ActualThumb2;
@@ -40,24 +43,32 @@ public class ActualMeshController : MonoBehaviour
 
     public void ActualMesh()
     {
-        if(initialThumbRigSetActual == 0)
+        if (initialThumbRigSetActual == 0)
         {
             initialRotationYActual = -360f + ActualThumb1.transform.localEulerAngles.y;
 
             // if left hand... then needs to be opposite ( + 20f);
         }
-        if(initialThumbRigSetActualLeft == 0)
+        if (initialThumbRigSetActualLeft == 0)
         {
             initialRotationYActualLeft = -360f + ActualThumb1.transform.localEulerAngles.y;
         }
 
         // set up left hand stuff here
 
-        if(ActualMeshSet == 0)
+        if (ActualMeshSet == 0)
         {
             tempRotation.z = ActualThumb1.transform.localEulerAngles.z;
             //tempRotation.x = ActualThumb1.transform.localEulerAngles.x;
+
             tempRotation.x = ErrorScoreScript.ActualThumbTriangleAngle - 15f;
+
+            if (Lateral.GraspState == 1)
+            {
+                tempRotation.x = ErrorScoreScript.ActualThumbTriangleAngle;
+
+            }
+            //tempRotation.x = 100 - (ErrorScoreScript.ThumbIndexDistance * 1000);
             //tempRotation.y = -360f + ActualThumb1.transform.localEulerAngles.y - (-180f + ErrorScoreScript.TargetMetaThumbAngle);
             if (HandTracking.HandUsed == 1)
             {
@@ -68,13 +79,23 @@ public class ActualMeshController : MonoBehaviour
                 tempRotation.y = initialRotationYActualLeft - (-180f + ErrorScoreScript.MetaThumbAngle);
             }
 
+            if (Lateral.GraspState == 1)
+            {
+                tempRotation.y = (ErrorScoreScript.ThumbKnuckleAngle * -1) + 45f;
+
+            }
+
             localPos = ActualThumb1.transform.localPosition;
             localRot = new Quaternion(0f, 0f, 0f, 0f);
             localRot.eulerAngles = tempRotation;
             ActualThumb1.transform.SetLocalPositionAndRotation(localPos, localRot);
 
-            tempRotation.z = -180f + ErrorScoreScript.ThumbKnuckleAngle + 10f;
-            tempRotation.x = ActualThumb2.transform.localEulerAngles.x;
+            // tempRotation.z = -180f + ErrorScoreScript.ThumbKnuckleAngle + 10f;
+            tempRotation.z = -180f + ErrorScoreScript.ThumbKnuckleAngle;
+
+            //tempRotation.x = ActualThumb2.transform.localEulerAngles.x;
+            //tempRotation.x = 0f;
+            tempRotation.x = 50 - (ErrorScoreScript.ThumbIndexDistance * 1000);
             tempRotation.y = -360f + ActualThumb2.transform.localEulerAngles.y;
             localPos = ActualThumb2.transform.localPosition;
             localRot = new Quaternion(0f, 0f, 0f, 0f);
@@ -89,6 +110,11 @@ public class ActualMeshController : MonoBehaviour
             {
                 tempRotation.z = -180f + ErrorScoreScript.ThumbDistalAngle;
             }
+            /*
+                        if (ErrorScoreScript.ThumbTipPos.tempPosition.y < ErrorScoreScript.ThumbDistalPos.tempPosition.y)
+                        {
+                            tempRotation.z = -180f + ErrorScoreScript.ThumbDistalAngle;
+                        }*/
             tempRotation.x = ActualThumb3.transform.localEulerAngles.x;
             tempRotation.y = -360f + ActualThumb3.transform.localEulerAngles.y;
             localPos = ActualThumb3.transform.localPosition;
@@ -198,7 +224,7 @@ public class ActualMeshController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame

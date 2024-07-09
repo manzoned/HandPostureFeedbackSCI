@@ -73557,6 +73557,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ErrorScoreScript: {fileID: 1544650974}
+  TipPinch: {fileID: 1288980494}
+  Lateral: {fileID: 1854149556}
+  LargeDiameter: {fileID: 1035381917}
   HandTracking: {fileID: 239697152}
   ActualThumb1: {fileID: 1949114451}
   ActualThumb2: {fileID: 51896820}
@@ -74532,7 +74535,6 @@ MonoBehaviour:
   TipPinch: {fileID: 1288980494}
   LargeDiameter: {fileID: 1035381917}
   TherapistJoints: {fileID: 1836901793}
-  forearmPos: {fileID: 1171709043}
   targetThumbTriangleAngle: 0
   TargetMetaThumbAngle: 0
   TargetThumbKnuckleAngle: 0
@@ -74550,6 +74552,7 @@ MonoBehaviour:
   TargetPinkyMiddleAngle: 0
   TargetPinkyDistalAngle: 0
   ActualThumbTriangleAngle: 0
+  ThumbIndexDistance: 0
   MetaThumbAngle: 0
   ThumbKnuckleAngle: 0
   ThumbDistalAngle: 0
@@ -74568,7 +74571,22 @@ MonoBehaviour:
   setWristAngle: 0
   tenodesisThreshold: 215
   TenodesisDetected: 0
+  ThumbKnuckleAngleDiff: 0
+  ThumbDistalAngleDiff: 0
+  IndexKnuckleAngleDiff: 0
+  IndexDistalAngleDiff: 0
+  IndexMiddleAngleDiff: 0
+  MiddleKnuckleAngleDiff: 0
+  MiddleDistalAngleDiff: 0
+  MiddleMiddleAngleDiff: 0
+  RingKnuckleAngleDiff: 0
+  RingDistalAngleDiff: 0
+  RingMiddleAngleDiff: 0
+  PinkyKnuckleAngleDiff: 0
+  PinkyDistalAngleDiff: 0
+  PinkyMiddleAngleDiff: 0
   MeanAngleDiff: 0
+  MeanAngleDiffTest: 0
   MaxJointAngleDiff: 0
   AngleDiffUpperBound: 0
   OverallScore100: 0
@@ -74576,7 +74594,25 @@ MonoBehaviour:
   MedianJointAngleDiff: 0
   MedianJointAngleDiffName: 
   upperbound_error: 0
+  ThumbErrorWeight: 0
+  IndexErrorWeight: 0
+  MiddleErrorWeight: 0
+  RingErrorWeight: 0
+  PinkyErrorWeight: 0
+  NormalizedThumbError: 0
+  NormalizedIndexError: 0
+  NormalizedMiddleError: 0
+  NormalizedRingError: 0
+  NormalizedPinkyError: 0
+  NormalizedAverageError: 0
   positionset: 0
+  DiffSum: 0
+  DiffSumTotal: 0
+  DiffSumThumb: 0
+  DiffSumIndex: 0
+  DiffSumMiddle: 0
+  DiffSumRing: 0
+  DiffSumPinky: 0
 --- !u!1 &1547560153
 GameObject:
   m_ObjectHideFlags: 0
