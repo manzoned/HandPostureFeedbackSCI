@@ -11,6 +11,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using TMPro;
 using Unity.Collections;
+//using System.Drawing;
 
 public class ErrorScoreScript_v2 : MonoBehaviour
 {
@@ -50,7 +51,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
     public MetaPinkyPos MetaPinkyPos;
     public WristPos WristPos;
     public PalmPos PalmPos;
-    
+
 
     // create target positions
     public Vector3 TargetThumbTipPos;
@@ -237,31 +238,31 @@ public class ErrorScoreScript_v2 : MonoBehaviour
 
     // private joint distances
 
-/*    private float ThumbTipDiff;
-    private float ThumbDistalDiff;
-    private float ThumbProximalDiff;
-    private float MetaThumbDiff;
-    private float IndexTipDiff;
-    private float IndexDistalDiff;
-    private float IndexMiddleDiff;
-    private float IndexKnuckleDiff;
-    private float MetaIndexDiff;
-    private float MiddleTipDiff;
-    private float MiddleDistalDiff;
-    private float MiddleMiddleDiff;
-    private float MiddleKnuckleDiff;
-    private float MetaMiddleDiff;
-    private float RingTipDiff;
-    private float RingDistalDiff;
-    private float RingMiddleDiff;
-    private float RingKnuckleDiff;
-    private float MetaRingDiff;
-    private float PinkyTipDiff;
-    private float PinkyDistalDiff;
-    private float PinkyMiddleDiff;
-    private float PinkyKnuckleDiff;
-    private float MetaPinkyDiff;
-    private float WristPosDiff;*/
+    /*    private float ThumbTipDiff;
+        private float ThumbDistalDiff;
+        private float ThumbProximalDiff;
+        private float MetaThumbDiff;
+        private float IndexTipDiff;
+        private float IndexDistalDiff;
+        private float IndexMiddleDiff;
+        private float IndexKnuckleDiff;
+        private float MetaIndexDiff;
+        private float MiddleTipDiff;
+        private float MiddleDistalDiff;
+        private float MiddleMiddleDiff;
+        private float MiddleKnuckleDiff;
+        private float MetaMiddleDiff;
+        private float RingTipDiff;
+        private float RingDistalDiff;
+        private float RingMiddleDiff;
+        private float RingKnuckleDiff;
+        private float MetaRingDiff;
+        private float PinkyTipDiff;
+        private float PinkyDistalDiff;
+        private float PinkyMiddleDiff;
+        private float PinkyKnuckleDiff;
+        private float MetaPinkyDiff;
+        private float WristPosDiff;*/
 
     // private joint angle differences
 
@@ -284,14 +285,15 @@ public class ErrorScoreScript_v2 : MonoBehaviour
     // calculated variables
 
     // distance variables
-/*    public float MeanDiff;
-    public float MaxJointDiff;
-    public string MaxJointDiffName;
-    public float MedianJointDiff;
-    public string MedianJointDiffName;*/
-    
+    /*    public float MeanDiff;
+        public float MaxJointDiff;
+        public string MaxJointDiffName;
+        public float MedianJointDiff;
+        public string MedianJointDiffName;*/
+
     // angle variables
     public float MeanAngleDiff;
+    public float MeanAngleDiffTest;
     public float MaxJointAngleDiff;
     public float AngleDiffUpperBound;
     public float OverallScore100;
@@ -299,14 +301,25 @@ public class ErrorScoreScript_v2 : MonoBehaviour
     public float MedianJointAngleDiff;
     public string MedianJointAngleDiffName;
     public float upperbound_error;
+    public float ThumbErrorWeight;
+    public float IndexErrorWeight;
+    public float MiddleErrorWeight;
+    public float RingErrorWeight;
+    public float PinkyErrorWeight;
+    public float NormalizedThumbError;
+    public float NormalizedIndexError;
+    public float NormalizedMiddleError;
+    public float NormalizedRingError;
+    public float NormalizedPinkyError;
+    public float NormalizedAverageError;
 
     // used to iterate the joint distance differences... uncomment if need to include
-/*    class Joint
-    {
-        public string JointDiffName { get; set; }
-        public float JointDiffValue { get; set; }
-    }*/
-    
+    /*    class Joint
+        {
+            public string JointDiffName { get; set; }
+            public float JointDiffValue { get; set; }
+        }*/
+
     // used to iterate the joint angle differences
     class JointAngle
     {
@@ -317,17 +330,24 @@ public class ErrorScoreScript_v2 : MonoBehaviour
 
 
     public int positionset;
-    private float DiffSum;
+    public float DiffSum;
+    public float DiffSumTotal;
+    public float DiffSumThumb;
+    public float DiffSumIndex;
+    public float DiffSumMiddle;
+    public float DiffSumRing;
+    public float DiffSumPinky;
     private float JointCount;
     private string angle_text;
-    
+
+
     //Dictionary<ActualHandJoints, ActualHandJoints> ActualHandJoints = new Dictionary<ActualHandJoints, ActualHandJoints>();
     // Dictionary<TargetHandJoints, float> TargetHandJoints = new Dictionary<TargetHandJoints, float>();
     //Dictionary<JointDiff, float> JointDiffFloats = new Dictionary<JointDiff, float>();
 
-    
+
     ////////////////////////////////////////////////////////////////////////////////////////////
-    
+
     // functions
 
     public void Disappear()
@@ -335,7 +355,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
         angle_output.text = "";
         positionset = 0;
 
-        
+
     }
     public void Set()
     {
@@ -343,7 +363,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
         setWristAngle = forearmPos.wristAngleAdjusted;
         setWristAngle = Mathf.Round(setWristAngle);
 
-        if(setWristAngle > tenodesisThreshold)
+        if (setWristAngle > tenodesisThreshold)
         {
             TenodesisDetected = 1;
         }
@@ -572,7 +592,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
         //print(TargetThumbKnuckleAngle);
         //print(TargetMiddleMiddleAngle);
         //print(TargetThumbDistalAngle);
-        
+
 
 
     }
@@ -703,14 +723,14 @@ public class ErrorScoreScript_v2 : MonoBehaviour
         PinkyDistalAngleDiff = MathF.Abs(TargetPinkyDistalAngle - PinkyDistalAngle);
 
         // change what angles are included depending on the grasp type
-        if(TipPinch.GraspState == 1)
+        if (TipPinch.GraspState == 1)
         {
             JointAngle[] jointAngles = {new JointAngle {JointAngleName = "ThumbKnuckleAngle", JointAngleValue = ThumbKnuckleAngleDiff},
                                         new JointAngle {JointAngleName = "ThumbDistalAngle", JointAngleValue = ThumbDistalAngleDiff},
                                         new JointAngle {JointAngleName = "IndexKnuckleAngle", JointAngleValue = IndexKnuckleAngleDiff},
                                         new JointAngle {JointAngleName = "IndexMiddleAngle", JointAngleValue = IndexMiddleAngleDiff},
                                         new JointAngle {JointAngleName = "IndexDistalAngle", JointAngleValue = IndexDistalAngleDiff} };
-            
+
             IEnumerable<JointAngle> query2 = jointAngles.OrderBy(jointAngle => jointAngle.JointAngleValue);
             foreach (JointAngle jointAngle in query2)
             {
@@ -719,17 +739,17 @@ public class ErrorScoreScript_v2 : MonoBehaviour
                 MaxJointAngleDiff = jointAngle.JointAngleValue;
                 DiffSum += jointAngle.JointAngleValue; // zero this out at end of outer loop
                 JointCount += 1; // zero this out at end of outer loop
-/*                if (JointCount == 13) // middle value of total number of joints
-                {
-                    MedianJointAngleDiff = jointAngle.JointAngleValue;
-                    MedianJointAngleDiffName = jointAngle.JointAngleName;
-                }*/
+                /*                if (JointCount == 13) // middle value of total number of joints
+                                {
+                                    MedianJointAngleDiff = jointAngle.JointAngleValue;
+                                    MedianJointAngleDiffName = jointAngle.JointAngleName;
+                                }*/
 
 
             }
         }
 
-        if(Lateral.GraspState == 1 || LargeDiameter.GraspState == 1 || TherapistJoints.GraspState == 1)
+        if (Lateral.GraspState == 1 || LargeDiameter.GraspState == 1 || TherapistJoints.GraspState == 1)
         {
             JointAngle[] jointAngles = {new JointAngle {JointAngleName = "ThumbKnuckleAngle", JointAngleValue = ThumbKnuckleAngleDiff},
                                         new JointAngle {JointAngleName = "ThumbDistalAngle", JointAngleValue = ThumbDistalAngleDiff},
@@ -745,7 +765,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
                                         new JointAngle {JointAngleName = "PinkyKnuckleAngle", JointAngleValue = PinkyKnuckleAngleDiff},
                                         new JointAngle {JointAngleName = "PinkyMiddleAngle", JointAngleValue = PinkyMiddleAngleDiff},
                                         new JointAngle {JointAngleName = "PinkyDistalAngle", JointAngleValue = PinkyDistalAngleDiff} };
-            
+
             IEnumerable<JointAngle> query2 = jointAngles.OrderBy(jointAngle => jointAngle.JointAngleValue);
             foreach (JointAngle jointAngle in query2)
             {
@@ -754,37 +774,114 @@ public class ErrorScoreScript_v2 : MonoBehaviour
                 MaxJointAngleDiff = jointAngle.JointAngleValue;
                 DiffSum += jointAngle.JointAngleValue; // zero this out at end of outer loop
                 JointCount += 1; // zero this out at end of outer loop
-/*                if (JointCount == 13) // middle value of total number of joints
-                {
-                    MedianJointAngleDiff = jointAngle.JointAngleValue;
-                    MedianJointAngleDiffName = jointAngle.JointAngleName;
-                }*/
-
+                /*                if (JointCount == 13) // middle value of total number of joints
+                                {
+                                    MedianJointAngleDiff = jointAngle.JointAngleValue;
+                                    MedianJointAngleDiffName = jointAngle.JointAngleName;
+                                }*/
 
             }
         }
 
 
 
-/*        IEnumerable<JointAngle> query2 = jointAngles.OrderBy(jointAngle => jointAngle.JointAngleValue);
-        foreach (JointAngle jointAngle in query2)
-        {
-            // iterate to see largest angle difference, mean, and median
-            MaxJointAngleDiffName = jointAngle.JointAngleName;
-            MaxJointAngleDiff = jointAngle.JointAngleValue;
-            DiffSum += jointAngle.JointAngleValue; // zero this out at end of outer loop
-            JointCount += 1; // zero this out at end of outer loop
-            if (JointCount == 13) // middle value of total number of joints
-            {
-                MedianJointAngleDiff = jointAngle.JointAngleValue;
-                MedianJointAngleDiffName = jointAngle.JointAngleName;
-            }
+        /*        IEnumerable<JointAngle> query2 = jointAngles.OrderBy(jointAngle => jointAngle.JointAngleValue);
+                foreach (JointAngle jointAngle in query2)
+                {
+                    // iterate to see largest angle difference, mean, and median
+                    MaxJointAngleDiffName = jointAngle.JointAngleName;
+                    MaxJointAngleDiff = jointAngle.JointAngleValue;
+                    DiffSum += jointAngle.JointAngleValue; // zero this out at end of outer loop
+                    JointCount += 1; // zero this out at end of outer loop
+                    if (JointCount == 13) // middle value of total number of joints
+                    {
+                        MedianJointAngleDiff = jointAngle.JointAngleValue;
+                        MedianJointAngleDiffName = jointAngle.JointAngleName;
+                    }
 
 
-        }*/
+                }*/
 
         MeanAngleDiff = DiffSum / JointCount;
         MeanAngleDiff = Mathf.Round(MeanAngleDiff);
+
+        // original unnormalized 
+
+        DiffSumThumb = (ThumbKnuckleAngleDiff) + (ThumbDistalAngleDiff);
+        DiffSumIndex = (IndexKnuckleAngleDiff) + (IndexMiddleAngleDiff) + (IndexDistalAngleDiff);
+        DiffSumMiddle = (MiddleKnuckleAngleDiff) + (MiddleMiddleAngleDiff) + (MiddleDistalAngleDiff);
+        DiffSumRing = (RingKnuckleAngleDiff) + (RingMiddleAngleDiff) + (RingDistalAngleDiff);
+        DiffSumPinky = (PinkyKnuckleAngleDiff) + (PinkyMiddleAngleDiff) + (PinkyDistalAngleDiff);
+
+        // normalized to reduce the weight of the finger tips/distal joints because they are less meaningful
+
+/*        float JointAngleWeight = 0.85f;
+        float TipAngleWeight = 0.15f;
+
+        DiffSumThumb = (ThumbKnuckleAngleDiff * JointAngleWeight) + (ThumbDistalAngleDiff * TipAngleWeight);
+        DiffSumIndex = (IndexKnuckleAngleDiff * JointAngleWeight/2) + (IndexMiddleAngleDiff * JointAngleWeight/ 2) + (IndexDistalAngleDiff * TipAngleWeight);
+        DiffSumMiddle = (MiddleKnuckleAngleDiff * JointAngleWeight / 2) + (MiddleMiddleAngleDiff * JointAngleWeight / 2) + (MiddleDistalAngleDiff * TipAngleWeight);
+        DiffSumRing = (RingKnuckleAngleDiff * JointAngleWeight / 2) + (RingMiddleAngleDiff * JointAngleWeight / 2) + (RingDistalAngleDiff * TipAngleWeight);
+        DiffSumPinky = (PinkyKnuckleAngleDiff * JointAngleWeight / 2) + (PinkyMiddleAngleDiff * JointAngleWeight / 2) + (PinkyDistalAngleDiff * TipAngleWeight);*/
+
+        if (TipPinch.GraspState == 1)
+        {
+            DiffSumTotal = DiffSumThumb + DiffSumIndex;
+        }
+        if (Lateral.GraspState == 1 || LargeDiameter.GraspState == 1 || TherapistJoints.GraspState == 1)
+        {
+            DiffSumTotal = DiffSumThumb + DiffSumIndex + DiffSumMiddle + DiffSumRing + DiffSumPinky;
+        }
+
+        MeanAngleDiffTest = DiffSumTotal / JointCount;
+        MeanAngleDiffTest = Mathf.Round(MeanAngleDiffTest);
+
+        // different error score depending on weights for each grip 
+
+        if (TipPinch.GraspState == 1)
+        {
+            ThumbErrorWeight = 0.5f;
+            IndexErrorWeight = 0.5f;
+            MiddleErrorWeight = 0f;
+            RingErrorWeight = 0f;
+            PinkyErrorWeight = 0f;
+        }
+        if (LargeDiameter.GraspState == 1)
+        {
+            ThumbErrorWeight = 0.2f;
+            IndexErrorWeight = 0.2f;
+            MiddleErrorWeight = 0.2f;
+            RingErrorWeight = 0.2f;
+            PinkyErrorWeight = 0.2f;
+        }
+        if (Lateral.GraspState == 1)
+        {
+            ThumbErrorWeight = 0.35f;
+            IndexErrorWeight = 0.35f;
+            MiddleErrorWeight = 0.1f;
+            RingErrorWeight = 0.1f;
+            PinkyErrorWeight = 0.1f;
+        }
+
+        // Weighted average
+
+        // original... use with unnormalized sums
+        NormalizedThumbError = DiffSumThumb / 2 * ThumbErrorWeight;
+        NormalizedIndexError = DiffSumIndex / 3 * IndexErrorWeight;
+        NormalizedMiddleError = DiffSumMiddle / 3 * MiddleErrorWeight;
+        NormalizedRingError = DiffSumRing / 3 * RingErrorWeight;
+        NormalizedPinkyError = DiffSumPinky / 3 * PinkyErrorWeight;
+
+        // use with normalized sums 
+        /*        NormalizedThumbError = DiffSumThumb * ThumbErrorWeight;
+                NormalizedIndexError = DiffSumIndex * IndexErrorWeight;
+                NormalizedMiddleError = DiffSumMiddle * MiddleErrorWeight;
+                NormalizedRingError = DiffSumRing * RingErrorWeight;
+                NormalizedPinkyError = DiffSumPinky * PinkyErrorWeight;*/
+
+        NormalizedAverageError = NormalizedThumbError + NormalizedIndexError + NormalizedMiddleError + NormalizedRingError + NormalizedPinkyError;
+
+
         DiffSum = 0; // reset value 
         JointCount = 0; // reset value
         
@@ -899,7 +996,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
                         }*/
 
             // new overall score
-            upperbound_error = 50f; // maximum error on our percentage scale... based on some estimates when trying the system... tinker with this if need too
+            upperbound_error = 40f; // maximum error on our percentage scale... based on some estimates when trying the system... tinker with this if need too
 
             // upperbound error might need to change depending on target grasp (e.g., tippinch only incorporates two fingers into error)
 
@@ -912,7 +1009,8 @@ public class ErrorScoreScript_v2 : MonoBehaviour
                             upperbound_error = 40f;
                         }*/
 
-            OverallScore100 = 100 - ((MeanAngleDiff / upperbound_error) * 100);
+            //OverallScore100 = 100 - ((MeanAngleDiff / upperbound_error) * 100);
+            OverallScore100 = 100 - ((NormalizedAverageError / upperbound_error) * 100);
             OverallScore100 = Mathf.Round(OverallScore100);
 
             if (MeanAngleDiff > upperbound_error)
