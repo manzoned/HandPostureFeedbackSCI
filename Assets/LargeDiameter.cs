@@ -48,15 +48,24 @@ public class LargeDiameter : MonoBehaviour
                     TrialNumberController.trialCounter++;
                     TrialNumberController.largeDiameterCounter++;
                 }
-                gameObject.SetActive(true);
-                largeDiameter.transform.parent = MainCamera.transform;
-                GraspState = 1;
-                RegLargeDiameter.GraspState = 1;
-                BlockingPlaneLargeDiameter.BlockGuidance();
-                FeedbackTest.GuidanceInstructions();
-                ChooseTargetPrompt.ChooseTargetOff();
-                SetPosturePrompt.SetPosturePromptOn();
-                TargetPosturePanel.ScreenOn();
+                if (gameObject.activeInHierarchy)
+                {
+
+                }
+                else 
+                {
+                    gameObject.SetActive(true);
+                    largeDiameter.transform.parent = MainCamera.transform;
+                    GraspState = 1;
+                    RegLargeDiameter.GraspState = 1;
+                    BlockingPlaneLargeDiameter.BlockGuidance();
+                    FeedbackTest.GuidanceInstructions();
+                    ChooseTargetPrompt.ChooseTargetOff();
+                    SetPosturePrompt.SetPosturePromptOn();
+                    TargetPosturePanel.ScreenOn();
+
+                }
+
             }
         }
 

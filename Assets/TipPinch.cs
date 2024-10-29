@@ -53,15 +53,23 @@ public class TipPinch : MonoBehaviour
                     TrialNumberController.trialCounter++;
                     TrialNumberController.tipPinchCounter++;
                 }
-                gameObject.SetActive(true); 
-                tipPinch.transform.parent = MainCamera.transform; 
-                GraspState = 1;
-                RegTipPinch.GraspState = 1;
-                BlockingPlaneTipPinch.BlockGuidance();
-                FeedbackTest.GuidanceInstructions();
-                ChooseTargetPrompt.ChooseTargetOff();
-                SetPosturePrompt.SetPosturePromptOn();
-                TargetPosturePanel.ScreenOn();
+                if(gameObject.activeInHierarchy)
+                {
+
+                }
+                else
+                {
+                    gameObject.SetActive(true);
+                    tipPinch.transform.parent = MainCamera.transform;
+                    GraspState = 1;
+                    RegTipPinch.GraspState = 1;
+                    BlockingPlaneTipPinch.BlockGuidance();
+                    FeedbackTest.GuidanceInstructions();
+                    ChooseTargetPrompt.ChooseTargetOff();
+                    SetPosturePrompt.SetPosturePromptOn();
+                    TargetPosturePanel.ScreenOn();
+                }
+
 
             }
         }

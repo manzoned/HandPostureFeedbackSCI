@@ -45,15 +45,23 @@ public class Lateral : MonoBehaviour
                     TrialNumberController.trialCounter++;
                     TrialNumberController.lateralCounter++;
                 }
-                gameObject.SetActive(true);
-                lateral.transform.parent = MainCamera.transform;
-                GraspState = 1;
-                RegLateral.GraspState = 1;
-                BlockingPlaneLateral.BlockGuidance();
-                FeedbackTest.GuidanceInstructions();
-                ChooseTargetPrompt.ChooseTargetOff();
-                SetPosturePrompt.SetPosturePromptOn();
-                TargetPosturePanel.ScreenOn();
+                if(gameObject.activeInHierarchy)
+                {
+
+                }
+                else
+                {
+                    gameObject.SetActive(true);
+                    lateral.transform.parent = MainCamera.transform;
+                    GraspState = 1;
+                    RegLateral.GraspState = 1;
+                    BlockingPlaneLateral.BlockGuidance();
+                    FeedbackTest.GuidanceInstructions();
+                    ChooseTargetPrompt.ChooseTargetOff();
+                    SetPosturePrompt.SetPosturePromptOn();
+                    TargetPosturePanel.ScreenOn();
+                }
+
             }
 
         }

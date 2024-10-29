@@ -41,7 +41,16 @@ public class TargetPosturePanel : MonoBehaviour
     public string RepPromptText;
     public string objectType;
     public string scorePromptText;
-    
+
+    public void ScreenRight()
+    {
+        SolverHandler.AdditionalOffset = new Vector3(SolverHandler.AdditionalOffset.x + 0.05f, SolverHandler.AdditionalOffset.y, SolverHandler.AdditionalOffset.z);
+    }
+
+    public void ScreenLeft()
+    {
+        SolverHandler.AdditionalOffset = new Vector3(SolverHandler.AdditionalOffset.x - 0.05f, SolverHandler.AdditionalOffset.y, SolverHandler.AdditionalOffset.z);
+    }
     public void ScorePromptOn()
     {
         scorePromptText = "Ask for your score" + "\n" +  "(say: 'Score' or 'Performance')";

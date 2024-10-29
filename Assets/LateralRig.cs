@@ -20,25 +20,33 @@ public class LateralRig : MonoBehaviour
         {
             if(Lateral.GraspState == 1 ) 
             {
-                gameObject.SetActive(true);
-                GraspState = 1;
-                //tempPos = new Vector3(0.215f, -0.04f, 0.75f);
-                tempPos = new Vector3(-0.07f, -0.04f, 0.85f);
-
-                tempRot.eulerAngles = new Vector3(-93f, -475f, 127f);
-                tempScale = new Vector3(0.97f, 0.97f, 0.97f);
-
-                if(HandTracking.HandUsed == 1)
+                if(gameObject.activeInHierarchy)
                 {
-                    transform.localScale = tempScale;
-                    transform.localPosition = tempPos;
-                    transform.localRotation = tempRot;
+
+                }
+                else
+                {
+                    gameObject.SetActive(true);
+                    GraspState = 1;
+                    //tempPos = new Vector3(0.215f, -0.04f, 0.75f);
+                    tempPos = new Vector3(-0.07f, -0.04f, 0.85f);
+
+                    tempRot.eulerAngles = new Vector3(-93f, -475f, 127f);
+                    tempScale = new Vector3(0.97f, 0.97f, 0.97f);
+
+                    if (HandTracking.HandUsed == 1)
+                    {
+                        transform.localScale = tempScale;
+                        transform.localPosition = tempPos;
+                        transform.localRotation = tempRot;
+                    }
+
+                    if (HandTracking.HandUsed == 2)
+                    {
+                        LeftHandAdjustment();
+                    }
                 }
 
-                if (HandTracking.HandUsed == 2)
-                {
-                    LeftHandAdjustment();
-                }
             }
         }
     }

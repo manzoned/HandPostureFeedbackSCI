@@ -19,24 +19,31 @@ public class LargeDiameterRig : MonoBehaviour
         {
             if(LargeDiameter.GraspState == 1)
             {
-                gameObject.SetActive(true);
-                GraspState = 1;
-                //tempPos = new Vector3(0.25f, -0.02f, 0.75f);
-                tempPos = new Vector3(-0.07f, -0.03f, 0.75f);
-
-                tempRot.eulerAngles = new Vector3(-132f, -360f, 27f);
-                tempScale = new Vector3(0.97f, 0.97f, 0.97f);
-
-                if (HandTracking.HandUsed == 1)
+                if (gameObject.activeInHierarchy)
                 {
-                    transform.localScale = tempScale;
-                    transform.localPosition = tempPos;
-                    transform.localRotation = tempRot;
                 }
-                if (HandTracking.HandUsed == 2)
+                else
                 {
-                    LeftHandAdjustment();
+                    gameObject.SetActive(true);
+                    GraspState = 1;
+                    //tempPos = new Vector3(0.25f, -0.02f, 0.75f);
+                    tempPos = new Vector3(-0.07f, -0.03f, 0.75f);
+
+                    tempRot.eulerAngles = new Vector3(-132f, -360f, 27f);
+                    tempScale = new Vector3(0.97f, 0.97f, 0.97f);
+
+                    if (HandTracking.HandUsed == 1)
+                    {
+                        transform.localScale = tempScale;
+                        transform.localPosition = tempPos;
+                        transform.localRotation = tempRot;
+                    }
+                    if (HandTracking.HandUsed == 2)
+                    {
+                        LeftHandAdjustment();
+                    }
                 }
+
             }
         }
     }
