@@ -23,6 +23,7 @@ public class ErrorScoreScript_v2 : MonoBehaviour
     public TextMeshPro overallScoreText_output;
     public TextMeshPro overallMatchText_output;
     public ScoreBackPlate ScoreBackPlate;
+    public ChooseTargetPrompt ChooseTargetPrompt;
 
     // reference actual saved positions
     public ThumbTipPos ThumbTipPos;
@@ -360,7 +361,15 @@ public class ErrorScoreScript_v2 : MonoBehaviour
     }
     public void Set()
     {
-        positionset = 1;
+        if (ChooseTargetPrompt.promptState == 0)
+        {
+            positionset = 1;
+
+        }
+        else
+        {
+            positionset = 0;
+        }
         /*        setWristAngle = forearmPos.wristAngleAdjusted;
                 setWristAngle = Mathf.Round(setWristAngle);
 

@@ -9,4 +9,5 @@ EditorBuildSettings:
     path: Assets/Scenes/SampleScene.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
   m_configObjects:
+    com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: a34b91a631e572f4195da82bf78477a4, type: 2}
     com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 6f4de645f0119e34eb3000bcbd558d68, type: 2}

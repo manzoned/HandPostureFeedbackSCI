@@ -24,6 +24,7 @@ public class TargetPosturePanel : MonoBehaviour
     public TrialNumberController TrialNumberController;
     public InstructionsTextBox InstructionsTextBox;
     public RepetitionTextBox RepetitionTextBox;
+    public FeedbackScreen FeedbackScreen;
     public int ScreenIsOn;
     public int ScreenTime;
     public Vector3 skeletonPos;
@@ -206,18 +207,19 @@ public class TargetPosturePanel : MonoBehaviour
     public void ScreenOff() // call this when asking for the feedback screen
     {
         // re parent everything to it's original state
-        if(TargetName == "TipPinch")
+
+        if (TargetName == "TipPinch")
         {
             TipPinch.transform.parent = MainCamera.transform;
             TipPinchRig.transform.parent = MainCamera.transform;
 
         }
-        if(TargetName == "Lateral")
+        if (TargetName == "Lateral")
         {
             Lateral.transform.parent = MainCamera.transform;
             LateralRig.transform.parent = MainCamera.transform;
         }
-        if(TargetName == "LargeDiameter")
+        if (TargetName == "LargeDiameter")
         {
             LargeDiameter.transform.parent = MainCamera.transform;
             LargeDiameterRig.transform.parent = MainCamera.transform;
@@ -225,6 +227,8 @@ public class TargetPosturePanel : MonoBehaviour
         gameObject.SetActive(false);
         ScreenIsOn = 0;
         ScreenTime = 0;
+        
+
 
     }
     // Start is called before the first frame update

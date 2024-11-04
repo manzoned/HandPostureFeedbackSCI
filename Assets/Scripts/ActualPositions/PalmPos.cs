@@ -25,6 +25,8 @@ public class PalmPos : MonoBehaviour
     public ScorePrompt ScorePrompt;
     public SetPosturePrompt SetPosturePrompt;
     public TargetPosturePanel TargetPosturePanel;
+    public FeedbackScreen FeedbackScreen;
+    public ChooseTargetPrompt ChooseTargetPrompt;
     public Vector3 tempPosition;
     public Quaternion tempRotation;
     public Vector3 RegPos;
@@ -45,6 +47,7 @@ public class PalmPos : MonoBehaviour
     public int lineCodeTimer;
     public int StartAlignThreshold;
     public int NewPositionSet;
+    public int FunctionTime;
 
     public void Disappear()
     {
@@ -60,9 +63,13 @@ public class PalmPos : MonoBehaviour
     // create function that can be called to align target and position
     public void AlignPositions()
     {
-        StartAlign++;
-        //if(NewPositions.newParented == 1)
-        //{
+        if(FeedbackScreen.ScreenIsOn == 1)
+        {
+
+        }
+        if(FeedbackScreen.ScreenIsOn == 0)
+        {
+            StartAlign++;
 
             if (RegTipPinch.GraspState == 1)
             {
@@ -88,31 +95,38 @@ public class PalmPos : MonoBehaviour
 
             transform.position = RegPos;
             transform.rotation = RegRot;
-        //}
 
-        //new 
-        //StartAlign = 0;
-        //Debug.Log(StartAlign);  
-        TargetPosturePanel.ScreenOff();
+            TargetPosturePanel.ScreenOff();
+        }
+
     }
 
     public void Set()
     {
-        
-        tempPosition = HandTracking.palmPos;
-        tempRotation = HandTracking.palmRot;
 
-        transform.position = tempPosition;
-        transform.rotation = tempRotation;
+        if(NewPositionSet == 0 && ChooseTargetPrompt.promptState == 0)
+        {
+            tempPosition = HandTracking.palmPos;
+            tempRotation = HandTracking.palmRot;
 
-        setActive = 1;
-        StartAlign = 0;
-        lineActive = 1;
-        lineCodeTimer = 0;
-        NewPositionSet = 1;
-        //SetPosturePrompt.SetPosturePromptOff();
-        //ScorePrompt.ScorePromptOn();
-        TargetPosturePanel.ScorePromptOn();
+            transform.position = tempPosition;
+            transform.rotation = tempRotation;
+
+            setActive = 1;
+            StartAlign = 0;
+            lineActive = 1;
+            lineCodeTimer = 0;
+            NewPositionSet = 1;
+            //SetPosturePrompt.SetPosturePromptOff();
+            //ScorePrompt.ScorePromptOn();
+            TargetPosturePanel.ScorePromptOn();
+        }
+
+        if (NewPositionSet == 1) // if a position is already set don't do anything
+        {
+
+        }
+
 
     }
 

@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028334, g: 0.22571328, b: 0.3069217, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -21012,6 +21012,50 @@ MonoBehaviour:
   HandTracking: {fileID: 239697152}
   tempPosition: {x: 0, y: 0, z: 0}
   RegTherapistMetaIndexPos: {fileID: 276471714}
+--- !u!1 &445253935
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 445253937}
+  - component: {fileID: 445253936}
+  m_Layer: 0
+  m_Name: XR Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &445253936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 445253935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9f052c8e9cf36f41ba5641b5ebc4ab8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &445253937
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 445253935}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.01, y: 0.01, z: 0.01}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &449011748
 GameObject:
   m_ObjectHideFlags: 0
@@ -25979,7 +26023,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8451469530216736246, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8781469162883619712, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
       propertyPath: m_textAlignment
@@ -55343,6 +55387,8 @@ MonoBehaviour:
   ScorePrompt: {fileID: 640909822}
   SetPosturePrompt: {fileID: 2064725795}
   TargetPosturePanel: {fileID: 1564128475}
+  FeedbackScreen: {fileID: 1121831230}
+  ChooseTargetPrompt: {fileID: 1613905249}
   tempPosition: {x: 0, y: 0, z: 0}
   tempRotation: {x: 0, y: 0, z: 0, w: 0}
   RegPos: {x: 0, y: 0, z: 0}
@@ -55354,6 +55400,7 @@ MonoBehaviour:
   lineCodeTimer: 0
   StartAlignThreshold: 0
   NewPositionSet: 0
+  FunctionTime: 0
 --- !u!1 &1099943678
 GameObject:
   m_ObjectHideFlags: 0
@@ -64381,7 +64428,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8451469530216736246, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8781469162883619712, guid: 478732197b53dee4694480aac1a7c98c, type: 3}
       propertyPath: m_textAlignment
@@ -74406,6 +74453,7 @@ MonoBehaviour:
   overallScoreText_output: {fileID: 40317230}
   overallMatchText_output: {fileID: 1873980677}
   ScoreBackPlate: {fileID: 1341583422}
+  ChooseTargetPrompt: {fileID: 1613905249}
   ThumbTipPos: {fileID: 160573652}
   ThumbDistalPos: {fileID: 1994267280}
   ThumbProximalPos: {fileID: 596962897}
@@ -76092,6 +76140,7 @@ MonoBehaviour:
   TrialNumberController: {fileID: 1089748547}
   InstructionsTextBox: {fileID: 1218439532}
   RepetitionTextBox: {fileID: 96699738}
+  FeedbackScreen: {fileID: 1121831230}
   ScreenIsOn: 0
   ScreenTime: 0
   skeletonPos: {x: 0, y: 0, z: 0}
@@ -104637,3 +104686,4 @@ SceneRoots:
   - {fileID: 1039146652}
   - {fileID: 482989689}
   - {fileID: 1889302162}
+  - {fileID: 445253937}
