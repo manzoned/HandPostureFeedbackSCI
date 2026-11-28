@@ -19,6 +19,17 @@ public class XRSettingsValidator: IPreprocessBuildWithReport
     
     public void OnPreprocessBuild(BuildReport report)
     {
+        // This validator is intended only for HoloLens/UWP builds.
+        // Skip it when building for Meta Quest 3 (Android).
+        if (report.summary.platform != BuildTarget.WSAPlayer)
+        {
+            Debug.Log(
+                "[XRSettingsValidator] Skipping HoloLens validation for " +
+                report.summary.platform
+            );
+
+            return;
+        }
 #if !OPEN_XR_ENABLED
         Debug.LogException(new BuildFailedException("Vuforia HoloLens 2 Sample requires the Open XR Plugin to be installed"));
 #else

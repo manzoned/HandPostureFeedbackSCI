@@ -36,10 +36,41 @@ public class LargeDiameter : MonoBehaviour
     public ChooseTargetPrompt ChooseTargetPrompt;
     public SetPosturePrompt SetPosturePrompt;
     public TargetPosturePanel TargetPosturePanel;
+    private bool debugLogged = false;
 
+    private void DebugTarget()
+    {
+        Debug.Log(
+            "[LargeDiameter] Position=" + transform.position +
+            ", LocalPosition=" + transform.localPosition +
+            ", LocalScale=" + transform.localScale +
+            ", WorldScale=" + transform.lossyScale +
+            ", CameraPosition=" + MainCamera.transform.position
+        );
+
+        Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
+
+        Debug.Log("[LargeDiameter] Renderer count=" + renderers.Length);
+
+        foreach (Renderer r in renderers)
+        {
+            Debug.Log(
+                "[LargeDiameter] Renderer=" + r.name +
+                ", Enabled=" + r.enabled +
+                ", Active=" + r.gameObject.activeInHierarchy +
+                ", Bounds=" + r.bounds
+            );
+        }
+    }
     public void Appear()
     {
-        if(HandTracking.initialCal == 1)
+        Debug.Log(
+       "[LargeDiameter] Appear called. " +
+       "initialCal=" + HandTracking.initialCal +
+       ", GraspState=" + GraspState +
+       ", active=" + gameObject.activeInHierarchy
+       );
+        if (HandTracking.initialCal == 1)
         {
             if(TipPinch.GraspState == 0 && Lateral.GraspState == 0 && TherapistJoints.GraspState == 0)
             {
@@ -56,6 +87,8 @@ public class LargeDiameter : MonoBehaviour
                 {
                     gameObject.SetActive(true);
                     largeDiameter.transform.parent = MainCamera.transform;
+
+                    Debug.Log("[LargeDiameter] Target activated successfully.");
                     GraspState = 1;
                     RegLargeDiameter.GraspState = 1;
                     BlockingPlaneLargeDiameter.BlockGuidance();
@@ -119,6 +152,8 @@ public class LargeDiameter : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+       // localPos = new Vector3(0f, -0.02f, 0.29f);
+       // localRot = Quaternion.Euler(-9.28f, -8.58f, -2.617f);
         if (HandTracking.HandUsed == 1)
         {
             localPos = new Vector3(0f, -0.02f, 0.29f);
@@ -155,6 +190,11 @@ public class LargeDiameter : MonoBehaviour
 
             waitKey++;
 
+        }
+        if (GraspState == 1 && !debugLogged)
+        {
+            DebugTarget();
+            debugLogged = true;
         }
         if (Redraw < 5)
         {

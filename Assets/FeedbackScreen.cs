@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 
 public class FeedbackScreen : MonoBehaviour
 {
+    public TargetPosturePanel TargetPosturePanel;
     public FeedbackScreen feedbackScreen;
     public HandHolder HandHolder;
     public SkeletonHolder SkeletonHolder;
@@ -50,20 +51,48 @@ public class FeedbackScreen : MonoBehaviour
     public int FeedbackScreenState;
     public int rotationScale;
 
+    private void DebugFeedbackTransform(string stage)
+    {
+        Debug.Log(
+            "[FeedbackScale] " + stage +
+            " | LocalScale=" + transform.localScale +
+            " | WorldScale=" + transform.lossyScale +
+            " | Position=" + transform.position +
+            " | Parent=" +
+            (transform.parent != null ? transform.parent.name : "None")
+        );
+    }
     public void ScreenOn()
     {
-        // if position is set you can turn this on but not otherwise
+        DebugFeedbackTransform("Before ScreenOn");
+        Debug.Log("[FeedbackScreen] ScreenOn() called. NewPositionSet=" + PalmPos.NewPositionSet);
         if (PalmPos.NewPositionSet == 1)
         {
+            // Hide the target posture panel before displaying feedback.
+            if (TargetPosturePanel != null && TargetPosturePanel.gameObject.activeInHierarchy)
+            {
+                TargetPosturePanel.ScreenOff();
+            }
+
             gameObject.SetActive(true);
+            DebugFeedbackTransform("After activation");
             ScreenIsOn = 1;
-            //AttachtoScreen();
+
             FeedbackTest.gameObject.SetActive(false);
             FeedbackScreenState = 1;
             RepetitionPrompt.RepetitionPromptOff();
-        }
 
+            Debug.Log("[FeedbackScreen] Target panel hidden; feedback opened.");
+            Debug.Log(
+                "[FeedbackScreen] TargetPosturePanel activeSelf=" +
+                TargetPosturePanel.gameObject.activeSelf +
+                ", activeInHierarchy=" +
+                TargetPosturePanel.gameObject.activeInHierarchy
+            );
+        }
     }
+    
+   
 
     public void ResetTargetScale()
     {
@@ -109,6 +138,7 @@ public class FeedbackScreen : MonoBehaviour
 
     public void AttachtoScreen()
     {
+        localScaleActualSkeleton = new Vector3(0.8f, 0.8f, 0.8f);
         // attach everything to the screen
         ActualRig.transform.parent = feedbackScreen.transform;
         NewPositions.transform.parent = SkeletonHolder.transform;
@@ -290,7 +320,7 @@ public class FeedbackScreen : MonoBehaviour
             HandHolder.transform.SetLocalPositionAndRotation(handHolderPos, handHolderRot);
         }
 
-
+         DebugFeedbackTransform("After AttachtoScreen");
     }
 
     public void ResetScreen()

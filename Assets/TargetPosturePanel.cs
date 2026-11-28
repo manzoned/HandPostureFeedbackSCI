@@ -184,6 +184,18 @@ public class TargetPosturePanel : MonoBehaviour
             LargeDiameter.transform.localScale = localScaleSkeleton;
             LargeDiameterRig.transform.SetLocalPositionAndRotation(targetRigPos, targetRigRot);
             LargeDiameterRig.transform.localScale = localScaleRig;
+            // NEW: Diagnostic logs
+            Debug.Log(
+                "[TargetPanel] Calibration ratio=" + LargeDiameter.calibrateRatio +
+                ", Skeleton scale=" + LargeDiameter.transform.localScale +
+                ", Rig scale=" + LargeDiameterRig.transform.localScale
+            );
+
+            Debug.Log(
+                "[TargetPanel] Skeleton position=" + LargeDiameter.transform.position +
+                ", Rig position=" + LargeDiameterRig.transform.position +
+                ", Panel position=" + transform.position
+            );
             TargetName = "LargeDiameter";
             objectType = "(Block)";
 

@@ -199,10 +199,12 @@ public class PostureController : MonoBehaviour
             calibrationOutput.color = Color.red;
         }
 
-/*        if (HandTracking.redoCal == 0 && HandTracking.initialCal == 0)
+ /*     if (HandTracking.redoCal == 0 && HandTracking.initialCal == 0  && HandTracking.HandUsed > 0)
         {
             calibrationOutput.text = "Please Begin Calibration (say: calibrate)";
-        }*/
+            calibrationOutput.color = Color.yellow;
+        }
+ */
 
 /*        if (Instructions.guidanceFreq == 0)
         {

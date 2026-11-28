@@ -103,8 +103,9 @@ public class PalmPos : MonoBehaviour
 
     public void Set()
     {
+        Debug.Log("[PalmPos] Set() called. NewPositionSet=" + NewPositionSet);
 
-        if(NewPositionSet == 0 && ChooseTargetPrompt.promptState == 0)
+        if (NewPositionSet == 0 && ChooseTargetPrompt.promptState == 0)
         {
             tempPosition = HandTracking.palmPos;
             tempRotation = HandTracking.palmRot;
@@ -158,13 +159,24 @@ public class PalmPos : MonoBehaviour
             }
             if (StartAlign == StartAlignThreshold)
             {
-                if(HandTracking.HandUsed == 2)
+                Debug.Log(
+                    "[PalmPos] Alignment threshold reached. " +
+                    "StartAlign=" + StartAlign +
+                    ", NewPositionSet=" + NewPositionSet +
+                    ", RegLargeDiameter.GraspState=" + RegLargeDiameter.GraspState
+                );
+                if (HandTracking.HandUsed == 2)
                 {
                     //gameObject.transform.
                 }    
 
-                NewPositions.ParentAlign(); 
-                if(RegTipPinch.GraspState == 1)
+                NewPositions.ParentAlign();
+                                Debug.Log(
+                    "[PalmPos] NewPositions.ParentAlign executed. " +
+                    "Position=" + NewPositions.transform.position +
+                    ", Active=" + NewPositions.gameObject.activeInHierarchy
+                );
+                if (RegTipPinch.GraspState == 1)
                 {
                     RegTipPinch.ParentAlign();
                 }

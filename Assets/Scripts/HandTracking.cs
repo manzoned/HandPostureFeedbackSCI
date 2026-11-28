@@ -465,6 +465,18 @@ public class HandTracking : MonoBehaviour
 
 
     }
+    // Public methods called by QuestVoiceBridge
+    public void SelectRightHand()
+    {
+        Debug.Log("[HandTracking] Switched tracking to Right Hand");
+        // Add your hand state logic here
+    }
+
+    public void SelectLeftHand()
+    {
+        Debug.Log("[HandTracking] Switched tracking to Left Hand");
+        // Add your hand state logic here
+    }
 
 }
 

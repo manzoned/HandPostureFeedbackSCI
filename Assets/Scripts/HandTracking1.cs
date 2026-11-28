@@ -13,6 +13,8 @@ using Unity.Mathematics;
 public class HandTracking1 : MonoBehaviour
 
 {
+    [Header("UI Cleanup")]
+    [SerializeField] private GameObject step1PromptObject; // Drag 'HandUsePrompt' here in the Inspector
     public Camera arCamera;
     public TipPinch TipPinch;
     public Lateral Lateral;
@@ -113,29 +115,36 @@ public class HandTracking1 : MonoBehaviour
 
     public void Calibrate()
     {
+        if (indexKnucklePos == Vector3.zero || wristPos == Vector3.zero)
+        {
+            Debug.LogWarning("[HandTracking1] Hand joints not detected yet! Hold your hand in view.");
+            return;
+        }
+
         calibrateIndexKnuckle = indexKnucklePos;
         calibrateWrist = wristPos;
-        calibrateDiff = Mathf.Sqrt(Mathf.Pow(calibrateIndexKnuckle.x - calibrateWrist.x,2)
-                        + Mathf.Pow(calibrateIndexKnuckle.y - calibrateWrist.y,2)
-                        + Mathf.Pow(calibrateIndexKnuckle.z -  calibrateWrist.z,2));
-        if (calibrateDiff < 0.001)
+        calibrateDiff = Mathf.Sqrt(Mathf.Pow(calibrateIndexKnuckle.x - calibrateWrist.x, 2)
+                                 + Mathf.Pow(calibrateIndexKnuckle.y - calibrateWrist.y, 2)
+                                 + Mathf.Pow(calibrateIndexKnuckle.z - calibrateWrist.z, 2));
+
+        if (calibrateDiff < 0.001f)
         {
             initialCal = 0;
             redoCal = 1;
+            Debug.LogWarning("[HandTracking1] Calibration distance too small.");
         }
-        if (calibrateDiff > 0.001)
+        else
         {
             initialCal = 1;
             redoCal = 0;
-            CalibrationPrompt.CalibrationPromptOff();
-            ChooseTargetPrompt.ChooseTargetOn();
-            RepetitionPrompt.RepetitionPromptOn();
+            Debug.Log("[HandTracking1] Calibration Complete!");
 
+            if (CalibrationPrompt != null) CalibrationPrompt.CalibrationPromptOff();
+            if (ChooseTargetPrompt != null) ChooseTargetPrompt.ChooseTargetOn();
+            if (RepetitionPrompt != null) RepetitionPrompt.RepetitionPromptOn();
         }
-
     }
 
-    
 
     MixedRealityPose pose;
     MixedRealityPose rotation;
@@ -210,11 +219,31 @@ public class HandTracking1 : MonoBehaviour
                 Lateral.HandSwitch();
                 RegLateral.HandSwitch();
 
-            
+
                 //TipPinch.postureState = 1;
                 //TipPinch.calibrateState = 0;
                 //TipPinch.waitKey = 0;
-
+                // Turn on the Calibration Prompt for Step 2
+                // 1. Turn OFF the Step 1 Choose Hand prompt so it doesn't overlap
+                // 1. Force-turn off the Step 1 prompt GameObject completely
+                if (step1PromptObject != null)
+                {
+                    step1PromptObject.SetActive(false);
+                }
+                else if (ChooseTargetPrompt != null)
+                {
+                    ChooseTargetPrompt.ChooseTargetOff();
+                    ChooseTargetPrompt.gameObject.SetActive(false);
+                }
+                // 2. Turn ON Step 2 prompts cleanly
+                if (CalibrationPrompt != null)
+                {
+                    CalibrationPrompt.CalibrationPromptOn();
+                }
+                if (RepetitionPrompt != null)
+                {
+                    RepetitionPrompt.RepetitionPromptOn();
+                }
             }       
             tempHandUsed = HandUsed;
         }
@@ -881,6 +910,18 @@ public class HandTracking1 : MonoBehaviour
 
 
 
+    }
+    // Called by QuestVoiceBridge to switch hand tracking
+    public void SelectRightHand()
+    {
+        HandUsed = 1;
+        Debug.Log("[HandTracking1] Hand set to Right Hand (HandUsed = 1)");
+    }
+
+    public void SelectLeftHand()
+    {
+        HandUsed = 2;
+        Debug.Log("[HandTracking1] Hand set to Left Hand (HandUsed = 2)");
     }
 
 }
