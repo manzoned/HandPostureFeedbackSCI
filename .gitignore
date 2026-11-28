@@ -70,3 +70,12 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+
+# Wit.ai potentially sensitive configurations
+/Assets/witaiconfiguration.asset
+/Assets/witaiconfiguration.asset.meta
+/Assets/witconfig.asset
+/Assets/witconfig.asset.meta
+/ProjectSettings/WitConfigExports/
+/ProjectSettings/wit.config
