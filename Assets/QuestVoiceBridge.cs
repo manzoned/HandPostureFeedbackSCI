@@ -19,16 +19,32 @@ public class QuestVoiceBridge : MonoBehaviour
     [SerializeField] private TargetPosturePanel targetPosturePanel;
 
     [Header("Target Grasp Controllers")]
+   
     [SerializeField] private LargeDiameter largeDiameter;
     [SerializeField] private Lateral lateral;
     [SerializeField] private TipPinch tipPinch;
+    [Header("Target Hand Rigs")]
+    [SerializeField] private LargeDiameterRig largeDiameterRig;
+    [SerializeField] private TipPinchRig tipPinchRig;
+    [SerializeField] private LateralRig lateralRig;
+
+    [Header("Scoring Engine")]
+    [SerializeField] private ErrorScoreScript_v2 errorScoreScript;
+    [Header("Posture Registration")]
+    [SerializeField] private RegLateral regLateral;
+    [SerializeField] private RegLargeDiameter regLargeDiameter;
+    [SerializeField] private RegTipPinch regTipPinch;
+    [SerializeField] private NewPositions newPositions;
+    [SerializeField] private RegTherapistJoints regTherapistJoints;
+    [SerializeField] private ActualRig actualRig;
+
     [Header("Hands-Free Voice")]
     [SerializeField] private bool autoStartVoice = true;
     [SerializeField] private float startupDelay = 3f;
 
     private Coroutine startupRoutine;
     private Coroutine restartRoutine;
-
+  
 
 
     private void OnEnable()
@@ -384,7 +400,25 @@ public class QuestVoiceBridge : MonoBehaviour
                 {
                     Debug.Log("[VoiceBridge] Activating Block target");
                     largeDiameter.Appear();
+                    if (largeDiameterRig != null)
+                    {
+                        largeDiameterRig.Appear();
+
+                        Debug.Log(
+                            "[QuestVoiceBridge] Block rig state: " +
+                            largeDiameterRig.GraspState +
+                            ", Active: " +
+                            largeDiameterRig.gameObject.activeInHierarchy
+                        );
+                    }
+                    else
+                    {
+                        Debug.LogWarning(
+                            "[QuestVoiceBridge] LargeDiameterRig not assigned."
+                        );
+                    }
                 }
+
                 else
                 {
                     Debug.LogError("[VoiceBridge] LargeDiameter reference missing!");
@@ -397,6 +431,19 @@ public class QuestVoiceBridge : MonoBehaviour
                 {
                     Debug.Log("[VoiceBridge] Activating Credit Card target");
                     lateral.Appear();
+                    if (lateralRig != null)
+                    {
+                        lateralRig.Appear();
+
+                        Debug.Log("[QuestVoiceBridge] Credit Card rig state: "
+                            + lateralRig.GraspState
+                            + ", Active: "
+                            + lateralRig.gameObject.activeInHierarchy);
+                    }
+                    else
+                    {
+                        Debug.LogWarning("[QuestVoiceBridge] LateralRig reference missing.");
+                    }
                 }
                 else
                 {
@@ -409,6 +456,19 @@ public class QuestVoiceBridge : MonoBehaviour
                 {
                     Debug.Log("[VoiceBridge] Activating Marble target");
                     tipPinch.Appear();
+                    if (tipPinchRig != null)
+                    {
+                        tipPinchRig.Appear();
+
+                        Debug.Log("[QuestVoiceBridge] Marble rig state: "
+                            + tipPinchRig.GraspState
+                            + ", Active: "
+                            + tipPinchRig.gameObject.activeInHierarchy);
+                    }
+                    else
+                    {
+                        Debug.LogWarning("[QuestVoiceBridge] TipPinchRig reference missing.");
+                    }
                 }
                 else
                 {
@@ -452,6 +512,21 @@ public class QuestVoiceBridge : MonoBehaviour
         }
 
         palmPos.Set();
+        if (errorScoreScript != null)
+        {
+            errorScoreScript.Set();
+            errorScoreScript.TargetLabeling();
+
+            Debug.Log("[QuestVoiceBridge] Scoring position set: "
+                + errorScoreScript.positionset);
+
+            Debug.Log("[QuestVoiceBridge] Target index tip: "
+                + errorScoreScript.TargetIndexTipPos);
+        }
+        else
+        {
+            Debug.LogError("[QuestVoiceBridge] ErrorScoreScript reference missing.");
+        }
 
         Debug.Log("[VoiceBridge] Set Posture requested.");
     }
@@ -460,23 +535,52 @@ public class QuestVoiceBridge : MonoBehaviour
     {
         Debug.Log("[VoiceBridge] Score Command Received");
 
-        if (feedbackScreen == null)
-        {
-            Debug.LogError("[VoiceBridge] FeedbackScreen reference is missing!");
-            return;
-        }
-
         if (palmPos == null || palmPos.NewPositionSet != 1)
         {
-            Debug.LogWarning(
-                "[VoiceBridge] Set your posture before requesting a score."
-            );
+            Debug.LogWarning("[VoiceBridge] Posture not captured.");
             return;
         }
 
-        feedbackScreen.ScreenOn();
+        if (regLateral == null ||
+            regLargeDiameter == null ||
+            regTipPinch == null ||
+            errorScoreScript == null ||
+            newPositions == null ||
+            regTherapistJoints == null ||
+            actualRig == null)
+        {
+            Debug.LogError("[VoiceBridge] Missing Score references.");
+            return;
+        }
 
-        Debug.Log("[VoiceBridge] Feedback screen requested.");
+        if (errorScoreScript.positionset != 1)
+        {
+            Debug.LogWarning("[VoiceBridge] Scoring not initialized.");
+            return;
+        }
+
+        // Original HoloLens Score callback sequence
+        regLateral.Align();
+        regLargeDiameter.Align();
+        regTipPinch.Align();
+
+        errorScoreScript.AngleDifferences();
+
+        newPositions.Align();
+        regTherapistJoints.Align();
+        actualRig.Appear();
+
+        Debug.Log("[VoiceBridge] Calculated score: "
+            + errorScoreScript.OverallScore100);
+
+        Debug.Log("[VoiceBridge] Mean angular error: "
+            + errorScoreScript.MeanAngleDiff);
+
+        Debug.Log("[VoiceBridge] Actual rig state: "
+            + actualRig.GraspState);
+
+        Debug.Log("[VoiceBridge] Alignment started: "
+            + palmPos.StartAlign);
     }
 
     public void OnHomeCommand()

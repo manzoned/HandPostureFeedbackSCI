@@ -65,34 +65,29 @@ public class FeedbackScreen : MonoBehaviour
     public void ScreenOn()
     {
         DebugFeedbackTransform("Before ScreenOn");
-        Debug.Log("[FeedbackScreen] ScreenOn() called. NewPositionSet=" + PalmPos.NewPositionSet);
+
+        Debug.Log("[FeedbackScreen] ScreenOn() called. NewPositionSet="
+            + PalmPos.NewPositionSet);
+
         if (PalmPos.NewPositionSet == 1)
         {
-            // Hide the target posture panel before displaying feedback.
-            if (TargetPosturePanel != null && TargetPosturePanel.gameObject.activeInHierarchy)
-            {
-                TargetPosturePanel.ScreenOff();
-            }
-
             gameObject.SetActive(true);
+
             DebugFeedbackTransform("After activation");
+
             ScreenIsOn = 1;
 
             FeedbackTest.gameObject.SetActive(false);
+
             FeedbackScreenState = 1;
+
             RepetitionPrompt.RepetitionPromptOff();
 
-            Debug.Log("[FeedbackScreen] Target panel hidden; feedback opened.");
-            Debug.Log(
-                "[FeedbackScreen] TargetPosturePanel activeSelf=" +
-                TargetPosturePanel.gameObject.activeSelf +
-                ", activeInHierarchy=" +
-                TargetPosturePanel.gameObject.activeInHierarchy
-            );
+            Debug.Log("[FeedbackScreen] ScreenOn completed successfully.");
         }
     }
-    
-   
+
+
 
     public void ResetTargetScale()
     {

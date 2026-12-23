@@ -8941,6 +8941,16 @@ MonoBehaviour:
   largeDiameter: {fileID: 1035381917}
   lateral: {fileID: 1854149556}
   tipPinch: {fileID: 1288980494}
+  largeDiameterRig: {fileID: 600573731}
+  tipPinchRig: {fileID: 783360864}
+  lateralRig: {fileID: 1738816645}
+  errorScoreScript: {fileID: 1544650974}
+  regLateral: {fileID: 1053245966}
+  regLargeDiameter: {fileID: 524906499}
+  regTipPinch: {fileID: 383153560}
+  newPositions: {fileID: 970257679}
+  regTherapistJoints: {fileID: 1249350575}
+  actualRig: {fileID: 1584706383}
   autoStartVoice: 1
   startupDelay: 3
 --- !u!114 &178740140
